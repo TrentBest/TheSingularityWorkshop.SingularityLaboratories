@@ -32,6 +32,7 @@ Host-specific presentation must remain an adapter around the laboratory domain, 
 | Visualization | Visual, spatial, pixel/world representation, consumed as a MicroBundle |
 | The Singularity Workshop | Direct host and discovery surface for laboratory tools and experiences |
 | Singularity City | Separate spatial/diegetic host for laboratory facilities and complexes |
+| Hermit | Portable companion identity, agency, planning, memory, and proposals | A visitor/collaborator that consumes Laboratory-owned projections; the Laboratory never owns Hermit's identity or planner |
 | Games and interactive experiences | Game-specific narrative, level design, quests, player progression, and mechanics that may compose laboratory capabilities |
 | ServerApp | Optional persistence, identity, hosted sessions, collaboration |
 | Economy | Optional commerce, entitlements, and virtual-economy integration |
