@@ -44,6 +44,17 @@ else:
         fail("assembled site is missing a non-empty root index.html")
     else:
         print(f"PASS root entry: {entry.relative_to(ROOT)}")
+        if entry.name == "index.html":
+            page_text = entry.read_text(encoding="utf-8")
+            for required in (
+                'id="hermit-companion"',
+                "TheSingularityWorkshop.Hermit/experience.html",
+                "hermit-integration.md",
+            ):
+                if required not in page_text:
+                    fail(f"laboratory entry page is missing Hermit companion integration marker: {required}")
+            if 'Not embedded' not in page_text or 'does not share a session' not in page_text:
+                fail("Hermit companion preview must disclose that it is not a live embedded session")
 
     html_files = sorted(ROOT.rglob("*.html"))
     if not html_files:
