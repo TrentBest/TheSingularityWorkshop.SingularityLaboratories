@@ -15,6 +15,8 @@
 
 **The Workshop's laboratory, experimentation, education, and research platform — from the subatomic to the astronomical.**
 
+**Companion integration:** [Meet Hermit inside the campus experience](docs/index.html#hermit-companion) · [Integration architecture](docs/hermit-integration.md) · [Owner-side issue #8](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/8).
+
 Singularity Laboratories provides abstractions, authoring tools, runtime workflows, instruments, and scientific services for creating and operating laboratories. It is where people configure investigations, study models, collect measurements, teach scientific inquiry, conduct research, and share reproducible work.
 
 Scientific work can lose its meaning when the original question, method, model version, configuration, execution, and result are separated. Singularity Laboratories keeps those identities connected so that a host can change the experience without silently changing the scientific basis of the investigation.
