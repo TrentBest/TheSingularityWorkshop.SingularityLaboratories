@@ -57,20 +57,20 @@ public sealed class LaboratoryDiscoveryCatalog
                 workspace.FacilityName,
                 workspace.RoomId,
                 workspace.RoomName,
-                workspace.Apparatus.Select(item => new LaboratoryDiscoveryApparatus(
-                    item.Id, item.Name, item.ApparatusType)).ToArray(),
+                Array.AsReadOnly(workspace.Apparatus.Select(item => new LaboratoryDiscoveryApparatus(
+                    item.Id, item.Name, item.ApparatusType)).ToArray()),
                 workspace.Instruments.Select(instrument => new LaboratoryDiscoveryInstrument(
                     instrument.Id,
                     instrument.Name,
                     instrument.InstrumentType,
                     instrument.InstrumentVersion,
-                    instrument.MeasurementChannels.Select(channel => new LaboratoryDiscoveryMeasurementChannel(
+                    Array.AsReadOnly(instrument.MeasurementChannels.Select(channel => new LaboratoryDiscoveryMeasurementChannel(
                         channel.Id,
                         channel.Name,
                         channel.Quantity,
                         channel.UnitSymbol,
                         channel.SamplingMode,
-                        channel.SamplesPerSecond)).ToArray())).ToArray()))
+                        channel.SamplesPerSecond)).ToArray()))).ToArray()))
             .ToArray();
 
         var definitions = experiments.ToArray();
@@ -87,8 +87,8 @@ public sealed class LaboratoryDiscoveryCatalog
             definition.ModelId,
             definition.ModelVersion,
             definition.ValidationLevel,
-            definition.Assumptions.ToArray(),
-            definition.Limitations.ToArray(),
+            Array.AsReadOnly(definition.Assumptions.ToArray()),
+            Array.AsReadOnly(definition.Limitations.ToArray()),
             definition.ValidationAssessment?.State.ToString(),
             definition.SafetyMetadata?.RiskLevel.ToString())).ToArray();
 
