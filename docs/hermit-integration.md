@@ -1,6 +1,6 @@
 # Hermit integration
 
-**Status: companion presence preview added to the campus page; live host integration is not connected.** The owner-side integration boundary is tracked in [issue #8](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/8).
+**Status: companion presence preview and the first host-neutral discovery projection are implemented; live host integration is not connected.** The owner-side integration boundary is tracked in [issue #8](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/8).
 
 ## Why Hermit belongs here
 
@@ -47,4 +47,4 @@ Hermit's companion-side contract is being developed in [TheSingularityWorkshop.H
 
 The owner-side questions are recorded in [Singularity Laboratories issue #8](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/8): canonical read-only projections, safe first proposal target, mounting point, and version compatibility.
 
-No Laboratory API is invented by this document. The canonical projection and host adapter must be grounded in the existing Laboratory contracts and reviewed by this repository's owner before the integration is called live.
+The discovery projection is the canonical owner-side read-only starting point. A host adapter, explicit availability/session envelope, and Hermit consumer integration remain necessary before the integration is called live.
