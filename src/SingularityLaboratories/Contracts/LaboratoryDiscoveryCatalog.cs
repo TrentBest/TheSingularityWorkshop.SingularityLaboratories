@@ -59,7 +59,7 @@ public sealed class LaboratoryDiscoveryCatalog
                 workspace.RoomName,
                 Array.AsReadOnly(workspace.Apparatus.Select(item => new LaboratoryDiscoveryApparatus(
                     item.Id, item.Name, item.ApparatusType)).ToArray()),
-                workspace.Instruments.Select(instrument => new LaboratoryDiscoveryInstrument(
+                Array.AsReadOnly(workspace.Instruments.Select(instrument => new LaboratoryDiscoveryInstrument(
                     instrument.Id,
                     instrument.Name,
                     instrument.InstrumentType,
