@@ -48,8 +48,32 @@ public sealed class LaboratoryDiscoveryCatalog
         experiments ??= [];
 
         var overview = LaboratoryCampusOverview.Create(campus);
-        var workspaces = overview.Workspaces
-            .Select(workspace => new LaboratoryDiscoveryWorkspace(
+        var workspaces = overview.Workspaces.Select(workspace =>
+        {
+            var apparatus = workspace.Apparatus
+                .Select(item => new LaboratoryDiscoveryApparatus(item.Id, item.Name, item.ApparatusType))
+                .ToArray();
+            var instruments = workspace.Instruments.Select(instrument =>
+            {
+                var channels = instrument.MeasurementChannels
+                    .Select(channel => new LaboratoryDiscoveryMeasurementChannel(
+                        channel.Id,
+                        channel.Name,
+                        channel.Quantity,
+                        channel.UnitSymbol,
+                        channel.SamplingMode,
+                        channel.SamplesPerSecond))
+                    .ToArray();
+
+                return new LaboratoryDiscoveryInstrument(
+                    instrument.Id,
+                    instrument.Name,
+                    instrument.InstrumentType,
+                    instrument.InstrumentVersion,
+                    Array.AsReadOnly(channels));
+            }).ToArray();
+
+            return new LaboratoryDiscoveryWorkspace(
                 workspace.Id,
                 workspace.LaboratoryId,
                 workspace.LaboratoryName,
@@ -57,21 +81,9 @@ public sealed class LaboratoryDiscoveryCatalog
                 workspace.FacilityName,
                 workspace.RoomId,
                 workspace.RoomName,
-                Array.AsReadOnly(workspace.Apparatus.Select(item => new LaboratoryDiscoveryApparatus(
-                    item.Id, item.Name, item.ApparatusType)).ToArray()),
-                Array.AsReadOnly(workspace.Instruments.Select(instrument => new LaboratoryDiscoveryInstrument(
-                    instrument.Id,
-                    instrument.Name,
-                    instrument.InstrumentType,
-                    instrument.InstrumentVersion,
-                    Array.AsReadOnly(instrument.MeasurementChannels.Select(channel => new LaboratoryDiscoveryMeasurementChannel(
-                        channel.Id,
-                        channel.Name,
-                        channel.Quantity,
-                        channel.UnitSymbol,
-                        channel.SamplingMode,
-                        channel.SamplesPerSecond)).ToArray()))).ToArray()))
-            .ToArray();
+                Array.AsReadOnly(apparatus),
+                Array.AsReadOnly(instruments));
+        }).ToArray();
 
         var definitions = experiments.ToArray();
         if (definitions.Any(definition => definition is null))
