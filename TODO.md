@@ -40,6 +40,7 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 ### Documentation and experience
 
 - [x] Core Laboratory Manual and Technical Companion.
+- [x] Author the Laboratories-specific cinematic opening brief, including story beats, visitor handoff, CreatorNetwork media requirements, ownership boundaries, and a measured Visualize/Renderer GPU proof ladder. This is an authored plan, not a rendered cinematic or GPU implementation: [Cinematic Opening](docs/cinematic-opening.md).
 - [x] Three declared SURPS-oriented sourcebooks with book metadata, reading paths, cover art, and living diagrams.
 - [x] Pages source with capability atlas, campaign-draft workbench, fictional campus explorer, and NIGHT SIGNAL browser prototype.
 - [x] Upgrade the capability atlas into an accessible client-side explorer with full-text search, implementation-status filters, live result counts, empty-state feedback, keyboard focus treatment, and reduced-motion support. This filters authored repository descriptions only; it does not imply live host telemetry.
