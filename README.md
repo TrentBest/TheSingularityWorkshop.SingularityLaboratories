@@ -11,6 +11,8 @@
 
 **Project status:** [Repository work queue](TODO.md) · [Long-range roadmap](ROADMAP.md) · [Documentation index](docs/index.md)
 
+**Experience direction:** [Cinematic opening — From the Unknown to Evidence](docs/cinematic-opening.md) · a Laboratories-specific filmic introduction and the cross-repository plan for StoryBuilder, CreatorNetwork, Visualize, and Renderer.
+
 **Start with the books:** [The Living Laboratory — Core Manual](docs/laboratory-manual.md) · [Technical Companion](docs/laboratory-technical-companion.md) · [SURPS sourcebook catalogue](docs/books/index.md)
 
 **The Workshop's laboratory, experimentation, education, and research platform — from the subatomic to the astronomical.**
