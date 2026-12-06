@@ -4,7 +4,7 @@
 
 **Active branch:** `development`  
 **Release-aligned branch:** `master`  
-**Last status review:** 2026-11-24 (UTC)
+**Last status review:** 2026-12-06 (UTC)
 
 ## Status vocabulary
 
@@ -41,6 +41,7 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 - [x] Core Laboratory Manual and Technical Companion.
 - [x] Author the Laboratories-specific cinematic opening brief, including story beats, visitor handoff, CreatorNetwork media requirements, ownership boundaries, and a measured Visualize/Renderer GPU proof ladder. This is an authored plan, not a rendered cinematic or GPU implementation: [Cinematic Opening](docs/cinematic-opening.md).
+- [x] Update the cinematic brief's GPU evidence boundary after Visualize's indexed-instanced Vulkan pixel proof: the current verified path is Mesa lavapipe software Vulkan, not physical-GPU, hardware-benchmark, cinematic-quality, or host-presentation evidence. Record MyVR's host-owned Vulkan boundary separately.
 - [x] Three declared SURPS-oriented sourcebooks with book metadata, reading paths, cover art, and living diagrams.
 - [x] Pages source with capability atlas, campaign-draft workbench, fictional campus explorer, and NIGHT SIGNAL browser prototype.
 - [x] Upgrade the capability atlas into an accessible client-side explorer with full-text search, implementation-status filters, live result counts, empty-state feedback, keyboard focus treatment, and reduced-motion support. This filters authored repository descriptions only; it does not imply live host telemetry.
@@ -54,7 +55,8 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Active work — next in execution order
 
-1. **NIGHT SIGNAL live host-feed integration — in progress.** The host-neutral facility status projection is implemented and CI verified. Connect ServerApp/host observations to it with reliable source and timestamp provenance; status semantics, authentication, authorization, and geometry remain host-owned.
+1. **Deterministic laboratory scene → Visualize Vulkan proof — planned.** [Issue #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) defines a narrow end-to-end fixture with stable scientific identities, Visualize public contracts, and software-Vulkan pixel evidence. Keep StoryBuilder's beat schema canonical; no graphics API leakage into Laboratories domain.
+2. **NIGHT SIGNAL live host-feed integration — in progress.** The host-neutral facility status projection is implemented and CI verified. Connect ServerApp/host observations to it with reliable source and timestamp provenance; status semantics, authentication, authorization, and geometry remain host-owned.
 2. **Host dashboard observation projection — [Issue #5](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/5).** Project trustworthy host observations into the existing dashboard and separate timeline. ServerApp has an optional RunId/RuntimeId-correlated observer seam in PR #22; its CI was reported passing by the host repository. Loaded membership is not provider invocation. Per-provider dispatch instrumentation remains a separate evidence gate. Keep the Laboratories core free of ServerApp dependencies.
 3. **SURPS living-book adoption — [Issue #6](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/6).** Finish the dual-adapter authoring standard, authoritative domain ownership/provenance, worked mechanics, meaningful living illustrations, and independent SURPS review. Current books are authored and structured; do not call the repository enrolled or independently approved.
 4. **Pages activation.** The build/validation pipeline is implemented on `development`; verify its CI run, then enable GitHub Pages with GitHub Actions as source and verify a successful deployment. Do not change repository Pages settings without explicit owner authorization.
