@@ -55,7 +55,7 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Active work — next in execution order
 
-1. **Deterministic laboratory scene → Visualize Vulkan proof — planned.** [Issue #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) defines a narrow end-to-end fixture with stable scientific identities, Visualize public contracts, and software-Vulkan pixel evidence. Keep StoryBuilder's beat schema canonical; no graphics API leakage into Laboratories domain.
+1. **Deterministic laboratory scene → Visualize Vulkan proof — planned.** [Laboratories #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) is coordinated with [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56). Visualize's public scene/frame/resource resolver, workload encoder, and offscreen Vulkan render entry point are already present; the missing implementation is the cross-repository scientific fixture and semantic-ID-to-draw mapping. Use the versioned educational electrical-to-lumped-thermal model and calorimetry facility, disclose assumptions/limitations, and label all scene dressing illustrative. Keep StoryBuilder's beat schema canonical; no graphics API leakage into Laboratories domain.
 2. **NIGHT SIGNAL live host-feed integration — in progress.** The host-neutral facility status projection is implemented and CI verified. Connect ServerApp/host observations to it with reliable source and timestamp provenance; status semantics, authentication, authorization, and geometry remain host-owned.
 3. **Host dashboard observation projection — [Issue #5](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/5).** Project trustworthy host observations into the existing dashboard and separate timeline. ServerApp has an optional RunId/RuntimeId-correlated observer seam in PR #22; its CI was reported passing by the host repository. Loaded membership is not provider invocation. Per-provider dispatch instrumentation remains a separate evidence gate. Keep the Laboratories core free of ServerApp dependencies.
 4. **SURPS living-book adoption — [Issue #6](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/6).** Finish the dual-adapter authoring standard, authoritative domain ownership/provenance, worked mechanics, meaningful living illustrations, and independent SURPS review. Current books are authored and structured; do not call the repository enrolled or independently approved.
@@ -98,18 +98,18 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Verification and release gates
 
-**Latest observed CI snapshot (2026-11-24 UTC):**
+**Latest observed CI snapshot (2026-12-06 UTC):**
 
-- **.NET:** full workflow passed — [run #451](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/45331116264), commit `3083c579fb34665757de45b3e86f06454a250bd2`. This includes narrative persistence round-trip and identity checks, FSM_Execution safe-escape/death/cancellation tests, version-bound room/apparatus/instrument/channel mapping, active/expired/wrong-role staff assignment tests, complete facility status projection validation, and successful persistence, workflow, Physics, and MicroBundle builds. Subsequent commits update documentation and task status only. Subsequent commits are documentation/status updates.
-- **Documentation/SURPS:** passed after the facility-status projection documentation, README, roadmap, and task-ledger updates — [run #78](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/45331408705), commit `f0a8bc81`. The validator checks the canonical work-queue sections and README/docs-index links, and the workflow runs when `TODO.md` changes.
-- **Pages deployment:** prior attempt failed on commit `64817451` — [run #114](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/45331289489). GitHub reports the deploy job failed, but its logs are no longer retrievable. The replacement build/validation pipeline is implemented on `development`; its first CI result is pending. The site is not verified live; the repository Pages setting still requires owner enablement and a successful deployment.
-- **Branches:** last inventory returned exactly `development` and `master`.
+- **.NET:** full workflow passed — [run #503](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430855), commit `607a2a00fe39b0237fd17f7c8962da68288f7188`. The run checked out the repository-source dependencies, restored and built FSM_COS against those sources, ran the laboratory domain/adapter tests, and built persistence, FSM_Execution, Physics, and MicroBundle adapters.
+- **Documentation/SURPS:** passed — [run #108](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430812), validating sourcebook declarations, links, and the Pages entry point.
+- **Pages:** build and site validation passed — [run #128](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47624582246). The publish-through-CiAi job was skipped; no deployment occurred. The repository Pages setting still requires owner enablement and a successful explicitly authorized deployment.
+- **Branches:** the latest inventory remains exactly `development` and `master`.
 
-- [x] .NET tests and all adapter builds passed in run #451.
-- [x] Documentation/SURPS validation passed after facility-status projection and task-ledger updates (run #78).
-- [ ] Pages build/validation pipeline passed in CI.
-- [ ] Pages deployment verified after Pages is enabled.
-- [x] Exactly two active branches remain: `development` and `master` (last checked 2026-11-24 UTC).
+- [x] .NET tests and all adapter builds passed in run #503.
+- [x] Documentation/SURPS validation passed in run #108.
+- [x] Pages artifact assembly and validation passed in run #128.
+- [ ] Pages deployment verified after Pages is enabled and deployment is explicitly authorized.
+- [x] Exactly two active branches remain: `development` and `master` (last checked 2026-12-06 UTC).
 - [x] No promotion to `master`, NuGet publication, or release action performed in this workstream.
 
 ## Maintenance rule
