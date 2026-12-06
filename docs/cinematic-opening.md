@@ -1,0 +1,102 @@
+# Cinematic Opening — Singularity Laboratories
+
+**Status:** authored direction and implementation plan; not yet a rendered cinematic, GPU proof, or CreatorNetwork media integration.
+
+## The experience we are making
+
+The opening is a short, cinematic invitation into scientific discovery. It should communicate the purpose of Singularity Laboratories before the visitor is asked to navigate a catalog or read documentation.
+
+**Core thought:** the unknown becomes investigable when curiosity is joined to method, measurement, evidence, and reproducibility.
+
+The opening must feel like entering a living research institution—not watching a product advertisement. Its final image should resolve into an explorable laboratory environment, with the visitor in control.
+
+## First cut: “From the Unknown to Evidence”
+
+Target duration: 55–75 seconds, with a persistent, accessible Skip control. The sequence is a proposed editorial target, not a claim that the assets or runtime already exist.
+
+| Beat | Picture and movement | Sound direction | Meaning |
+|---|---|---|---|
+| 01 · The unknown | Begin in near-black. A sparse field of distant points slowly reveals scale; camera moves through cosmic structure toward a single luminous phenomenon. | A restrained low-frequency bed; delicate spatial details emerge rather than a conventional trailer hit. | Discovery starts with something not yet understood. |
+| 02 · A question | The phenomenon resolves into a question represented visually: a pattern, anomaly, or changing signal. The camera follows it inward. | A small tonal motif appears; a subtle pulse establishes a sense of inquiry. | Observation becomes a question worth testing. |
+| 03 · Build the experiment | Transition through a continuous visual match into a laboratory apparatus. Components assemble with purposeful motion; materials, fields, and instruments become legible. | Mechanical textures and precise instrument sounds, designed as musical rhythm rather than random noise. | Experiments are designed, configured, and bounded. |
+| 04 · Measure | Show a phenomenon evolving; instruments sample it and produce channels, traces, and measurements. Camera moves between the physical scene and its abstract data. | The score gains harmonic structure; measurement sounds are sparse, meaningful cues. | Instruments turn events into observations with units and limits. |
+| 05 · Challenge the result | A scenario branches; competing outcomes appear. One result is questioned, assumptions are exposed, and provenance follows the surviving evidence. | A moment of tension, then a clear resolving motif—not a triumphal claim of certainty. | Results need context, uncertainty, and traceable history. |
+| 06 · The institution | Pull back to reveal connected workspaces and disciplines. The scene communicates that the same portable laboratory can be hosted in different worlds. | Motif broadens into the main theme. | Laboratories are portable capabilities, not merely buildings. |
+| 07 · Invitation | Camera settles at an entrance or orientation point. The title resolves: **Singularity Laboratories — Explore. Experiment. Understand.** | Theme resolves and leaves room for the visitor's first action. | The visitor is now the investigator. |
+
+The sequence may use scientific imagery, but any displayed values, labels, or outcomes must either be sourced from real repository data or clearly marked as illustrative. A cinematic visual is not a scientific validation claim.
+
+## Visitor handoff
+
+After the opening, the visitor should enter the experience rather than land on a conventional scrolling marketing page.
+
+- Offer **Enter** and **Skip**; allow replay from an obvious control.
+- Respect reduced-motion preferences and provide a static/low-motion route.
+- Do not autoplay audio before user interaction. Provide a clear mute/volume control once the visitor opts in.
+- Preserve keyboard access, visible focus, captions or a text transcript for meaningful narration, and a non-audio route through the same information.
+- The first interactive destination should be a compact laboratory orientation space. From there, visitors can choose a research mission and move into the campus, capability atlas, NIGHT SIGNAL, or campaign workbench.
+- The later FPS/RPG navigation mode is a host/experience interaction decision. This opening should hand off cleanly to either first-person WASD/arrow navigation or click-to-move avatar navigation without hard-coding either control scheme into the scientific domain.
+
+## Ownership and cross-repository pipeline
+
+| Concern | Owner | Contract at this boundary |
+|---|---|---|
+| Story premise, narration, beat order, timing, scene intent, localization, and revisions | StoryBuilder | Supplies the canonical authored sequence and provenance. The opening must remain editable as a story, not be buried in page code. |
+| Creator-approved music, score stems, sound effects, voice, and alternate representations | CreatorNetwork and the relevant creator | Supplies references to approved, versioned media plus attribution, rights, intended-use, and provenance declarations. A reference is not proof that media bytes are reachable or that a license permits every use. |
+| Laboratory facts, experiment identity, instrument semantics, measurements, result lineage, and evidence limits | Singularity Laboratories | Supplies factual subject matter and exact source identities. It does not own the cinematic narrative or media rights. |
+| Observer-relative detail, representation selection, and render work description | Renderer | Decides what representation and work are justified for the observer. It should not become the owner of story meaning. |
+| Scene presentation, visual resources, frame execution, backend integration, diagnostics | Visualize | Turns scene/presentation inputs into visible output. It should not invent laboratory facts or silently claim GPU execution when using a CPU/SVG path. |
+| Window, input, audio-device permissions, and final host experience | AnyApp / host | Owns platform lifecycle, input and audio permissions, and the final user-facing experience. |
+
+StoryBuilder's future coordination should bind the authored beats to stable scene and media references. Laboratories should not independently invent a competing story format. CreatorNetwork remains a publication/portability boundary; it is not the audio editor, capture engine, transcoder, or player.
+
+## Media requirements for CreatorNetwork
+
+For the first cut, request a coherent, original score package rather than unrelated stock clips:
+
+- Main theme, 55–75 second edit, with clean intro and outro.
+- Stems or separated layers for low-frequency bed, harmonic motif, rhythmic/mechanical layer, and climax/resolution, where the creator can provide them.
+- Short transition and impact cues that can be mixed without forcing every visitor to hear the full score.
+- A small designed SFX library: ambient lab room tone, instrument activation, controlled mechanical movement, measurement cues, data/field transitions, and restrained cinematic transitions.
+- Optional narration and a caption/transcript source, with voice and language variants represented explicitly.
+- Loopable ambient beds for the interactive space after the opener.
+
+Each selected asset must retain its creator, publication/asset identity, exact revision, attribution, rights declaration, intended uses, media type, and integrity metadata when available. Confirm the actual permission scope for public Pages playback, modification/editing, synchronization with visuals, redistribution, and commercial use before integration. Do not assume that display permission grants derivative, download, or commercial rights. Keep a fallback silent experience and do not block entry if media delivery is unavailable.
+
+The current CreatorNetwork documentation describes publication and media portability boundaries, but does not establish that a production audio authoring, transcoding, hosting, or streaming service is ready. The opener can begin with locally authored, clearly licensed placeholder assets while the creator workflow is developed; placeholders must not be misrepresented as CreatorNetwork-delivered media.
+
+## Visualize and GPU ambition — honest proof ladder
+
+The visual target is ambitious: cinematic scale, physically coherent lighting/material response, fluid camera motion, rich apparatus detail, atmospheric transitions, and a high-quality final composition. The implementation must climb a measurable proof ladder.
+
+1. **Scene specification:** author a stable, data-driven scene with named beats, camera intent, semantic objects, transitions, and deterministic timing. Keep scientific meaning separate from its visual representation.
+2. **Visualize scene proof:** construct the opening scene through Visualize's public scene/frame contracts. Preserve stable semantic identities and deterministic output.
+3. **Renderer handoff:** feed observer-selected representations and platform-neutral render commands into the visual pipeline. Show which detail was selected and why.
+4. **First real GPU execution:** produce one real frame from a RenderFrame, translate it into a Workshop-owned GPU packet, upload the minimum resources, execute a draw on real GPU hardware, and measure CPU preparation, transfer, GPU execution, and presentation separately.
+5. **Cinematic GPU workload:** add instancing, material/shader inputs, lighting, particles/volumetrics, post-processing, and scene streaming only as the concrete backend proves each capability. Benchmark frame time, memory, command count, upload cost, and quality at representative resolutions.
+6. **Host integration:** run the same authored scene through the intended AnyApp/browser host path, with capability detection and graceful fallback.
+
+**Current evidence boundary:** Visualize's repository documents a direct CPU/static-SVG backend and perspective-projection proofs; it explicitly does not yet establish a production GPU renderer. Renderer defines a platform-neutral GPU input contract and a Workshop-owned GPU-layer direction; the concrete real-GPU backend remains a separate milestone. Therefore this opener must not be described as GPU-rendered until a real hardware execution path is implemented and measured. SVG can still serve as a deterministic storyboard, diagrams, fallback, and authored UI layer; it is not the final high-fidelity cinematic target.
+
+GPU ambition should not become GPU dependency for every visitor. Select a capable path when available, scale quality to measured capabilities, and preserve a usable fallback. No specific graphics API is selected by this document.
+
+## Acceptance gates
+
+- [ ] StoryBuilder authors and versions the opening beats, timing, narration/captions, and scene intent.
+- [ ] The opener explains the Laboratory's purpose without relying on a README or a long text page.
+- [ ] Every scientific statement and visualized measurement has an identified source or is visibly illustrative.
+- [ ] Creator media references resolve to exact approved assets and retain attribution, rights, revision, and provenance.
+- [ ] Public playback, modification, synchronization, redistribution, and commercial-use permissions are verified separately.
+- [ ] The visitor can skip, replay, mute, use reduced motion, and enter without audio or media-provider availability.
+- [ ] Visualize consumes a stable scene specification and produces deterministic scene/frame evidence.
+- [ ] Renderer-to-Visualize handoff is demonstrated with the platform-neutral command contract.
+- [ ] A real GPU frame is executed and independently measured before the cinematic is labelled GPU-rendered.
+- [ ] Pages/AnyApp experience works responsively and hands off to the chosen navigation mode.
+- [ ] Automated checks validate local assets, media metadata, accessibility alternatives, and all navigation targets.
+
+## Coordination notes
+
+- This is the Laboratories-specific story and scene brief. Other repositories should create their own cinematic stories using the shared pipeline, not reuse this laboratory narrative.
+- StoryBuilder coordination is expected; until its canonical scene/story contract is agreed, this document is a local direction and must not be treated as an upstream StoryBuilder schema.
+- CreatorNetwork media work must be coordinated with the creators and their actual rights declarations. Do not upload or republish third-party music/SFX merely because they are available.
+- Keep all implementation on development. Do not publish packages, change master, or deploy Pages as part of this work.
