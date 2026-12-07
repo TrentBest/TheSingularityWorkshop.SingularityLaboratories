@@ -50,6 +50,12 @@ After the opening, the visitor should enter the experience rather than land on a
 
 StoryBuilder's future coordination should bind the authored beats to stable scene and media references. Laboratories should not independently invent a competing story format. CreatorNetwork remains a publication/portability boundary; it is not the audio editor, capture engine, transcoder, or player.
 
+## Scientific specimen source for the first scene
+
+The first source-backed scene specimen is maintained in [`samples/ScientificSceneSpecimen/`](../samples/ScientificSceneSpecimen/README.md). Its versioned manifest links the educational electrical-to-lumped-thermal experiment to an illustrative facility, apparatus, instruments, measurement channels, expected model observation, and stable semantic scene identities. The fixture test constructs the real Laboratories facility contracts and calls the Physics adapter; it does not invent a second equation implementation.
+
+The expected values are deterministic **educational model output**, not physical measurements or calibrated instrument telemetry. The facility and equipment are illustrative. The scene may surround them with cinematic architecture, apparatus geometry, light, atmosphere, and camera motion, but must preserve source identities, model version, assumptions, limitations, and evidence class. The Visualize-side consumer and pixel assertions remain tracked in [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56); Laboratories' source fixture is tracked in [Laboratories #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10).
+
 ## Media requirements for CreatorNetwork
 
 For the first cut, request a coherent, original score package rather than unrelated stock clips:
@@ -88,7 +94,8 @@ GPU ambition should not become GPU dependency for every visitor. Select a capabl
 
 ## Acceptance gates
 
-- [ ] StoryBuilder authors and versions the opening beats, timing, narration/captions, and scene intent.
+- [ ] StoryBuilder authors and versions the opening beats, timing, narration/captions, and scene intent through the canonical contract tracked in [StoryBuilder #32](https://github.com/TrentBest/StoryBuilder/issues/32).
+- [ ] Visualize consumes the shared [Scientific Scene Specimen](../samples/ScientificSceneSpecimen/specimen.json) without copying its scientific values and verifies stable semantic IDs in the Vulkan pixel proof.
 - [ ] The opener explains the Laboratory's purpose without relying on a README or a long text page.
 - [ ] Every scientific statement and visualized measurement has an identified source or is visibly illustrative.
 - [ ] Creator media references resolve to exact approved assets and retain attribution, rights, revision, and provenance.
