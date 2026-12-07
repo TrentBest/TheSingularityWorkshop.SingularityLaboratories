@@ -4,7 +4,7 @@
 
 **Active branch:** `development`  
 **Release-aligned branch:** `master`  
-**Last status review:** 2026-12-06 (UTC)
+**Last status review:** 2026-12-07 (UTC)
 
 ## Status vocabulary
 
@@ -55,7 +55,7 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Active work — next in execution order
 
-1. **Deterministic laboratory scene → Visualize Vulkan proof — planned.** [Laboratories #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) is coordinated with [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56). Visualize's public scene/frame/resource resolver, workload encoder, and offscreen Vulkan render entry point are already present; the missing implementation is the cross-repository scientific fixture and semantic-ID-to-draw mapping. Use the versioned educational electrical-to-lumped-thermal model and calorimetry facility, disclose assumptions/limitations, and label all scene dressing illustrative. Keep StoryBuilder's beat schema canonical; no graphics API leakage into Laboratories domain.
+1. **Deterministic laboratory scene → Visualize Vulkan proof — planned.** [Laboratories #10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) is coordinated with [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56) and [StoryBuilder #32](https://github.com/TrentBest/StoryBuilder/issues/32), which now owns the cross-repository canonical authored scene/beat contract. Visualize's public scene/frame/resource resolver, workload encoder, and offscreen Vulkan render entry point are already present; the missing implementation is the cross-repository scientific fixture and semantic-ID-to-draw mapping. Use the versioned educational electrical-to-lumped-thermal model and calorimetry facility, disclose assumptions/limitations, and label all scene dressing illustrative. Keep StoryBuilder's beat schema canonical; no graphics API leakage into Laboratories domain.
 2. **NIGHT SIGNAL live host-feed integration — in progress.** The host-neutral facility status projection is implemented and CI verified. Connect ServerApp/host observations to it with reliable source and timestamp provenance; status semantics, authentication, authorization, and geometry remain host-owned.
 3. **Host dashboard observation projection — [Issue #5](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/5).** Project trustworthy host observations into the existing dashboard and separate timeline. ServerApp has an optional RunId/RuntimeId-correlated observer seam in PR #22; its CI was reported passing by the host repository. Loaded membership is not provider invocation. Per-provider dispatch instrumentation remains a separate evidence gate. Keep the Laboratories core free of ServerApp dependencies.
 4. **SURPS living-book adoption — [Issue #6](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/6).** Finish the dual-adapter authoring standard, authoritative domain ownership/provenance, worked mechanics, meaningful living illustrations, and independent SURPS review. Current books are authored and structured; do not call the repository enrolled or independently approved.
@@ -98,12 +98,13 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Verification and release gates
 
-**Latest observed CI snapshot (2026-12-06 UTC):**
+**Latest observed CI snapshot (2026-12-07 UTC):**
 
-- **.NET:** full workflow passed — [run #503](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430855), commit `607a2a00fe39b0237fd17f7c8962da68288f7188`. The run checked out the repository-source dependencies, restored and built FSM_COS against those sources, ran the laboratory domain/adapter tests, and built persistence, FSM_Execution, Physics, and MicroBundle adapters.
-- **Documentation/SURPS:** passed — [run #108](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430812), validating sourcebook declarations, links, and the Pages entry point.
+- **.NET:** full workflow passed — [run #503](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430855), commit `607a2a00fe39b0237fd17f7c8962da68288f7188`; subsequent TODO evidence-refresh commit validation also passed in [run #47700203645](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47700203645). The run checked out the repository-source dependencies, restored and built FSM_COS against those sources, ran the laboratory domain/adapter tests, and built persistence, FSM_Execution, Physics, and MicroBundle adapters.
+- **Documentation/SURPS:** passed — [run #108](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47627430812); the evidence-refresh commit also passed [run #47700203659](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47700203659), validating sourcebook declarations, links, and the Pages entry point.
 - **Pages:** build and site validation passed — [run #128](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47624582246). The publish-through-CiAi job was skipped; no deployment occurred. The repository Pages setting still requires owner enablement and a successful explicitly authorized deployment.
-- **Branches:** the latest inventory remains exactly `development` and `master`.
+- **Visualize cross-repository scene path:** [run #47700376819](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47700376819) passed all four jobs, including the public scene/frame/resource/workload path and software Vulkan indexed-instanced pixel proof. This is not yet a Laboratories specimen integration or physical-GPU/host-presentation proof.
+- **Branches:** Laboratories remains exactly `development` and `master`.
 
 - [x] .NET tests and all adapter builds passed in run #503.
 - [x] Documentation/SURPS validation passed in run #108.
