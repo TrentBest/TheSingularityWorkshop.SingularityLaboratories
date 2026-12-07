@@ -54,7 +54,7 @@ public sealed class ScientificSceneSpecimenTests
                 x.GetProperty("instrumentId").GetString()!,
                 x.GetProperty("quantity").GetString()!,
                 x.GetProperty("unitSymbol").GetString()!,
-                Enum.Parse<MeasurementSamplingMode>(x.GetProperty("samplingMode").GetString()!, false)));
+                Enum.Parse<MeasurementSamplingMode>(x.GetProperty("samplingMode").GetString()!, false))));
 
         Assert.That(facility.Rooms, Has.Count.EqualTo(1));
         Assert.That(facility.Apparatus, Has.Count.EqualTo(1));
