@@ -17,6 +17,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="../../samples/ScientificSceneSpecimen/specimen.json" Link="Fixtures/scientific-scene-specimen.json" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="../../src/SingularityLaboratories/SingularityLaboratories.csproj" />
     <ProjectReference Include="../../src/Laboratory.Persistence/Laboratory.Persistence.csproj" />
     <ProjectReference Include="../../src/Laboratory.ExecutionAdapter/Laboratory.ExecutionAdapter.csproj" />
