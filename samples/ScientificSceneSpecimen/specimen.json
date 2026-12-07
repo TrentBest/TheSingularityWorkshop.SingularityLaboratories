@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "singularity-laboratories.electrical-thermal-teaching-specimen",
+  "fixtureVersion": "1.0.0",
+  "evidenceClass": "deterministic-educational-model-fixture",
+  "scientificStatus": "illustrative-model-output-not-physical-measurement",
+  "facility": {
+    "id": "teaching-calorimetry-facility",
+    "version": "1.0.0",
+    "name": "Teaching Calorimetry Facility",
+    "rooms": [
+      {
+        "id": "electrical-thermal-bench",
+        "name": "Electrical and Thermal Bench",
+        "purpose": "Illustrative teaching station for fixed-voltage resistive demand and lumped thermal energy transfer."
+      }
+    ],
+    "apparatus": [
+      {
+        "id": "dc-resistive-heater",
+        "name": "DC Resistive Heater Assembly",
+        "apparatusType": "resistive-load-and-thermal-body",
+        "roomId": "electrical-thermal-bench",
+        "description": "Illustrative electrical load coupled to a lumped thermal body; not a physical appliance specification."
+      }
+    ],
+    "instruments": [
+      {
+        "id": "electrical-meter",
+        "name": "Electrical Meter",
+        "instrumentType": "electrical-model-observer",
+        "apparatusId": "dc-resistive-heater",
+        "instrumentVersion": "1.0.0",
+        "calibrationReference": "illustrative-not-calibrated"
+      },
+      {
+        "id": "thermal-state-probe",
+        "name": "Lumped Thermal State Probe",
+        "instrumentType": "model-state-observer",
+        "apparatusId": "dc-resistive-heater",
+        "instrumentVersion": "1.0.0",
+        "calibrationReference": "illustrative-not-calibrated"
+      }
+    ],
+    "measurementChannels": [
+      {
+        "id": "bus-voltage",
+        "name": "Bus voltage",
+        "instrumentId": "electrical-meter",
+        "quantity": "electric-potential",
+        "unitSymbol": "V",
+        "samplingMode": "OnDemand"
+      },
+      {
+        "id": "load-current",
+        "name": "Load current",
+        "instrumentId": "electrical-meter",
+        "quantity": "electric-current",
+        "unitSymbol": "A",
+        "samplingMode": "OnDemand"
+      },
+      {
+        "id": "electrical-demand",
+        "name": "Electrical demand",
+        "instrumentId": "electrical-meter",
+        "quantity": "power",
+        "unitSymbol": "W",
+        "samplingMode": "OnDemand"
+      },
+      {
+        "id": "thermal-temperature",
+        "name": "Lumped-body temperature",
+        "instrumentId": "thermal-state-probe",
+        "quantity": "thermodynamic-temperature",
+        "unitSymbol": "K",
+        "samplingMode": "OnDemand"
+      },
+      {
+        "id": "thermal-energy-transfer",
+        "name": "Thermal energy transfer",
+        "instrumentId": "thermal-state-probe",
+        "quantity": "energy",
+        "unitSymbol": "J",
+        "samplingMode": "OnDemand"
+      }
+    ]
+  },
+  "experiment": {
+    "id": "electrical-thermal-coupling",
+    "version": "1.0.0",
+    "modelId": "TheSingularityWorkshop.Physics.Experiments.ElectricalThermalCouplingExperiment",
+    "modelVersion": "0.1.0-alpha.1",
+    "validationLevel": "EducationalModel",
+    "configuration": {
+      "schemaVersion": 1,
+      "contentType": "application/json",
+      "payload": {
+        "BusVoltageVolts": 12,
+        "ResistanceOhms": 6,
+        "GenerationCapacityWatts": 100,
+        "DurationSeconds": 10,
+        "AbsorbedPowerFraction": 0.5,
+        "InitialMassKilograms": 2,
+        "InitialTemperatureKelvin": 300,
+        "SpecificHeatCapacityJoulesPerKilogramKelvin": 500,
+        "ReferenceTemperatureKelvin": 273.15
+      }
+    },
+    "expectedObservation": {
+      "BusVoltageVolts": 12,
+      "GenerationCapacityWatts": 100,
+      "DemandWatts": 24,
+      "TotalCurrentAmperes": 2,
+      "RemainingCapacityWatts": 76,
+      "IsOverloaded": false,
+      "ElectricalEnergyJoules": 240,
+      "ThermalEnergyTransferJoules": 120,
+      "EnergyNotTransferredToThermalBodyJoules": 120,
+      "FinalTemperatureKelvin": 300.12
+    }
+  },
+  "sceneEntities": [
+    {
+      "semanticId": "lab.electrical.bus",
+      "source": "experiment.configuration.BusVoltageVolts",
+      "role": "electrical-bus",
+      "label": "12 V DC bus"
+    },
+    {
+      "semanticId": "lab.electrical.resistive-load",
+      "source": "facility.apparatus/dc-resistive-heater",
+      "role": "resistive-load",
+      "label": "6 Ω resistive load"
+    },
+    {
+      "semanticId": "lab.thermal.lumped-body",
+      "source": "experiment.configuration.InitialMassKilograms+SpecificHeatCapacityJoulesPerKilogramKelvin",
+      "role": "lumped-thermal-body",
+      "label": "2 kg lumped thermal body"
+    },
+    {
+      "semanticId": "lab.instrument.electrical-meter",
+      "source": "facility.instruments/electrical-meter",
+      "role": "instrument",
+      "label": "Electrical model observer"
+    },
+    {
+      "semanticId": "lab.instrument.thermal-probe",
+      "source": "facility.instruments/thermal-state-probe",
+      "role": "instrument",
+      "label": "Lumped thermal state observer"
+    }
+  ],
+  "provenance": {
+    "sourceRepository": "TrentBest/TheSingularityWorkshop.SingularityLaboratories",
+    "sourceBranch": "development",
+    "sourceModelAdapter": "src/Laboratory.PhysicsAdapter/ElectricalThermalCouplingModel.cs",
+    "sourceTest": "tests/SingularityLaboratories.Tests/ElectricalThermalCouplingModelTests.cs",
+    "notes": [
+      "The model adapter delegates calculation to the Physics implementation; this fixture does not duplicate its equations.",
+      "The facility, instruments, and channels are illustrative semantic declarations, not a real installed facility or calibrated equipment.",
+      "Expected observations are deterministic educational model outputs, not physical measurements, telemetry, validated engineering predictions, or safety certification.",
+      "Scene geometry, materials, lighting, and camera placement are presentation choices and must not alter scientific identities or values."
+    ]
+  }
+}
