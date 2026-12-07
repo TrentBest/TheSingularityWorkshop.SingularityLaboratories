@@ -1,6 +1,6 @@
 # Cinematic Opening — Singularity Laboratories
 
-**Status:** authored direction and implementation plan; not yet a rendered cinematic, GPU proof, or CreatorNetwork media integration.
+**Status:** authored direction and implementation plan; not yet a rendered cinematic or CreatorNetwork media integration. A Laboratories-backed software-Vulkan specimen/pixel proof exists, but it is not physical-GPU, benchmark, or host-presentation evidence.
 
 ## The experience we are making
 
@@ -78,7 +78,7 @@ The visual target is ambitious: cinematic scale, physically coherent lighting/ma
 1. **Scene specification:** author a stable, data-driven scene with named beats, camera intent, semantic objects, transitions, and deterministic timing. Keep scientific meaning separate from its visual representation.
 2. **Visualize scene proof:** construct the opening scene through Visualize's public scene/frame contracts. Preserve stable semantic identities and deterministic output.
 3. **Renderer handoff:** feed observer-selected representations and platform-neutral render commands into the visual pipeline. Show which detail was selected and why.
-4. **First real GPU execution:** produce one real frame from a RenderFrame, translate it into a Workshop-owned GPU packet, upload the minimum resources, execute a draw on real GPU hardware, and measure CPU preparation, transfer, GPU execution, and presentation separately.
+4. **Physical-GPU execution and benchmark:** produce a frame from a Renderer frame, translate it into a Workshop-owned GPU packet, upload the minimum resources, execute a draw on a named physical GPU/driver, and measure CPU preparation, transfer, GPU execution, and presentation separately. The current software-Vulkan specimen proof establishes the contract and pixel assertions, not this hardware gate.
 5. **Cinematic GPU workload:** add instancing, material/shader inputs, lighting, particles/volumetrics, post-processing, and scene streaming only as the concrete backend proves each capability. Benchmark frame time, memory, command count, upload cost, and quality at representative resolutions.
 6. **Host integration:** run the same authored scene through the intended AnyApp/browser host path, with capability detection and graceful fallback.
 
@@ -103,7 +103,7 @@ GPU ambition should not become GPU dependency for every visitor. Select a capabl
 - [ ] The visitor can skip, replay, mute, use reduced motion, and enter without audio or media-provider availability.
 - [ ] Visualize consumes a stable scene specification and produces deterministic scene/frame evidence.
 - [ ] Renderer-to-Visualize handoff is demonstrated with the platform-neutral command contract.
-- [ ] A real GPU frame is executed and independently measured before the cinematic is labelled GPU-rendered.
+- [ ] A physical-GPU frame is executed and independently measured before the cinematic is labelled hardware-verified.
 - [ ] Pages/AnyApp experience works responsively and hands off to the chosen navigation mode.
 - [ ] Automated checks validate local assets, media metadata, accessibility alternatives, and all navigation targets.
 
