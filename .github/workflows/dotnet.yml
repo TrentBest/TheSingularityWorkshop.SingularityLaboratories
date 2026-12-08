@@ -32,12 +32,20 @@ jobs:
           repository: TrentBest/FSM_API
           ref: development
           path: dependencies/FSM_API
-      - name: Link FSM_API source into FSM_Execution's expected submodule path
+      - name: Normalize FSM_Execution to the shared FSM_API checkout
         run: |
           set -euo pipefail
-          target="dependencies/FSM_Execution/fsm-api"
-          rm -rf "$target"
-          ln -s "$GITHUB_WORKSPACE/dependencies/FSM_API" "$target"
+          python3 - <<'PY'
+          from pathlib import Path
+
+          project = Path("dependencies/FSM_Execution/src/Execution.Workflow/Execution.Workflow.csproj")
+          source = project.read_text(encoding="utf-8")
+          old_reference = "../../fsm-api/FSM_API/FSM_API.csproj"
+          shared_reference = "../../../FSM_API/FSM_API/FSM_API.csproj"
+          if source.count(old_reference) != 1:
+              raise SystemExit("Expected exactly one FSM_API submodule reference in FSM_Execution.")
+          project.write_text(source.replace(old_reference, shared_reference), encoding="utf-8")
+          PY
       - name: Check out FSM_UserIO source
         uses: actions/checkout@v4
         with:
