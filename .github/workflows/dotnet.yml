@@ -32,6 +32,12 @@ jobs:
           repository: TrentBest/FSM_API
           ref: development
           path: dependencies/FSM_API
+      - name: Link FSM_API source into FSM_Execution's expected submodule path
+        run: |
+          set -euo pipefail
+          target="dependencies/FSM_Execution/fsm-api"
+          rm -rf "$target"
+          ln -s "$GITHUB_WORKSPACE/dependencies/FSM_API" "$target"
       - name: Check out FSM_UserIO source
         uses: actions/checkout@v4
         with:
