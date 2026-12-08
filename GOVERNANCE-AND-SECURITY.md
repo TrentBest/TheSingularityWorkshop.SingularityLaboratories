@@ -19,7 +19,7 @@ A laboratory needs accountable people, not just experiment definitions. The doma
 | Technician | Maintains apparatus, instruments, calibration, and operational readiness |
 | Researcher | Conducts and documents research within approved laboratory boundaries |
 
-The first staff contract, `LaboratoryStaffAssignment`, records a host-issued opaque principal reference, laboratory identity, responsibility, assigning principal, and optional UTC expiry. Its `PrincipalId` is a host/account principal, not a City NPC/person ID. The contract does not currently link to a City character, authenticate the person, or grant permissions. A future identity bridge must be explicit and trusted.
+The `LaboratoryStaffAssignment` contract records a host-issued opaque principal reference, laboratory identity, responsibility, assigning principal, and optional UTC expiry. The assignment is immutable once stored. `LaboratoryStaffAssignmentEvent` adds immutable lifecycle facts for creation, ending, and supersession, including effective/recorded UTC times, actor reference, reason, and (for supersession) the successor assignment identity. The event history is ordered by recorded time and event identity. Neither contract links automatically to a City character, authenticates the person, or grants permissions.
 
 Learners, students, guests, external reviewers, and observers are important participants, but they are not automatically staff. Their membership, course enrollment, guest access, and reviewer relationships should be modeled separately as those workflows are implemented. A principal may hold multiple assignments; role combinations and separation-of-duty rules belong in an explicit policy layer.
 
@@ -39,7 +39,7 @@ No passwords, API keys, session tokens, recovery codes, or other secrets belong 
 
 | Area | Laboratory domain responsibility | Host / platform responsibility |
 |---|---|---|
-| Membership and staffing | Record versioned/traceable responsibility assignments and review history | Verify identities, authorize assignment changes, revoke access, enforce separation of duties |
+| Membership and staffing | Record immutable responsibility assignments and append-only domain lifecycle history | Verify identities, authorize assignment changes, enforce revocation, and apply separation of duties |
 | Experiment execution | Declare risk, hazards, precautions, prohibited uses, validation evidence, resource estimates, and execution-admission requirements | Enforce policy, isolate workloads, constrain network/filesystem/process access, meter actual resource use, stop runaway work |
 | Data and results | Preserve provenance, immutable run identity, configuration snapshots, and disclosure metadata | Encrypt and back up storage, scope access, manage retention/deletion, prevent cross-tenant access |
 | Instruments and facilities | Describe apparatus, capabilities, calibration evidence, and operating boundaries | Secure physical devices, device credentials, firmware, network segments, and operator access |
@@ -66,7 +66,7 @@ These mechanisms are useful domain controls, but none independently certifies an
 The following capabilities remain future work unless and until separately implemented and verified:
 
 - Host-backed identity, authentication, authorization policies, and permission checks.
-- Staff assignment persistence, change history, revocation workflows, and role-combination/separation-of-duty policy.
+- Staff assignment snapshots and immutable lifecycle-event persistence are implemented. A trusted-host revocation workflow, lifecycle transition policy, protected/tamper-evident audit, and role-combination/separation-of-duty policy remain future work.
 - Learner, guest, reviewer, class-roster, and research-workspace membership models.
 - Fine-grained resource scopes (laboratory, facility, apparatus, experiment, dataset, run, and publication).
 - Runtime resource metering, sandboxing, isolation, network policy, and reliable cancellation enforcement.
@@ -89,4 +89,4 @@ The following capabilities remain future work unless and until separately implem
 
 ## 7. Security posture of the current implementation
 
-The current repository is a host-neutral domain and workflow foundation, not a hardened multi-tenant service. Its contracts can describe staff responsibility, safety disclosures, review evidence, and execution admission. A production host still needs to supply and verify identity, authorization, storage protection, workload isolation, audit infrastructure, and operational security before exposing sensitive or high-consequence laboratories.
+The current repository is a host-neutral domain and workflow foundation, not a hardened multi-tenant service. It persists immutable staff assignment snapshots and append-only domain lifecycle events, but the filesystem event store is not tamper-evident and does not prove that the actor was authenticated or authorized. It does not enforce event-sequence rules or revoke host permissions. A production host still needs to supply and verify identity, authorization, revocation enforcement, protected audit storage, workload isolation, and operational security before exposing sensitive or high-consequence laboratories.
