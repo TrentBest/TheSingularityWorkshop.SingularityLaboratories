@@ -28,6 +28,7 @@ Host-specific presentation must remain an adapter around the laboratory domain, 
 | Laboratory.ExecutionAdapter | Register laboratory experiment invocation as an explicit FSM_Execution workflow handler; does not reimplement workflow lifecycle |
 | Laboratory.PhysicsAdapter | Map a strict, versioned laboratory configuration to an existing Physics model and return unit-explicit observations |
 | Laboratory.MicroBundleAdapter | Expose portable laboratory/facility catalogs as a typed MicroBundle provider; no host service locator or presentation dependency |
+| Laboratory.Persistence | Persist immutable experiment runs, campaign attempts, authoring templates, and staff-responsibility assignments; persistence does not imply authorization or protected audit |
 | Renderer | Rendering experience, consumed as a MicroBundle |
 | Visualization | Visual, spatial, pixel/world representation, consumed as a MicroBundle |
 | The Singularity Workshop | Direct host and discovery surface for laboratory tools and experiences |
