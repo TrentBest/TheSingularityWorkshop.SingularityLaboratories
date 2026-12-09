@@ -113,6 +113,22 @@ public sealed class LaboratoryStaffAssignmentLifecyclePolicyTests
         Assert.That(result.Errors, Has.Some.Contains("cannot supersede itself"));
     }
 
+    [Test]
+    public void Evaluate_RejectsDuplicateEventIdentities()
+    {
+        var assignment = CreateAssignment();
+        var duplicateId = "event-duplicate";
+        var result = LaboratoryStaffAssignmentLifecyclePolicy.Evaluate(assignment, new[]
+        {
+            CreateEvent(duplicateId, LaboratoryStaffAssignmentEventKind.Created, AssignedAt, RecordedAt),
+            CreateEvent(duplicateId, LaboratoryStaffAssignmentEventKind.Ended,
+                AssignedAt.AddDays(1), AssignedAt.AddDays(1).AddMinutes(1))
+        });
+
+        Assert.That(result.IsValid, Is.False);
+        Assert.That(result.Errors, Has.Some.Contains("appears more than once"));
+    }
+
     private static LaboratoryStaffAssignment CreateAssignment() =>
         new("assignment-1", "materials-lab", "principal-1", LaboratoryStaffRole.Technician, AssignedAt);
 
