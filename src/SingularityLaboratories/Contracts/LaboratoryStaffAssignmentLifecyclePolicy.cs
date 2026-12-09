@@ -25,6 +25,9 @@ public static class LaboratoryStaffAssignmentLifecyclePolicy
             return new LaboratoryStaffAssignmentLifecycleEvaluation(false, errors);
         }
 
+        foreach (var duplicate in history.GroupBy(item => item.EventId, StringComparer.Ordinal).Where(group => group.Count() > 1))
+            errors.Add($"Lifecycle event identity '{duplicate.Key}' appears more than once.");
+
         foreach (var item in history)
         {
             if (!string.Equals(item.AssignmentId, assignment.AssignmentId, StringComparison.Ordinal))
