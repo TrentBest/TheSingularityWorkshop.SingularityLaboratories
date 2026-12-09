@@ -70,6 +70,11 @@ public static class LaboratoryStaffAssignmentLifecyclePolicy
         if (terminalEvents.Length == 1 && terminalEvents[0].EffectiveAtUtc <= assignment.AssignedAtUtc)
             errors.Add("A terminal lifecycle event must be effective after assignment creation.");
 
+        if (terminalEvents.Length == 1 &&
+            terminalEvents[0].Kind == LaboratoryStaffAssignmentEventKind.Superseded &&
+            string.Equals(terminalEvents[0].SuccessorAssignmentId, assignment.AssignmentId, StringComparison.Ordinal))
+            errors.Add("An assignment cannot supersede itself.");
+
 
         return new LaboratoryStaffAssignmentLifecycleEvaluation(errors.Count == 0, errors);
     }
