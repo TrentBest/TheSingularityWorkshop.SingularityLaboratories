@@ -70,8 +70,6 @@ public static class LaboratoryStaffAssignmentLifecyclePolicy
         if (terminalEvents.Length == 1 && terminalEvents[0].EffectiveAtUtc <= assignment.AssignedAtUtc)
             errors.Add("A terminal lifecycle event must be effective after assignment creation.");
 
-        if (terminalEvents.Length == 0 && assignment.ExpiresAtUtc is not null)
-            errors.Add("An assignment with an expiry requires an explicit ending or supersession event.");
 
         return new LaboratoryStaffAssignmentLifecycleEvaluation(errors.Count == 0, errors);
     }
