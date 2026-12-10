@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import sys
+import shutil
+import subprocess
+import tempfile
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -16,8 +19,15 @@ class Document(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.ids: set[str] = set()
         self.links: list[tuple[str, str]] = []
+        self.scripts: list[str] = []
+        self._script_enabled = False
+        self._script_buffer: list[str] = []
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        if tag == "script":
+            script_type = (values.get("type") or "").lower()
+            self._script_enabled = script_type in {"", "text/javascript", "application/javascript", "module"}
+            self._script_buffer = []
         element_id = values.get("id")
         if element_id:
             if element_id in self.ids:
@@ -29,6 +39,14 @@ class Document(HTMLParser):
             value = values.get(attr)
             if value:
                 self.links.append((tag, value))
+    def handle_data(self, data: str) -> None:
+        if self._script_enabled:
+            self._script_buffer.append(data)
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "script" and self._script_enabled:
+            self.scripts.append("".join(self._script_buffer))
+            self._script_enabled = False
+            self._script_buffer = []
 
 def fail(message: str) -> None:
     errors.append(message)
@@ -66,6 +84,29 @@ else:
             parser.feed(path.read_text(encoding="utf-8"))
             parser.close()
             documents[path.resolve()] = parser
+            if path.name == "first-person.html":
+                page_text = path.read_text(encoding="utf-8")
+                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "not a live host"):
+                    if required not in page_text:
+                        fail(f"first-person experience is missing required interaction/evidence marker: {required}")
+            if parser.scripts:
+                node = shutil.which("node")
+                if node is None:
+                    fail(f"{path.relative_to(ROOT)}: Node.js is required to syntax-check inline scripts")
+                else:
+                    for script_index, script in enumerate(parser.scripts, start=1):
+                        suffix = ".mjs" if "type=\"module\"" in path.read_text(encoding="utf-8") else ".js"
+                        temp_path: Path | None = None
+                        try:
+                            with tempfile.NamedTemporaryFile("w", suffix=suffix, encoding="utf-8", delete=False) as temporary:
+                                temporary.write(script)
+                                temp_path = Path(temporary.name)
+                            checked = subprocess.run([node, "--check", str(temp_path)], capture_output=True, text=True, check=False)
+                            if checked.returncode != 0:
+                                fail(f"{path.relative_to(ROOT)}: inline script {script_index} failed Node syntax check: {checked.stderr.strip()}")
+                        finally:
+                            if temp_path is not None:
+                                temp_path.unlink(missing_ok=True)
         except (OSError, UnicodeError) as exc:
             fail(f"cannot parse {path.relative_to(ROOT)}: {exc}")
 
