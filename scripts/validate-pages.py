@@ -86,7 +86,7 @@ else:
             documents[path.resolve()] = parser
             if path.name == "first-person.html":
                 page_text = path.read_text(encoding="utf-8")
-                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "not a live host"):
+                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "C# runtime"):
                     if required not in page_text:
                         fail(f"first-person experience is missing required interaction/evidence marker: {required}")
             if parser.scripts:
