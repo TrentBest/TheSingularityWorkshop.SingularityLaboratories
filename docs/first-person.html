@@ -113,7 +113,8 @@ $("enter").onclick=start;$("helpButton").onclick=()=>help.style.display="grid";$
 addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();keys[e.code]=true;if((e.code==="KeyE"||e.code==="Enter")&&!paused&&currentStation)openStation(currentStation);if(e.code==="Escape"&&terminal.style.display==="grid")closeStation()});
 addEventListener("keyup",e=>keys[e.code]=false);canvas.addEventListener("click",()=>{if(running&&!paused)canvas.requestPointerLock?.()});
 document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced)player.a+=e.movementX*.0022});
-document.querySelector("[data-interact]")?.addEventListener("click",()=>{if(currentStation)openStation(currentStation)});\ndocument.querySelectorAll("[data-move]").forEach(b=>{const key={forward:"KeyW",back:"KeyS",left:"ArrowLeft",right:"ArrowRight"}[b.dataset.move];b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));b.addEventListener("click",()=>{if(currentStation)openStation(currentStation)})});
+document.querySelector("[data-interact]")?.addEventListener("click",()=>{if(currentStation)openStation(currentStation)});
+document.querySelectorAll("[data-move]").forEach(b=>{const key={forward:"KeyW",back:"KeyS",left:"ArrowLeft",right:"ArrowRight"}[b.dataset.move];b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));b.addEventListener("click",()=>{if(currentStation)openStation(currentStation)})});
 document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==canvas&&running&&!paused)$("lookhint").textContent="CLICK SCENE FOR MOUSE LOOK · ESC TO RELEASE"});
 draw();
 })();
