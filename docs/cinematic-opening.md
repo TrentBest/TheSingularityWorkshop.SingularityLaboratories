@@ -35,7 +35,13 @@ After the opening, the visitor should enter the experience rather than land on a
 - Do not autoplay audio before user interaction. Provide a clear mute/volume control once the visitor opts in.
 - Preserve keyboard access, visible focus, captions or a text transcript for meaningful narration, and a non-audio route through the same information.
 - The first interactive destination should be a compact laboratory orientation space. From there, visitors can choose a research mission and move into the campus, capability atlas, NIGHT SIGNAL, or campaign workbench.
-- The later FPS/RPG navigation mode is a host/experience interaction decision. This opening should hand off cleanly to either first-person WASD/arrow navigation or click-to-move avatar navigation without hard-coding either control scheme into the scientific domain.
+- The first-person route now has a standalone browser prototype at [`first-person.html`](first-person.html). It demonstrates WASD movement/strafe, arrow turning, optional pointer-lock mouse look, keyboard/touch interaction, a diegetic objective/HUD, a small facility map, and three research stations. It is an authored 2.5D raycast simulation, not a host-rendered 3D scene or runtime-backed experiment. A future host may offer this FPS route or click-to-move avatar navigation without hard-coding either control scheme into the scientific domain.
+
+## First-person orientation prototype
+
+The first interactive vertical slice is available at [`docs/first-person.html`](first-person.html). Visitors enter an illustrative facility, navigate its corridors, and activate three stations: experiment design, instrument/measurement semantics, and evidence/reproducibility. Each station explains a real Laboratories capability and states its evidence boundary. The browser scene uses a small deterministic raycaster and local authored geometry; it does not dispatch a C# workflow, invoke Physics, read live facility status, or claim actual instrument telemetry. Keyboard operation is primary, mouse look is optional, touch controls are available, and the visitor can return to the conventional capability explorer at any time.
+
+This is the first-person interaction prototype—not the final cinematic. Its next quality gates are automated browser tests, stronger authored environment art, a canonical StoryBuilder beat/scene binding, approved CreatorNetwork media, and eventual Visualize/Renderer and trusted-host presentation. Keep the current fallback lightweight and functional while those integrations mature.
 
 ## Ownership and cross-repository pipeline
 
