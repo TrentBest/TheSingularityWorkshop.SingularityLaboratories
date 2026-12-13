@@ -15,7 +15,11 @@ public static class NarrativeCampaignWorkflowAdapter
     public const string RequestInputKey = "laboratory.narrativeCampaignRequest";
     public const string AttemptOutputKey = "laboratory.narrativeCampaignAttempt";
 
-    /// <summary>Registers one deterministic narrative attempt workflow and persists its final snapshot.</summary>
+    /// <summary>
+    /// Registers one deterministic narrative attempt workflow and persists its final snapshot.
+    /// The optional observer receives the initial attempt and each complete immutable transition snapshot.
+    /// </summary>
+    /// <param name="onAttemptChanged">Optional host observer invoked at each complete attempt boundary.</param>
     public static void Register(
         WorkflowHandlerRegistry handlers,
         INarrativeCampaignAttemptStore attemptStore,
