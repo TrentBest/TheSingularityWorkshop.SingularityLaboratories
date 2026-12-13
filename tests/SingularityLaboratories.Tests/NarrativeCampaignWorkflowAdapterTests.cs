@@ -98,24 +98,35 @@ public sealed class NarrativeCampaignWorkflowAdapterTests
                 StartTime,
                 [EvidenceCommand(NarrativeEvidenceKind.IncidentTimeline, "timeline")]);
             var store = new FileSystemNarrativeCampaignAttemptStore(directory);
+            var firstTransition = new TaskCompletionSource<NarrativeCampaignAttempt>(
+                TaskCreationOptions.RunContinuationsAsynchronously);
             var registry = new WorkflowHandlerRegistry();
-            NarrativeCampaignWorkflowAdapter.Register(registry, store);
+            NarrativeCampaignWorkflowAdapter.Register(registry, store, async (attempt, cancellationToken) =>
+            {
+                if (attempt.Events.Count == 2)
+                {
+                    firstTransition.TrySetResult(attempt);
+                    await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+                }
+            });
             await using var coordinator = new WorkflowExecutionCoordinator(registry);
             var accepted = coordinator.Submit(CreateWorkflow(), CreateContext(request));
             var running = coordinator.StartAsync(accepted.RunId);
 
+            var observed = await firstTransition.Task.WaitAsync(TimeSpan.FromSeconds(5));
+            Assert.That(observed.Outcome, Is.EqualTo(NarrativeCampaignOutcome.Active));
+            Assert.That(observed.Evidence, Has.Count.EqualTo(1));
+            Assert.That(observed.Events[^1].Kind, Is.EqualTo(NarrativeCampaignEventKind.EvidenceRecorded));
             Assert.That(coordinator.Cancel(accepted.RunId), Is.True);
-            var result = await running;
+            var result = await running.WaitAsync(TimeSpan.FromSeconds(5));
 
             Assert.That(result.Status, Is.EqualTo(WorkflowStatus.Cancelled));
             var persisted = await store.GetAsync(request.AttemptId);
             Assert.That(persisted, Is.Not.Null);
             Assert.That(persisted!.Outcome, Is.EqualTo(NarrativeCampaignOutcome.Active));
-            Assert.That(persisted.Events.Count, Is.InRange(1, 2));
-            Assert.That(persisted.Events[^1].Kind, Is.AnyOf(
-                NarrativeCampaignEventKind.AttemptStarted,
-                NarrativeCampaignEventKind.EvidenceRecorded));
-            Assert.That(persisted.Evidence.Count, Is.EqualTo(persisted.Events.Count - 1));
+            Assert.That(persisted.Events.Count, Is.EqualTo(2));
+            Assert.That(persisted.Events[^1].Kind, Is.EqualTo(NarrativeCampaignEventKind.EvidenceRecorded));
+            Assert.That(persisted.Evidence.Count, Is.EqualTo(1));
         }
         finally
         {
