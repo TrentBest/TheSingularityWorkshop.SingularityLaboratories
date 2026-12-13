@@ -4,7 +4,7 @@
 
 **Active branch:** `development`  
 **Release-aligned branch:** `master`  
-**Last status review:** 2026-12-12 (UTC)
+**Last status review:** 2026-12-13 (UTC)
 
 ## Status vocabulary
 
@@ -102,10 +102,10 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 
 ## Verification and release gates
 
-**Latest observed CI snapshot (2026-12-12 UTC):**
+**Latest observed CI snapshot (2026-12-13 UTC):**
 
-- **.NET:** [run #567](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010958251) passed the domain test and persistence/FSM_Execution/Physics/MicroBundle adapter-build workflow on the ledger-refresh commit; [run #568](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010964309) passed the same test/build workflow on the corrected first-person-controls commit. The earlier [run #565](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/48474476447) passed all 175 tests. The cancellation race (`Workflow_CancellationPersistsTheLastCompleteActiveAttempt`) remains an open investigation; green runs do not prove the timing hazard is resolved.
-- **Documentation/SURPS:** [run #134](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010958233) passed on the ledger-refresh commit.
+- **.NET:** [run #569](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49034349456) passed the domain test and persistence/FSM_Execution/Physics/MicroBundle adapter-build workflow on the current `development` head (`5980290`). Earlier [runs #567](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010958251) and [#568](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010964309) also passed. The earlier [run #565](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/48474476447) passed all 175 tests. The cancellation race (`Workflow_CancellationPersistsTheLastCompleteActiveAttempt`) remains an open investigation; green runs do not prove the timing hazard is resolved.
+- **Documentation/SURPS:** [run #135](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49034349487) passed on the current `development` head; earlier [run #134](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010958233) also passed.
 - **Pages:** [run #143](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49010964505) passed complete site assembly, local navigation/anchor/SVG validation, inline JavaScript syntax checks, required FPS controls/evidence-boundary checks, and artifact upload on the corrected first-person source. Publish-through-CiAi was skipped; no deployment occurred.
 - **Visualize cross-repository scene path:** exact-head [Build and test #1864](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/47932446102) passed all four jobs. The Vulkan job passed specimen execution, fail-closed manifest/pixel validation, and artifact upload. Artifact laboratory-scene-pixel-proof (ID 16109343522, 3,644 bytes) was downloaded and inspected; it contains manifest.json, three raw RGBA readbacks, and three PNGs, with manifest SHA-256 values matching the retained files. The manifest preserves the three Laboratories semantic identities and labels the adapter SOFTWARE_VULKAN_ONLY. The main job also verified Renderer tri-view identity/order, CPU/SVG outputs, perspective 3D mesh, environment/MyCity scenes, city material skins, tactical-map authoring, and crowd instances; companion Drone construction-frame and GUI.SVG package-consumer jobs passed. This remains software Vulkan correctness evidence—not physical-GPU performance, a live Renderer-driven Vulkan scene, or host presentation.
 - **Scientific specimen contract:** added in commit `e8a7d457cdf3d3183a849c2e70bab02f7eedb633`; documentation in `cae5ea3d3a47d6a980f97980466dff3d9a13aa21`; NUnit integration test in `7725d8b90303adacb433dd6d7277b96355531d12`; fixture copy wired into test output in `b95a8a1eb519d9eca6526f8c20560cf343649012`. Full .NET validation passed in [run #520](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/47727522529).
