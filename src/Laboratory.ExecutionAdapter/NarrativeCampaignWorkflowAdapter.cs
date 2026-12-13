@@ -19,6 +19,8 @@ public static class NarrativeCampaignWorkflowAdapter
     /// Registers one deterministic narrative attempt workflow and persists its final snapshot.
     /// The optional observer receives the initial attempt and each complete immutable transition snapshot.
     /// </summary>
+    /// <param name="handlers">Host-owned workflow handler registry.</param>
+    /// <param name="attemptStore">Durable store for the attempt's final or cancellation snapshot.</param>
     /// <param name="onAttemptChanged">Optional host observer invoked at each complete attempt boundary.</param>
     public static void Register(
         WorkflowHandlerRegistry handlers,
