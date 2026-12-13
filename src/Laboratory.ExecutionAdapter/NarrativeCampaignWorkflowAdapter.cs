@@ -18,7 +18,8 @@ public static class NarrativeCampaignWorkflowAdapter
     /// <summary>Registers one deterministic narrative attempt workflow and persists its final snapshot.</summary>
     public static void Register(
         WorkflowHandlerRegistry handlers,
-        INarrativeCampaignAttemptStore attemptStore)
+        INarrativeCampaignAttemptStore attemptStore,
+        Func<Guid, CancellationToken, ValueTask>? onAttemptStarted = null)
     {
         ArgumentNullException.ThrowIfNull(handlers);
         ArgumentNullException.ThrowIfNull(attemptStore);
@@ -34,6 +35,11 @@ public static class NarrativeCampaignWorkflowAdapter
 
             try
             {
+                // Notify the host after the attempt exists but before its first transition.
+                // Awaiting this hook gives hosts a deterministic lifecycle boundary for observation.
+                if (onAttemptStarted is not null)
+                    await onAttemptStarted(attempt.AttemptId, cancellationToken).ConfigureAwait(false);
+
                 foreach (var command in request.Commands)
                 {
                     // Yield between deterministic transitions so host cancellation remains cooperative.
