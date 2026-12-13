@@ -19,7 +19,7 @@ public static class NarrativeCampaignWorkflowAdapter
     public static void Register(
         WorkflowHandlerRegistry handlers,
         INarrativeCampaignAttemptStore attemptStore,
-        Func<Guid, CancellationToken, ValueTask>? onAttemptStarted = null)
+        Func<NarrativeCampaignAttempt, CancellationToken, ValueTask>? onAttemptChanged = null)
     {
         ArgumentNullException.ThrowIfNull(handlers);
         ArgumentNullException.ThrowIfNull(attemptStore);
@@ -35,10 +35,10 @@ public static class NarrativeCampaignWorkflowAdapter
 
             try
             {
-                // Notify the host after the attempt exists but before its first transition.
-                // Awaiting this hook gives hosts a deterministic lifecycle boundary for observation.
-                if (onAttemptStarted is not null)
-                    await onAttemptStarted(attempt.AttemptId, cancellationToken).ConfigureAwait(false);
+                // Publish immutable complete snapshots at start and after every accepted transition.
+                // The host can observe progress without owning or mutating the campaign state machine.
+                if (onAttemptChanged is not null)
+                    await onAttemptChanged(attempt, cancellationToken).ConfigureAwait(false);
 
                 foreach (var command in request.Commands)
                 {
@@ -55,6 +55,9 @@ public static class NarrativeCampaignWorkflowAdapter
                             machine.AttemptSafeEscape(request.Definition, attempt, command.Value!, command.OccurredAtUtc),
                         _ => throw new ArgumentOutOfRangeException(nameof(command), "Unknown narrative campaign command.")
                     };
+
+                    if (onAttemptChanged is not null)
+                        await onAttemptChanged(attempt, cancellationToken).ConfigureAwait(false);
                 }
             }
             catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
