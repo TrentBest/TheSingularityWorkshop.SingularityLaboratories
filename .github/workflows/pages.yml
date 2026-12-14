@@ -6,6 +6,7 @@ on:
     paths:
       - "docs/**"
       - "scripts/validate-pages.py"
+      - "samples/StoryBuilderOpening/**"
       - ".github/workflows/pages.yml"
   pull_request:
     branches: [development]
@@ -35,6 +36,9 @@ jobs:
           set -euo pipefail
           mkdir -p _site
           cp -R docs/. _site/
+          mkdir -p _site/data/StoryBuilderOpening
+          cp samples/StoryBuilderOpening/storybuilder-authored-scene-beat.v1.json _site/data/StoryBuilderOpening/
+          cp samples/StoryBuilderOpening/laboratories-opening-consumer-map.v1.json _site/data/StoryBuilderOpening/
           touch _site/.nojekyll
           test -s _site/index.html
           test -s _site/assets/laboratory-lifecycle.svg
