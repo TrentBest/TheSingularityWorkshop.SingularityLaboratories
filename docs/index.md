@@ -6,6 +6,13 @@
 
 Singularity Laboratories is the Workshop domain for portable laboratories, experiments, instruments, scientific workflows, education, and research. A laboratory can be hosted in a classroom, research workspace, Singularity City campus, remote field station, starship, or game.
 
+## Enter the experience
+
+- [From the Unknown to Evidence — cinematic opening](opening.html): the silent, source-pinned seven-beat browser preview.
+- [First-person laboratory orientation](first-person.html): explore the three implemented stations and their evidence boundaries.
+- [Cinematic production brief](cinematic-opening.md): narrative ownership, creator-media requirements, and the Renderer/Visualize/host proof ladder.
+
+
 ![Flagship Laboratory Facilities](books/covers/flagship-laboratory-facilities.svg)
 
 ## Explore the sourcebooks
