@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "consumer": "TrentBest/TheSingularityWorkshop.SingularityLaboratories",
+  "source": {
+    "schema": "storybuilder.authored-scene-beat.v1",
+    "workspaceId": "10000000-0000-4000-8000-000000000001",
+    "sceneId": "10000000-0000-4000-8000-000000000002",
+    "sceneRevisionId": "10000000-0000-4000-8000-000000000003",
+    "sceneRevisionNumber": 1,
+    "status": "readyForReview",
+    "manifestPath": "samples/StoryBuilderOpening/storybuilder-authored-scene-beat.v1.json",
+    "manifestSha256": "6838c7b9d2cde8232d468be94aca5e50dff50b4a609ccac97d1db96026478285"
+  },
+  "mappings": [
+    { "beatId": "20000000-0000-4000-8000-000000000001", "sequence": 1, "targetId": "opening.unknown", "targetKind": "cinematic-beat-slot", "status": "planned" },
+    { "beatId": "20000000-0000-4000-8000-000000000002", "sequence": 2, "targetId": "opening.question", "targetKind": "cinematic-beat-slot", "status": "planned" },
+    { "beatId": "20000000-0000-4000-8000-000000000003", "sequence": 3, "targetId": "orientation.design", "targetKind": "first-person-station", "status": "implemented" },
+    { "beatId": "20000000-0000-4000-8000-000000000004", "sequence": 4, "targetId": "orientation.measure", "targetKind": "first-person-station", "status": "implemented" },
+    { "beatId": "20000000-0000-4000-8000-000000000005", "sequence": 5, "targetId": "orientation.evidence", "targetKind": "first-person-station", "status": "implemented" },
+    { "beatId": "20000000-0000-4000-8000-000000000006", "sequence": 6, "targetId": "campus.institution", "targetKind": "campus-portrayal-slot", "status": "planned" },
+    { "beatId": "20000000-0000-4000-8000-000000000007", "sequence": 7, "targetId": "orientation.entry", "targetKind": "first-person-entry", "status": "implemented" }
+  ]
+}
