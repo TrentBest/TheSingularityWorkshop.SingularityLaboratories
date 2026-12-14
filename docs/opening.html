@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030812">
+<meta name="description" content="A silent, source-pinned cinematic opening for Singularity Laboratories: From the Unknown to Evidence.">
+<meta name="storybuilder-scene-revision" content="10000000-0000-4000-8000-000000000003">
+<meta name="storybuilder-manifest-sha256" content="6838c7b9d2cde8232d468be94aca5e50dff50b4a609ccac97d1db96026478285">
+<title>From the Unknown to Evidence · Singularity Laboratories</title>
+<style>
+:root{color-scheme:dark;--ink:#e9f6fb;--muted:#a4bac8;--mint:#8af0c9;--cyan:#8ce6f5;--gold:#f4d08a;--line:#294a5b;--panel:#071522}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030812;color:var(--ink);font:16px/1.5 system-ui,Segoe UI,sans-serif}
+body{overflow:hidden}button,a{font:inherit}button{cursor:pointer;border:1px solid #426273;border-radius:999px;background:#102737;color:var(--ink);padding:10px 16px;font-weight:700}button:hover,button:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-color:var(--mint)}button:disabled{opacity:.4;cursor:not-allowed}a{color:var(--cyan);text-underline-offset:4px}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+.shade{position:fixed;inset:0;pointer-events:none;background:linear-gradient(90deg,#020710dd 0%,#02071088 45%,#02071022 100%),linear-gradient(0deg,#020710ee 0%,transparent 44%,#02071066 100%)}
+header{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:22px 28px;z-index:3}
+.brand{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mint);font-weight:850}.brand strong{display:block;color:white;font-size:1rem;letter-spacing:.1em;margin-top:4px}
+#provenance{font: .68rem/1.4 ui-monospace,monospace;color:#a9c7d2;text-align:right}
+main{position:fixed;left:clamp(22px,8vw,120px);top:50%;transform:translateY(-50%);width:min(610px,calc(100vw - 44px));z-index:2}
+.eyebrow{color:var(--mint);font-size:.7rem;font-weight:850;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:clamp(2.6rem,7vw,6.4rem);line-height:.91;letter-spacing:-.065em;margin:15px 0 20px;max-width:620px}
+h2{font-size:clamp(2rem,5vw,4.4rem);line-height:.98;letter-spacing:-.05em;margin:12px 0}
+#caption{font-size:clamp(1.05rem,2vw,1.32rem);color:#d9e9ef;max-width:540px;min-height:3.2em;text-wrap:pretty}
+#intent{max-width:520px;color:var(--muted);font-size:.9rem;margin-top:14px}
+#controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.primary{background:var(--mint);border-color:var(--mint);color:#061a14}
+.ghost{background:#071522aa}
+#timeline{position:fixed;left:28px;right:28px;bottom:22px;z-index:3;display:flex;align-items:center;gap:13px}
+#progress{height:3px;background:#233c4c;flex:1;border-radius:9px;overflow:hidden}
+#progressFill{height:100%;width:0;background:linear-gradient(90deg,var(--mint),var(--cyan));transition:width .25s linear}
+#counter{min-width:65px;color:#c6d8e0;font: .72rem ui-monospace,monospace}
+#mode{color:#91aebb;font-size:.68rem;text-align:right;max-width:240px}
+#transcript{position:fixed;right:28px;top:100px;z-index:4;max-width:320px;color:#b4c8d2;font-size:.75rem}
+#transcript summary{cursor:pointer;color:var(--cyan);text-align:right}
+#transcript ol{max-height:55vh;overflow:auto;padding:12px 12px 12px 30px;background:#06111deF;border:1px solid var(--line);border-radius:12px}
+#transcript li{margin:8px 0}
+#status{position:fixed;right:28px;bottom:48px;z-index:3;color:var(--mint);font: .65rem ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase}
+#finish{display:none;position:fixed;inset:0;z-index:5;place-items:center;background:#020710d9;padding:20px}
+.finish-panel{width:min(640px,100%);padding:clamp(25px,5vw,48px);border:1px solid #507486;border-radius:18px;background:linear-gradient(145deg,#102b3b,#06131f);box-shadow:0 25px 100px #000b}
+.finish-panel p{color:var(--muted);max-width:520px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#loadError{display:none;color:#ffd5a5;font-size:.85rem;border-left:3px solid var(--gold);padding:8px 12px;margin-top:16px;background:#291d12aa}
+@media(max-width:760px){header{padding:14px 16px}#provenance{font-size:.58rem;max-width:48%}main{left:20px;top:47%;width:calc(100vw - 40px)}h1{font-size:clamp(2.5rem,13vw,5rem)}#transcript{top:auto;right:16px;bottom:80px}#timeline{left:16px;right:16px;bottom:14px;gap:8px}#mode{max-width:120px;font-size:.58rem}#status{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Procedural, illustrative visual sequence: an unknown phenomenon, inquiry, experiment apparatus, measurement, evidence, institution, and invitation."></canvas>
+<div class="shade" aria-hidden="true"></div>
+<header>
+  <div class="brand">The Singularity Workshop<strong>SINGULARITY LABORATORIES</strong></div>
+  <div id="provenance">STORY REVISION · LOADING<br>CONTENT DIGEST · VERIFYING</div>
+</header>
+<main>
+  <div class="eyebrow" id="beatLabel">A silent cinematic invitation</div>
+  <h1 id="title">From the<br>Unknown to Evidence</h1>
+  <p id="caption" aria-live="polite">The unknown becomes investigable when curiosity is joined to method, measurement, evidence, and reproducibility.</p>
+  <p id="intent">A source-pinned, procedural 2D browser portrayal. Scientific imagery is illustrative unless explicitly tied to Laboratories-owned records.</p>
+  <div id="controls">
+    <button class="primary" id="begin" disabled>Begin sequence</button>
+    <button class="ghost" id="previous" disabled>Previous beat</button>
+    <button class="ghost" id="next" disabled>Next beat</button>
+    <button class="ghost" id="pause" disabled>Pause</button>
+    <button class="ghost" id="skip" disabled>Skip to orientation</button>
+  </div>
+  <div id="loadError" role="alert"></div>
+</main>
+<details id="transcript"><summary>Open text transcript</summary><ol id="transcriptList"></ol></details>
+<div id="status">SILENT PREVIEW · NO UNAPPROVED MEDIA</div>
+<div id="timeline"><span id="counter">00 / 07</span><div id="progress"><div id="progressFill"></div></div><span id="mode">REDUCED-MOTION AND KEYBOARD PATH AVAILABLE</span></div>
+<section id="finish" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+  <div class="finish-panel">
+    <div class="eyebrow">The invitation</div>
+    <h2 id="finishTitle">You are the investigator.</h2>
+    <p>The story ends by returning control to you. Enter the first-person orientation to inspect the experiment-design, measurement, and evidence stations—or replay the sequence.</p>
+    <p class="small">The authored scene is still proposed and awaiting review. This procedural 2D preview is not a rendered 3D cinematic, a Renderer/Visualize GPU frame, scientific evidence, or host presentation.</p>
+    <div class="actions"><a class="primary action" href="first-person.html">Enter the laboratory</a><button id="replay">Replay opening</button><a class="action" href="cinematic-opening.md">Read the production brief</a></div>
+  </div>
+</section>
+<script>
+(()=>{"use strict";
+const EXPECTED_SHA="6838c7b9d2cde8232d468be94aca5e50dff50b4a609ccac97d1db96026478285";
+const MANIFEST_URL="data/StoryBuilderOpening/storybuilder-authored-scene-beat.v1.json";
+const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const $=id=>document.getElementById(id);
+const canvas=$("scene"),ctx=canvas.getContext("2d");
+const ui={label:$("beatLabel"),title:$("title"),caption:$("caption"),intent:$("intent"),begin:$("begin"),previous:$("previous"),next:$("next"),pause:$("pause"),skip:$("skip"),counter:$("counter"),fill:$("progressFill"),provenance:$("provenance"),mode:$("mode"),error:$("loadError"),finish:$("finish"),transcript:$("transcriptList")};
+let manifest=null,beats=[],index=0,playing=false,paused=false,startedAt=0,elapsed=0,lastFrame=0,frameHandle=0,width=0,height=0,stars=[];
+const targets=["The unknown","A question","Build the experiment","Measure","Challenge the result","The institution","Invitation"];
+function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.6);width=innerWidth;height=innerHeight;canvas.width=Math.floor(width*dpr);canvas.height=Math.floor(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:180},(_,i)=>({x:((i*7919)%997)/997,y:((i*3571+137)%991)/991,r:.4+((i*13)%15)/10,a:.25+((i*7)%70)/100}));draw(0)}
+function hex(buffer){return Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,"0")).join("")}
+async function load(){try{const response=await fetch(MANIFEST_URL,{cache:"no-store"});if(!response.ok)throw new Error("The pinned StoryBuilder manifest could not be loaded.");const bytes=await response.arrayBuffer();const digest=hex(await crypto.subtle.digest("SHA-256",bytes));if(digest!==EXPECTED_SHA)throw new Error("The StoryBuilder manifest digest does not match the reviewed revision.");manifest=JSON.parse(new TextDecoder().decode(bytes));if(manifest.schema!=="storybuilder.authored-scene-beat.v1"||manifest.sceneRevisionId!=="10000000-0000-4000-8000-000000000003"||manifest.beats.length!==7)throw new Error("The loaded scene does not match the pinned v1 revision.");beats=manifest.beats.slice().sort((a,b)=>a.sequence-b.sequence);if(beats.some((b,i)=>b.sequence!==i+1||b.status!=="proposed"))throw new Error("The authored beat order or proposal status changed.");ui.provenance.textContent="REVISION 1 · SHA-256 VERIFIED";ui.begin.disabled=ui.previous.disabled=ui.next.disabled=ui.pause.disabled=ui.skip.disabled=false;ui.counter.textContent="00 / 07";ui.transcript.innerHTML=beats.map((b,i)=>"<li><strong>"+targets[i]+"</strong><br>"+escapeText(captionFor(b))+"</li>").join("");showBeat(0)}catch(error){ui.error.style.display="block";ui.error.textContent=error.message+" Use the conventional overview while the source is unavailable.";ui.provenance.textContent="SOURCE PIN NOT VERIFIED";}}
+function escapeText(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]))}
+function alternative(beat,kind){return beat.textAlternatives.find(x=>x.kind===kind&&x.languageTag==="en-US")||beat.textAlternatives.find(x=>x.kind===kind)||null}
+function captionFor(beat){return alternative(beat,"caption")?.text||beat.intent||""}
+function showBeat(i){index=Math.max(0,Math.min(beats.length-1,i));const beat=beats[index];ui.label.textContent="BEAT "+String(index+1).padStart(2,"0")+" · "+targets[index].toUpperCase();ui.title.textContent=targets[index];ui.caption.textContent=captionFor(beat);ui.intent.textContent=alternative(beat,"accessibilityDescription")?.text||beat.intent||"";ui.counter.textContent=String(index+1).padStart(2,"0")+" / 07";ui.fill.style.width=((index+(elapsed/(beat.intendedDurationMilliseconds||1)))/beats.length*100)+"%";draw(elapsed/1000);ui.previous.disabled=index===0;ui.next.disabled=index===beats.length-1;ui.pause.disabled=reduced||!playing;ui.pause.textContent=paused?"Resume":"Pause"}
+function start(){if(!manifest)return;ui.finish.style.display="none";index=0;elapsed=0;playing=!reduced;paused=false;startedAt=performance.now();showBeat(0);if(playing)tick(startedAt)}
+function advance(direction){if(!beats.length)return;index=Math.max(0,Math.min(beats.length-1,index+direction));elapsed=0;startedAt=performance.now();showBeat(index);if(index===beats.length-1&&direction>0)finish()}
+function finish(){playing=false;paused=false;ui.fill.style.width="100%";ui.finish.style.display="grid";cancelAnimationFrame(frameHandle)}
+function tick(now){if(!playing||paused||reduced)return;const beat=beats[index];elapsed=now-startedAt;const duration=beat.intendedDurationMilliseconds||8000;if(elapsed>=duration){if(index===beats.length-1){finish();return}index++;elapsed=0;startedAt=now;showBeat(index)}else{ui.fill.style.width=((index+elapsed/duration)/beats.length*100)+"%";draw(now/1000)}frameHandle=requestAnimationFrame(tick)}
+function draw(time){if(!ctx||!width||!height)return;const t=reduced?0:time;ctx.clearRect(0,0,width,height);const bg=ctx.createLinearGradient(0,0,width,height);bg.addColorStop(0,"#061321");bg.addColorStop(.55,"#071b29");bg.addColorStop(1,"#020710");ctx.fillStyle=bg;ctx.fillRect(0,0,width,height);
+const cx=width*.73,cy=height*.48,scale=Math.min(width,height);
+for(const s of stars){const drift=reduced?0:Math.sin(t*.13+s.x*9)*.006;ctx.globalAlpha=s.a;ctx.fillStyle="#c9f6f1";ctx.beginPath();ctx.arc(s.x*width,((s.y+drift+1)%1)*height,s.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;
+const glow=ctx.createRadialGradient(cx,cy,2,cx,cy,scale*.42);glow.addColorStop(0,"#8af0c955");glow.addColorStop(.22,"#57b9d533");glow.addColorStop(1,"#07152200");ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+ctx.save();ctx.translate(cx,cy);const phase=index;
+if(phase<=1){for(let n=0;n<9;n++){const r=scale*(.025+n*.035)+(phase===1?Math.sin(t*1.4+n)*7:0);ctx.strokeStyle="rgba(133,230,229,"+(0.22-n*.018)+")";ctx.lineWidth=1;ctx.beginPath();ctx.ellipse(0,0,r*1.45,r*.7,t*.025+n*.18,0,Math.PI*2);ctx.stroke()}ctx.fillStyle="#d6fff0";ctx.shadowColor="#83e8d0";ctx.shadowBlur=40;ctx.beginPath();ctx.arc(0,0,phase===0?8:12,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+}else if(phase===2){ctx.strokeStyle="#80d8e0";ctx.lineWidth=1.2;for(let n=-3;n<=3;n++){ctx.beginPath();ctx.moveTo(n*28,-145);ctx.lineTo(n*28,145);ctx.stroke();ctx.beginPath();ctx.moveTo(-110,n*35);ctx.lineTo(110,n*35);ctx.stroke()}ctx.strokeStyle="#b3f5d9";ctx.lineWidth=3;ctx.strokeRect(-105,-82,210,164);ctx.beginPath();ctx.moveTo(-105,0);ctx.lineTo(-55,0);ctx.lineTo(-30,-55);ctx.lineTo(30,-55);ctx.lineTo(55,0);ctx.lineTo(105,0);ctx.stroke();ctx.fillStyle="#f4d08a";ctx.fillRect(-10,-66,20,22);
+}else if(phase===3){ctx.strokeStyle="#83e2c2";ctx.lineWidth=2;ctx.beginPath();for(let x=-170;x<=170;x+=2){const y=Math.sin(x*.035+t*.5)*22+Math.sin(x*.012-t*.25)*43;x===-170?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.stroke();ctx.strokeStyle="#8bd8f0";ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(-180,65);ctx.lineTo(180,65);ctx.stroke();ctx.setLineDash([]);for(let n=0;n<7;n++){ctx.fillStyle="#f4d08a";ctx.fillRect(-150+n*48,90-Math.sin(n*.9+t)*12,4,4)}
+}else if(phase===4){ctx.strokeStyle="#83e2c2";ctx.lineWidth=2;for(let n=0;n<3;n++){ctx.beginPath();ctx.moveTo(-160,-80+n*80);ctx.bezierCurveTo(-45,-150+n*80,45,150+n*50,160,-40+n*80);ctx.stroke()}ctx.strokeStyle="#f4d08a";ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(0,-145);ctx.lineTo(0,145);ctx.stroke();ctx.setLineDash([]);for(let n=0;n<5;n++){ctx.beginPath();ctx.arc(-115+n*58,0,8,0,Math.PI*2);ctx.fillStyle=n===2?"#f4d08a":"#83e2c2";ctx.fill()}
+}else if(phase===5){ctx.strokeStyle="#84d9e6";ctx.lineWidth=1.3;for(let n=0;n<7;n++){const x=-180+n*58,h=80+(n%3)*35;ctx.strokeRect(x,-h,42,h*2);ctx.beginPath();ctx.moveTo(x+21,-h);ctx.lineTo(x+21,-h-28);ctx.stroke();ctx.beginPath();ctx.arc(x+21,-h-32,5,0,Math.PI*2);ctx.stroke()}ctx.strokeStyle="#83e2c2";ctx.beginPath();ctx.moveTo(-210,120);ctx.lineTo(210,120);ctx.stroke();ctx.beginPath();ctx.arc(0,0,170,Math.PI,Math.PI*2);ctx.stroke()
+}else{ctx.strokeStyle="#83e2c2";ctx.lineWidth=2;ctx.strokeRect(-100,-150,200,300);ctx.strokeRect(-75,-125,150,275);const door=ctx.createLinearGradient(-70,0,70,0);door.addColorStop(0,"#163a4b");door.addColorStop(.5,"#b8f4df88");door.addColorStop(1,"#163a4b");ctx.fillStyle=door;ctx.fillRect(-65,-115,130,260);ctx.strokeStyle="#f4d08a";ctx.beginPath();ctx.arc(0,0,45,-Math.PI/2,Math.PI/2);ctx.stroke()}
+ctx.restore();ctx.globalAlpha=1}
+ui.begin.addEventListener("click",start);ui.previous.addEventListener("click",()=>advance(-1));ui.next.addEventListener("click",()=>{if(index===beats.length-1)finish();else advance(1)});ui.skip.addEventListener("click",()=>location.href="first-person.html");ui.pause.addEventListener("click",()=>{if(!playing)return;paused=!paused;if(paused){cancelAnimationFrame(frameHandle)}else{startedAt=performance.now()-elapsed;tick(performance.now())}ui.pause.textContent=paused?"Resume":"Pause"});$("replay").addEventListener("click",start);
+document.addEventListener("keydown",event=>{if(ui.finish.style.display==="grid"){if(event.key==="Escape")ui.finish.style.display="none";return}if(event.key==="Escape"){location.href="first-person.html";return}if(event.key==="ArrowRight"||event.key===" "){if(!ui.begin.disabled){event.preventDefault();if(!playing)start();else if(reduced)advance(1)}}if(event.key==="ArrowLeft"&&reduced)advance(-1)});
+window.addEventListener("resize",resize);resize();ui.mode.textContent=reduced?"REDUCED MOTION · MANUAL BEAT ADVANCE":"65-SECOND SEQUENCE · SPACE TO START · ESC TO SKIP";load();
+})();
+</script>
+</body>
+</html>
