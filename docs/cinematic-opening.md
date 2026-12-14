@@ -1,6 +1,6 @@
 # Cinematic Opening — Singularity Laboratories
 
-**Status:** authored direction and implementation plan; not yet a rendered cinematic or CreatorNetwork media integration. A Laboratories-backed software-Vulkan specimen/pixel proof exists, but it is not physical-GPU, benchmark, or host-presentation evidence.
+**Status:** authored direction plus a procedural 2D browser preview at [opening.html](opening.html); not yet a production 3D cinematic or CreatorNetwork media integration. A Laboratories-backed software-Vulkan specimen/pixel proof exists, but it is not physical-GPU, benchmark, or host-presentation evidence.
 
 ## The experience we are making
 
@@ -25,6 +25,13 @@ Target duration: 55–75 seconds, with a persistent, accessible Skip control. Th
 | 07 · Invitation | Camera settles at an entrance or orientation point. The title resolves: **Singularity Laboratories — Explore. Experiment. Understand.** | Theme resolves and leaves room for the visitor's first action. | The visitor is now the investigator. |
 
 The sequence may use scientific imagery, but any displayed values, labels, or outcomes must either be sourced from real repository data or clearly marked as illustrative. A cinematic visual is not a scientific validation claim.
+
+## Procedural Pages preview
+
+The first browser portrayal is now available at [opening.html](opening.html), linked as the primary entry from the Pages homepage. It reads the exact StoryBuilder proposal snapshot shipped alongside the site, verifies its SHA-256 digest in the browser, and drives the seven authored beats in their 65-second editorial order. Captions and accessibility descriptions come from the manifest; the page provides a transcript, explicit Begin/Skip/Replay/Enter controls, keyboard navigation, and a reduced-motion manual progression path. It is silent by design while creator-approved media and rights remain unavailable.
+
+The scene is composed from procedural Canvas 2D shapes and animation. It is an authored browser portrayal—not a Renderer frame, Visualize execution, 3D host scene, physical-GPU output, or scientific observation. The manifest's scene status remains `readyForReview` and all beats remain `proposed`. The Pages build copies the pinned manifest and consumer map into the published artifact, and the validator checks the exact digest, revision identity, beat order, and mapping coverage before upload.
+
 
 ## Visitor handoff
 
