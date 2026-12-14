@@ -119,4 +119,21 @@ public sealed class StoryBuilderAuthoredSceneBeatConsumerTests
             Assert.That(mappings[6].GetProperty("status").GetString(), Is.EqualTo("implemented"));
         });
     }
+    [Test]
+    public async Task FirstPersonExperience_DeclaresThePinnedRevisionAndImplementedStationBindings()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "first-person.html");
+        var html = await File.ReadAllTextAsync(path);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(html, Does.Contain("name=\"storybuilder-scene-revision\" content=\"10000000-0000-4000-8000-000000000003\""));
+            Assert.That(html, Does.Contain($"name=\"storybuilder-manifest-sha256\" content=\"{ExpectedManifestSha256}\""));
+            Assert.That(html, Does.Contain("data-story-beat-id=\"20000000-0000-4000-8000-000000000007\""));
+            Assert.That(html, Does.Contain("storyBeatId:\"20000000-0000-4000-8000-000000000003\""));
+            Assert.That(html, Does.Contain("storyBeatId:\"20000000-0000-4000-8000-000000000004\""));
+            Assert.That(html, Does.Contain("storyBeatId:\"20000000-0000-4000-8000-000000000005\""));
+        });
+    }
+
 }
