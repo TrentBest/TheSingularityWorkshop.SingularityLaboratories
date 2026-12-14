@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import sys
+import json
+import hashlib
 import shutil
 import subprocess
 import tempfile
@@ -13,6 +15,8 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(sys.argv[sys.argv.index("--root") + 1]).resolve() if "--root" in sys.argv else Path("_site").resolve()
 errors: list[str] = []
+STORY_MANIFEST_SHA256 = "6838c7b9d2cde8232d468be94aca5e50dff50b4a609ccac97d1db96026478285"
+STORY_BEAT_IDS = [f"20000000-0000-4000-8000-{index:012d}" for index in range(1, 8)]
 
 class Document(HTMLParser):
     def __init__(self) -> None:
@@ -86,9 +90,14 @@ else:
             documents[path.resolve()] = parser
             if path.name == "first-person.html":
                 page_text = path.read_text(encoding="utf-8")
-                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "does not dispatch a C# experiment"):
+                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "does not dispatch a C# experiment", "storybuilder-manifest-sha256", "storyBeatId:"):
                     if required not in page_text:
                         fail(f"first-person experience is missing required interaction/evidence marker: {required}")
+            if path.name == "opening.html":
+                page_text = path.read_text(encoding="utf-8")
+                for required in ("MANIFEST_URL", "crypto.subtle.digest", "prefers-reduced-motion", "aria-live", "begin", "skip", "replay", "first-person.html"):
+                    if required not in page_text:
+                        fail(f"cinematic opening is missing required source/accessibility/control marker: {required}")
             if parser.scripts:
                 node = shutil.which("node")
                 if node is None:
@@ -152,6 +161,34 @@ else:
 
     if not (ROOT / ".nojekyll").is_file():
         fail("site is missing .nojekyll")
+
+    manifest_path = ROOT / "data" / "StoryBuilderOpening" / "storybuilder-authored-scene-beat.v1.json"
+    map_path = ROOT / "data" / "StoryBuilderOpening" / "laboratories-opening-consumer-map.v1.json"
+    if not manifest_path.is_file() or not map_path.is_file():
+        fail("site is missing the pinned StoryBuilder scene manifest or Laboratories consumer map")
+    else:
+        try:
+            manifest_bytes = manifest_path.read_bytes()
+            manifest_digest = hashlib.sha256(manifest_bytes).hexdigest()
+            if manifest_digest != STORY_MANIFEST_SHA256:
+                fail(f"StoryBuilder scene manifest digest mismatch: {manifest_digest}")
+            manifest = json.loads(manifest_bytes)
+            consumer_map = json.loads(map_path.read_text(encoding="utf-8"))
+            beat_ids = [beat.get("id") for beat in manifest.get("beats", [])]
+            mapped_ids = [item.get("beatId") for item in consumer_map.get("mappings", [])]
+            if manifest.get("schema") != "storybuilder.authored-scene-beat.v1":
+                fail("StoryBuilder scene manifest has an unsupported schema")
+            if manifest.get("sceneRevisionId") != "10000000-0000-4000-8000-000000000003":
+                fail("StoryBuilder scene manifest revision does not match the reviewed pin")
+            if beat_ids != STORY_BEAT_IDS:
+                fail("StoryBuilder scene manifest beat identities/order do not match the reviewed proposal")
+            if mapped_ids != STORY_BEAT_IDS:
+                fail("Laboratories consumer map does not cover the seven canonical beats in authored order")
+            if consumer_map.get("source", {}).get("manifestSha256") != STORY_MANIFEST_SHA256:
+                fail("Laboratories consumer map does not pin the exact StoryBuilder manifest digest")
+            print("PASS pinned StoryBuilder scene manifest and seven-beat consumer map")
+        except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+            fail(f"cannot validate pinned StoryBuilder scene data: {exc}")
 
 if errors:
     print("Pages validation failed:", file=sys.stderr)
