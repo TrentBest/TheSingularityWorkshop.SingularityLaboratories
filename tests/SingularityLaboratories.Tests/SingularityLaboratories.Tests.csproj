@@ -17,6 +17,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="../../samples/ScientificSceneSpecimen/LaboratorySceneSourceProjection.cs" Link="SampleProjection/LaboratorySceneSourceProjection.cs" />
     <Content Include="../../samples/ScientificSceneSpecimen/specimen.json" Link="Fixtures/scientific-scene-specimen.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../samples/StoryBuilderOpening/storybuilder-authored-scene-beat.v1.json" Link="Fixtures/storybuilder-authored-scene-beat.v1.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../samples/StoryBuilderOpening/laboratories-opening-consumer-map.v1.json" Link="Fixtures/laboratories-opening-consumer-map.v1.json" CopyToOutputDirectory="PreserveNewest" />
