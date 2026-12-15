@@ -2,6 +2,7 @@ using System.Text.Json;
 using NUnit.Framework;
 using TheSingularityWorkshop.SingularityLaboratories.Contracts;
 using TheSingularityWorkshop.SingularityLaboratories.Physics;
+using TheSingularityWorkshop.SingularityLaboratories.SampleProjection;
 
 namespace TheSingularityWorkshop.SingularityLaboratories.Tests;
 
@@ -12,6 +13,46 @@ public sealed class ScientificSceneSpecimenTests
     {
         PropertyNameCaseInsensitive = false
     };
+
+    [Test]
+    public async Task SceneSourceProjection_PreservesScientificIdentityAndExactByteProvenance()
+    {
+        var path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "scientific-scene-specimen.json");
+        var bytes = await File.ReadAllBytesAsync(path);
+        var snapshot = LaboratorySceneSourceProjection.Create(bytes);
+        var repeated = LaboratorySceneSourceProjection.Create(bytes);
+
+        Assert.Multiple(() =>
+        {
+            Assert.That(snapshot.SourceId, Is.EqualTo("singularity-laboratories.electrical-thermal-teaching-specimen"));
+            Assert.That(snapshot.SourceRevision, Is.EqualTo(1));
+            Assert.That(snapshot.SourceRevisionId, Is.EqualTo(repeated.SourceRevisionId));
+            Assert.That(snapshot.SourceRevisionId, Does.StartWith("sha256:"));
+            Assert.That(snapshot.FacilityId, Is.EqualTo("teaching-calorimetry-facility"));
+            Assert.That(snapshot.FacilityVersion, Is.EqualTo("1.0.0"));
+            Assert.That(snapshot.ExperimentId, Is.EqualTo("electrical-thermal-coupling"));
+            Assert.That(snapshot.ExperimentVersion, Is.EqualTo("1.0.0"));
+            Assert.That(snapshot.ModelId, Is.EqualTo("TheSingularityWorkshop.Physics.Experiments.ElectricalThermalCouplingExperiment"));
+            Assert.That(snapshot.ModelVersion, Is.EqualTo("0.1.0-alpha.1"));
+            Assert.That(snapshot.RoomIds, Is.EqualTo(new[] { "electrical-thermal-bench" }));
+            Assert.That(snapshot.ApparatusIds, Is.EqualTo(new[] { "dc-resistive-heater" }));
+            Assert.That(snapshot.InstrumentIds, Is.EquivalentTo(new[] { "electrical-meter", "thermal-state-probe" }));
+            Assert.That(snapshot.MeasurementChannelIds, Has.Count.EqualTo(5));
+            Assert.That(snapshot.SemanticEntities.Select(x => x.SemanticId), Is.EquivalentTo(new[]
+            {
+                "lab.electrical.bus",
+                "lab.electrical.resistive-load",
+                "lab.thermal.lumped-body",
+                "lab.instrument.electrical-meter",
+                "lab.instrument.thermal-probe"
+            }));
+            Assert.That(snapshot.SemanticEntities.Single(x => x.SemanticId == "lab.thermal.lumped-body").SourceReference,
+                Is.EqualTo("experiment.configuration.InitialMassKilograms+SpecificHeatCapacityJoulesPerKilogramKelvin"));
+        });
+
+        var changed = bytes.Concat(new byte[] { (byte)' ' }).ToArray();
+        Assert.That(LaboratorySceneSourceProjection.Create(changed).SourceRevisionId, Is.Not.EqualTo(snapshot.SourceRevisionId));
+    }
 
     [Test]
     public async Task VersionedSpecimen_BindsFacilitySemanticsToAuthoritativePhysicsObservation()
