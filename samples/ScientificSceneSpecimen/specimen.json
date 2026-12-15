@@ -2,6 +2,7 @@
   "schemaVersion": 1,
   "fixtureId": "singularity-laboratories.electrical-thermal-teaching-specimen",
   "fixtureVersion": "1.0.0",
+  "sourceRevision": 1,
   "evidenceClass": "deterministic-educational-model-fixture",
   "scientificStatus": "illustrative-model-output-not-physical-measurement",
   "facility": {
