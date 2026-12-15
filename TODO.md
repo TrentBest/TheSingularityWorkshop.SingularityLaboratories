@@ -99,6 +99,17 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 - Added regression coverage for deterministic identity from identical bytes and a changed digest when bytes change.
 - Latest development head: `3f13c6aff4ef33cc9c764becd0c974b944a6a00a`. Exact-head .NET run [#49434954484](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49434954484) is queued; prior baseline .NET run [#49433676623](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49433676623) passed before this projection change.
 
+## Renderer-selected Vulkan proof implementation (2026-12-15)
+
+Visualize now has an implementation path consuming the Laboratories source projection:
+- The Vulkan proof compiles the Laboratories-owned graphics-free projection source and checks out current Renderer development source plus its required source dependencies.
+- It creates two source-provenanced Renderer frames from the same scientific semantic IDs, using the real `ObserverDistance.Select` event-horizon policy at two observer positions.
+- It asserts that observer movement changes selected representations and that source ID, numeric revision, SHA-256 revision token, entity IDs, and part IDs survive the Visualize-owned adapter.
+- It resolves the adapted frame against an explicit Visualize resource catalog and feeds the resolved draws through the existing workload encoder and software Vulkan readback proof.
+- The workflow validates the handoff manifest and retained pixel hashes. The resource fixture intentionally uses one deterministic triangle geometry for all three representations; representation-specific geometry budgets and live host camera/scene integration remain distinct work.
+
+Visualize development head: `8fc94a6413f648fc3db9819ebed2125888dfe0c0`. Exact-head runs are queued: [build/Vulkan proof #49436040022](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040022), [observer proof #49436040033](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040033), [Capsule Clinic #49436040002](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040002). Do not claim the cross-repository proof passed until the exact-head build and artifact validator succeed.
+
 ## Cross-repository coordination
 
 - **Visualize Renderer adapter:** Visualize development now carries Renderer entity-part identity and retained-image composition provenance through the adapter using independent resource and image ID mappers. Adapter tests and UML were updated. Visualize has additionally made the image-frame planner fail closed when a retained composition's source bucket, content/source/observer revisions, or pixel extent do not match the resolved payload; regression tests and the test-behavior map were updated. Latest observed Visualize development head: `92560e8043178ba0da27989b204eb38b91fea698`. Additional regressions cover invalid mapped retained-image IDs and repeated-image provenance consistency. Build and observer/Capsule Clinic proof workflows remain queued ([build #49433609194](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609194), [observer proof #49433609301](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609301), [Capsule Clinic #49433609205](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609205)); do not call this integration verified until they pass.
