@@ -20,6 +20,10 @@ Visualize issue [#56](https://github.com/TrentBest/TheSingularityWorkshop.Visual
 
 No graphics API is referenced by the Laboratories domain model.
 
+## Deterministic source projection
+
+`LaboratorySceneSourceProjection` is a sample-side, graphics-free projection for downstream consumers. It snapshots the fixture, facility, experiment/model, room, apparatus, instrument, measurement-channel, and semantic-scene identities. It carries an explicit monotonic source revision and a SHA-256 token computed from the exact fixture bytes. The projection deliberately assigns no Renderer entity/part IDs, geometry/material resources, transforms, or camera policy: those belong to the downstream presentation integration. Regression coverage proves deterministic revision identity for identical bytes and a changed token when the source bytes change.
+
 ## Next integration boundary
 
 The completed direct Laboratories → Visualize specimen/pixel proof does not yet exercise Renderer selection. Follow-up [Laboratories #12](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/12) tracks a source-provenanced Laboratories projection through Renderer observer policy and `RenderFrame`, then the Visualize-owned `RendererFrameAdapter` and existing software-Vulkan workload path. Renderer remains independent of Visualize; Laboratories domain assemblies remain graphics-free. The Visualize-owned adapter has now added explicit part-identity preservation and retained-image mapping, including separate image-ID namespace mapping and source/content/observer revision metadata. These changes are implemented on Visualize `development`; their CI proofs are still pending. The Laboratories-driven Renderer frame and Vulkan readback remain the next acceptance gate. Until this follow-up passes, describe the current pixel artifact as a direct Visualize specimen proof, not a live Renderer-driven frame.
