@@ -91,6 +91,14 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 - [ ] Reservation lifecycle, tenant workspaces, quotas, metering, billing reconciliation, and virtual-to-physical handoff governance.
 - [ ] Connect the browser campaign prototype to a trusted host only after the C# persistence and workflow boundaries are complete.
 
+## Scientific source projection progress (2026-12-15)
+
+- Added explicit monotonic `sourceRevision: 1` to the educational specimen. This is distinct from the semantic fixture version and schema version.
+- Added sample-side `LaboratorySceneSourceProjection`, a graphics-free immutable snapshot preserving fixture, facility, experiment/model, room, apparatus, instrument, measurement-channel, and semantic entity identities.
+- The projection computes a SHA-256 token from the exact source bytes and carries it as the opaque source revision ID. It intentionally assigns no Renderer entity/part IDs, resource IDs, geometry, transforms, or camera policy.
+- Added regression coverage for deterministic identity from identical bytes and a changed digest when bytes change.
+- Latest development head: `3f13c6aff4ef33cc9c764becd0c974b944a6a00a`. Exact-head .NET run [#49434954484](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49434954484) is queued; prior baseline .NET run [#49433676623](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49433676623) passed before this projection change.
+
 ## Cross-repository coordination
 
 - **Visualize Renderer adapter:** Visualize development now carries Renderer entity-part identity and retained-image composition provenance through the adapter using independent resource and image ID mappers. Adapter tests and UML were updated. Visualize has additionally made the image-frame planner fail closed when a retained composition's source bucket, content/source/observer revisions, or pixel extent do not match the resolved payload; regression tests and the test-behavior map were updated. Latest observed Visualize development head: `92560e8043178ba0da27989b204eb38b91fea698`. Additional regressions cover invalid mapped retained-image IDs and repeated-image provenance consistency. Build and observer/Capsule Clinic proof workflows remain queued ([build #49433609194](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609194), [observer proof #49433609301](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609301), [Capsule Clinic #49433609205](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49433609205)); do not call this integration verified until they pass.
