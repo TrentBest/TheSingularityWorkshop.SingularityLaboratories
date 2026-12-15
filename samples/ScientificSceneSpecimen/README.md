@@ -19,3 +19,7 @@ The expected observation is calculated from the fixed configuration by the exist
 Visualize issue [#56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56) tracks mapping these stable semantic identities through Visualize's public scene/frame/resource contracts and Vulkan pixel proof. Laboratories issue [#10](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/10) tracks the scientific-to-renderer vertical slice. StoryBuilder issue [#32](https://github.com/TrentBest/StoryBuilder/issues/32) owns the canonical authored scene/beat contract; this specimen is not a competing story format.
 
 No graphics API is referenced by the Laboratories domain model.
+
+## Next integration boundary
+
+The completed direct Laboratories → Visualize specimen/pixel proof does not yet exercise Renderer selection. Follow-up [Laboratories #12](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/12) tracks a source-provenanced Laboratories projection through Renderer observer policy and `RenderFrame`, then the Visualize-owned `RendererFrameAdapter` and existing software-Vulkan workload path. Renderer remains independent of Visualize; Laboratories domain assemblies remain graphics-free. The adapter's part-identity and retained-image mapping gaps must be resolved or explicitly excluded before claiming full semantic parity. Until this follow-up passes, describe the current pixel artifact as a direct Visualize specimen proof, not a live Renderer-driven frame.
