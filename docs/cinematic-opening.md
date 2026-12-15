@@ -1,6 +1,6 @@
 # Cinematic Opening — Singularity Laboratories
 
-**Status:** authored direction plus a procedural 2D browser preview at [opening.html](opening.html); not yet a production 3D cinematic or CreatorNetwork media integration. A Laboratories-backed software-Vulkan specimen/pixel proof exists, but it is not physical-GPU, benchmark, or host-presentation evidence.
+**Status:** authored direction plus a procedural 2D browser preview at [opening.html](opening.html); not yet a production 3D cinematic or CreatorNetwork media integration. A Laboratories-backed direct Visualize software-Vulkan specimen/pixel proof exists, but it is not yet a Renderer-selected frame, physical-GPU, benchmark, or host-presentation evidence. The Renderer-driven follow-up is tracked in [issue #12](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/12).
 
 ## The experience we are making
 
