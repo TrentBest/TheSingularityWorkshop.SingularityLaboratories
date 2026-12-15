@@ -108,7 +108,7 @@ Visualize now has an implementation path consuming the Laboratories source proje
 - It resolves the adapted frame against an explicit Visualize resource catalog and feeds the resolved draws through the existing workload encoder and software Vulkan readback proof.
 - The workflow validates the handoff manifest and retained pixel hashes. The resource fixture intentionally uses one deterministic triangle geometry for all three representations; representation-specific geometry budgets and live host camera/scene integration remain distinct work.
 
-Visualize development head: `8fc94a6413f648fc3db9819ebed2125888dfe0c0`. Exact-head runs are queued: [build/Vulkan proof #49436040022](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040022), [observer proof #49436040033](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040033), [Capsule Clinic #49436040002](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436040002). Do not claim the cross-repository proof passed until the exact-head build and artifact validator succeed.
+Visualize development head: `ed7ebd7df9710486076a9b9d140a74ad2c314967`. Exact-head runs are queued: [build/Vulkan proof #49436378813](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436378813), [observer proof #49436378598](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436378598), [Capsule Clinic #49436378626](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49436378626). Do not claim the cross-repository proof passed until the exact-head build and artifact validator succeed.
 
 ## Cross-repository coordination
 
