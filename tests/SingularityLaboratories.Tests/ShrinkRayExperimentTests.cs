@@ -44,6 +44,16 @@ public sealed class ShrinkRayExperimentTests
     }
 
     [Test]
+    public void SeededTrial_PreservesTheAnimalChosenBeforeActivation()
+    {
+        var trial = ShrinkRayExperiment.RunTrial(20261217, Animal());
+
+        Assert.That(trial.SelectedAnimalId, Is.EqualTo("red-panda-01"));
+        Assert.That(trial.SelectedAnimalDisplayName, Is.EqualTo("Red panda"));
+        Assert.That(Enum.IsDefined(trial.Outcome), Is.True);
+    }
+
+    [Test]
     public void Selection_IsDeterministicForTheSameSeed()
     {
         const uint seed = 20261217;
