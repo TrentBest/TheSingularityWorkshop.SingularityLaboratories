@@ -1,3 +1,5 @@
+using TheSingularityWorkshop.SingularityLaboratories.Contracts;
+
 namespace TheSingularityWorkshop.SingularityLaboratories.Experiments;
 
 /// <summary>
@@ -13,6 +15,26 @@ public static class ShrinkRayExperiment
     /// <summary>Every outcome has this exact rational theoretical probability.</summary>
     public const int TheoreticalProbabilityNumerator = 1;
     public const int TheoreticalProbabilityDenominator = 3;
+
+    /// <summary>Creates the canonical versioned Laboratories experiment declaration.</summary>
+    public static ExperimentDefinition CreateDefinition() =>
+        new(
+            ExperimentId,
+            ExperimentVersion,
+            "Shrink-Ray Incident — fictional categorical teaching experiment",
+            "fictional.shrink-ray-categorical",
+            "1.0.0",
+            ScientificValidationLevel.ConceptDemonstration,
+            [
+                "The outcome space contains exactly three mutually exclusive and exhaustive categories.",
+                "Each category has the same designed theoretical probability: one third.",
+                "The selected animal is fixed before activation and is not rerolled for the fusion outcome."
+            ],
+            [
+                "The shrink ray, scale changes, and player/animal fusion are fictional.",
+                "The categorical probabilities describe this designed scenario, not physical or biological likelihood.",
+                "Seeded sample frequencies are computational observations, not empirical scientific evidence."
+            ]);
 
     /// <summary>Draws one outcome from the equal-probability categorical model.</summary>
     public static ShrinkRayOutcome SelectOutcome(uint seed)
