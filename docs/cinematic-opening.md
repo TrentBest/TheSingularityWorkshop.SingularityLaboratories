@@ -147,3 +147,33 @@ A first Physics-side world-stage prototype now exists on Physics `development`: 
 This is a development prototype, not a deployed public destination. It currently uses a small Canvas 2D perspective renderer and source-generated records; it does not claim a live solver, Renderer/Visualize frame, physical-GPU output, or host runtime. Laboratories should not duplicate Physics models or their evidence. The Laboratories opening remains the institutional invitation; Physics remains authoritative for physical models and numerical observations. StoryBuilder remains canonical for scene/beat identity, authored order, captions, timing, and narrative continuity.
 
 The next narrative iteration should connect the last two beats—**The institution** and **Invitation**—to the visitor's arrival in a world where they can immediately inspect a phenomenon, move between disciplines, and follow any displayed value back to its source. Keep the seven-beat manifest pinned and treat any new visual beat or asset as a StoryBuilder-authored revision rather than a local competing story schema.
+
+
+## Arrival-world continuity and evidence contract — 2026-12-18
+
+The intended ending is now more concrete: the seven-beat institutional invitation should resolve into a continuous, explorable research world—not a menu, a list of links, or a hard cut to an unrelated demo. The camera/visitor crosses the institution threshold, arrives with one phenomenon already in view, can inspect its source and limitations, and can then move among discipline stations. The institution is the shared navigation and learning layer; each discipline remains authoritative for its own models, records, and claims.
+
+### First destination candidate: Physics Worlds in Motion
+
+Physics development has a connected stage prototype at [Worlds in Motion](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/site/worlds-in-motion.html). It presents four existing Physics-generated records in one orbitable perspective stage: projectile trajectory, edited terrain, free-field acoustic observation, and an electrical-grid overload scenario. The visitor can switch stations and inspect model identity and limitations. It also points to the separate Squirrel3/SquirrelNoise5 proving ground and optional Observatory Fieldwalk.
+
+This is a useful destination candidate and design reference, not a deployed route or a Laboratories-owned simulation. Its current presentation is a browser Canvas 2D perspective view over source-generated records. It is not a live solver, host runtime, Renderer/Visualize frame, physical-GPU result, or proof of a production 3D world. Physics owns the physical models, equations, generated records, units, and model limitations. Laboratories owns portable facility/experiment semantics and must not copy Physics calculations or claim its observations as Laboratory measurements. StoryBuilder owns the authored transition and continuity.
+
+### Required handoff behavior
+
+- Preserve the exact pinned seven-beat StoryBuilder manifest and its current proposed status; do not locally rewrite beat text, IDs, order, or canon state.
+- Ask StoryBuilder to author a separate continuation/arrival scene (or explicitly revise the final beat through its normal revision workflow) that bridges the institution threshold to an explorable discipline world. Keep the continuation distinct from Visualize's five-beat proposal and the Observatory proposal.
+- Treat the first visible phenomenon as a source-backed Physics record. Every displayed value must retain its model/record identity, units, scenario context, and limitations; distinguish source-generated records from live execution and measured physical observations.
+- Provide an inspect action before requiring navigation: the visitor should be able to reveal what generated the phenomenon, what is being visualized, and what is not being claimed.
+- Keep discipline transitions in the host/experience layer. Do not make Physics depend on Laboratories or make Laboratories depend on Physics presentation code.
+- Preserve a usable keyboard, touch, reduced-motion, caption/transcript, skip, replay, and direct-entry path while the higher-fidelity portrayal is developed.
+
+### Portrayal proof ladder
+
+1. **Narrative continuity:** StoryBuilder supplies the authored continuation and stable scene/beat identities.
+2. **Source identity:** the destination consumes existing Physics record identities and provenance without copying numerical authority.
+3. **Portable scene:** Renderer selects observer-relative detail; Visualize maps it to explicit resources and executes its existing presentation path.
+4. **Host arrival:** the intended host supplies camera, input, viewport, lifecycle, and any borrowed graphics context. No host integration is implied by a browser prototype.
+5. **Hardware and quality evidence:** named physical-GPU execution, retained pixel evidence, and measured CPU/transfer/GPU/presentation costs precede hardware/performance claims.
+
+The present state is: narrative opening pinned; browser opening preview and first-person orientation implemented; Physics world-stage candidate available on development; continuous threshold-to-world transition, custom-stack portrayal, host integration, and physical-GPU cinematic proof remain planned. This is the target experience, not a claim that those remaining stages already exist.
