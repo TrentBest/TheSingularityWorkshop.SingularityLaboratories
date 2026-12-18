@@ -10,6 +10,7 @@ Singularity Laboratories is the Workshop domain for portable laboratories, exper
 
 - [From the Unknown to Evidence — cinematic opening](opening.html): the silent, source-pinned seven-beat browser preview.
 - [First-person laboratory orientation](first-person.html): explore the three implemented stations and their evidence boundaries.
+- [The Shrink-Ray Incident](shrink-ray.html): a fictional, reproducible three-outcome experiment with exact one-third theoretical probabilities, seeded batches, and explicit evidence boundaries.
 - [Cinematic production brief](cinematic-opening.md): narrative ownership, creator-media requirements, and the Renderer/Visualize/host proof ladder.
 
 
