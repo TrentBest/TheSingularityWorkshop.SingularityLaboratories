@@ -44,6 +44,13 @@ public static class ShrinkRayExperiment
         return (ShrinkRayOutcome)(state % 3u);
     }
 
+    /// <summary>Runs one seeded trial while preserving the animal selected before activation.</summary>
+    public static ShrinkRayTrial RunTrial(uint seed, ShrinkRayAnimalSelection selectedAnimal)
+    {
+        ArgumentNullException.ThrowIfNull(selectedAnimal);
+        return EvaluateForcedOutcome(SelectOutcome(seed), selectedAnimal);
+    }
+
     /// <summary>
     /// Deterministic seam for tests and authored demonstrations. It bypasses sampling and
     /// evaluates the explicitly supplied category without changing the probability model.
