@@ -7,7 +7,7 @@
 
 # Singularity Laboratories
 
-**Pages experience sources:** [Cinematic opening](docs/opening.html) · [Interactive laboratory overview](docs/index.html) · [First-person facility orientation](docs/first-person.html) · [Cinematic production brief](docs/cinematic-opening.md). The site also includes the NIGHT SIGNAL containment prototype, campaign-design workbench, evidence boundaries, and research sourcebooks. The Pages workflow assembles and validates the complete site before deployment; the repository's Pages setting still needs to be enabled for the first live deployment.
+**Pages experience sources:** [Cinematic opening](docs/opening.html) · [Interactive laboratory overview](docs/index.html) · [First-person facility orientation](docs/first-person.html) · [Shrink-Ray Incident experiment](docs/shrink-ray.html) · [Cinematic production brief](docs/cinematic-opening.md). The site also includes the NIGHT SIGNAL containment prototype, campaign-design workbench, evidence boundaries, and research sourcebooks. GitHub Pages is enabled; the site workflow assembles and validates the complete experience, then delegates publication to the pinned CiAi Pages deployment workflow.
 
 **Project status:** [Repository work queue](TODO.md) · [Long-range roadmap](ROADMAP.md) · [Documentation index](docs/index.md)
 
