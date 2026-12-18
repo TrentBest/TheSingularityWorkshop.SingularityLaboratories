@@ -20,7 +20,7 @@ The C# model exposes a canonical `CreateDefinition()` using the existing `Experi
 
 The selected animal is an explicit immutable input and is retained in each trial/batch report. Game-specific scale traversal, animal behavior, fusion visuals, and destruction mechanics belong to GameSystems; StoryBuilder owns the authored reveal and visitor continuity. The standalone `docs/shrink-ray.html` page is a browser teaching presentation and remains separate from the C# domain implementation.
 
-Verification: `tests/SingularityLaboratories.Tests/ShrinkRayExperimentTests.cs` covers all three forced categories, exact rational metadata, deterministic replay, seeded sample convergence, provenance, and invalid inputs. CI verification is pending until the implementation-head workflow completes.
+Verification: `tests/SingularityLaboratories.Tests/ShrinkRayExperimentTests.cs` covers all three forced categories, exact rational metadata, deterministic replay, seeded sample convergence, provenance, and invalid inputs. Exact implementation-head [.NET run #655](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50225056349) passed **189 tests, 0 failed, 0 skipped**, including persistence, FSM_Execution, Physics, and MicroBundle adapter builds.
 
 ## Specimen A — electrical-to-thermal coupling
 
