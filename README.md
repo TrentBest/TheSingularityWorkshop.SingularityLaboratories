@@ -11,7 +11,7 @@
 
 **Project status:** [Repository work queue](TODO.md) · [Long-range roadmap](ROADMAP.md) · [Documentation index](docs/index.md)
 
-**Experience direction:** [Cinematic opening — From the Unknown to Evidence](docs/cinematic-opening.md) · a Laboratories-specific filmic introduction and the cross-repository plan for StoryBuilder, CreatorNetwork, Visualize, and Renderer.
+**Experience direction:** [Cinematic opening — From the Unknown to Evidence](docs/cinematic-opening.md) · a Laboratories-specific filmic introduction and the cross-repository plan for StoryBuilder, CreatorNetwork, Visualize, and Renderer. The intended handoff is into an explorable, evidence-led research world; the Physics-side [Worlds in Motion prototype](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/site/worlds-in-motion.html) is the first connected multi-discipline destination candidate, not yet a deployed public route.
 
 **Start with the books:** [The Living Laboratory — Core Manual](docs/laboratory-manual.md) · [Technical Companion](docs/laboratory-technical-companion.md) · [SURPS sourcebook catalogue](docs/books/index.md)
 
