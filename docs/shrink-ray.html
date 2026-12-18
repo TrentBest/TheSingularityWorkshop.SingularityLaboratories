@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111d">
+<meta name="description" content="Explore a reproducible three-outcome shrink-ray thought experiment with exact one-third theoretical probabilities and seeded replay.">
+<title>The Shrink-Ray Incident · Singularity Laboratories</title>
+<style>
+:root{color-scheme:dark;--bg:#06101a;--panel:#102331;--panel2:#142d3d;--line:#315064;--ink:#edf7fa;--muted:#a8bdc8;--mint:#8ce7c7;--cyan:#8bdcf1;--gold:#f0c77b;--violet:#c7b7ff;--red:#f19a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#21465a 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--cyan);text-underline-offset:4px}button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:10px 14px;font-weight:750}button:hover,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:3px}button.primary{background:var(--mint);border-color:var(--mint);color:#062018}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}header{padding:18px 0;border-bottom:1px solid var(--line)}header nav{display:flex;gap:18px;flex-wrap:wrap;font-size:.88rem}header a{text-decoration:none;color:var(--muted)}
+.hero{padding:64px 0 36px}.eyebrow{color:var(--mint);font-size:.72rem;font-weight:850;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(2.7rem,7vw,5.7rem);line-height:.95;letter-spacing:-.06em;max-width:900px;margin:14px 0}.hero p{color:var(--muted);max-width:760px;font-size:1.1rem}
+.banner{border:1px solid #806b3e;background:#241e14;border-radius:13px;padding:14px 17px;color:#f3dfb8;margin:22px 0}.banner strong{color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:linear-gradient(150deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:19px;min-width:0}.card h2,.card h3{margin:6px 0 9px;line-height:1.15}.card p{color:var(--muted);margin:0}.symbol{height:116px;display:grid;place-items:center;font-size:4rem;border-radius:12px;background:radial-gradient(circle,#28566a,#0a1b28 72%);margin-bottom:14px}.prob{font:800 1.5rem ui-monospace,monospace;color:var(--mint)}.tag{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+section{padding:30px 0}.sim{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(0,1.2fr);gap:15px;align-items:start}.controls{display:grid;gap:13px}.field{display:grid;gap:6px}.field label{font-size:.82rem;color:var(--muted)}select,input{width:100%;padding:11px;background:#071722;border:1px solid var(--line);border-radius:9px;color:var(--ink)}.button-row{display:flex;gap:8px;flex-wrap:wrap}.button-row button{flex:1;min-width:120px}.result{min-height:280px;background:radial-gradient(ellipse at 75% 15%,#21495a 0,transparent 55%),#071722;border:1px solid var(--line);border-radius:16px;padding:22px}.result h2{font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.1;margin:8px 0}.result p{color:var(--muted)}.result .big{font-size:3.8rem;line-height:1}.stats{display:grid;gap:10px;margin-top:15px}.stat{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.track{grid-column:1/-1;height:9px;border-radius:99px;background:#1b3444;overflow:hidden}.fill{height:100%;width:0;background:var(--mint);transition:width .2s}.stat:nth-child(2) .fill{background:var(--cyan)}.stat:nth-child(3) .fill{background:var(--violet)}.stat small{color:var(--muted)}.mono{font: .78rem ui-monospace,monospace;color:#c6e2eb;overflow-wrap:anywhere}.note{font-size:.82rem;color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0 42px;color:var(--muted);font-size:.85rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.sim{grid-template-columns:1fr}.hero{padding-top:42px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav aria-label="Primary navigation"><a href="index.html">Laboratories overview</a><a href="opening.html">Cinematic opening</a><a href="first-person.html">Enter the laboratory</a><a href="laboratory-manual.md">Laboratory manual</a></nav></div></header>
+<main class="wrap">
+<section class="hero">
+<div class="eyebrow">Experimental specimen · Categorical probability</div>
+<h1>The Shrink-Ray Incident</h1>
+<p>A machine has misfired inside a hidden laboratory. You selected the animal before activation. Now discover which of three mutually exclusive outcomes the incident produces—and inspect the probability model rather than trusting the spectacle.</p>
+<div class="banner"><strong>Scientific boundary:</strong> This is a fictional teaching simulation. The one-third probabilities are the declared theoretical model, not measured physics, biological evidence, or a claim about a real device.</div>
+</section>
+<section aria-labelledby="outcomes-title">
+<div class="eyebrow">The model</div><h2 id="outcomes-title">Three outcomes. Equal theoretical probability.</h2>
+<div class="grid">
+<article class="card"><div class="symbol" aria-hidden="true">🧪</div><div class="tag">Outcome 01</div><h3>The target shrinks</h3><p>The selected animal becomes tiny. The investigator remains normal-sized and can inspect the laboratory-scale consequences.</p><div class="prob">1 / 3</div></article>
+<article class="card"><div class="symbol" aria-hidden="true">🔬</div><div class="tag">Outcome 02</div><h3>The player shrinks</h3><p>The ray backfires onto the investigator, reducing them to ant scale. Familiar laboratory equipment becomes an enormous environment.</p><div class="prob">1 / 3</div></article>
+<article class="card"><div class="symbol" aria-hidden="true">⚡</div><div class="tag">Outcome 03</div><h3>Player / animal fusion</h3><p>The ray backfires catastrophically. The investigator enlarges and merges with the animal selected before activation.</p><div class="prob">1 / 3</div></article>
+</div>
+</section>
+<section aria-labelledby="sim-title">
+<div class="eyebrow">Run the thought experiment</div><h2 id="sim-title">Activate the apparatus</h2>
+<div class="sim">
+<div class="card controls">
+<div class="field"><label for="animal">Selected animal — choose before activation</label><select id="animal"><option value="rabbit">Rabbit</option><option value="fox">Fox</option><option value="raven">Raven</option><option value="tortoise">Tortoise</option><option value="red-panda">Red panda</option></select></div>
+<div class="field"><label for="seed">Replay seed (non-zero integer)</label><input id="seed" type="number" min="1" max="4294967295" step="1" value="20261217"></div>
+<div class="field"><label for="samples">Batch sample size</label><select id="samples"><option value="100">100 trials</option><option value="1000" selected>1,000 trials</option><option value="10000">10,000 trials</option><option value="100000">100,000 trials</option></select></div>
+<div class="button-row"><button class="primary" id="roll">Activate once</button><button id="batch">Run seeded batch</button></div>
+<div class="button-row"><button id="force0">Force outcome 1</button><button id="force1">Force outcome 2</button><button id="force2">Force outcome 3</button></div>
+<button id="reset">Reset observations</button>
+<p class="note">Forced outcomes are deterministic test seams. They do not alter the probability model. Batch runs use a reproducible seeded generator and report observed counts separately from theoretical probabilities.</p>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true">
+<div class="eyebrow" id="result-kicker">Awaiting activation</div><div class="big" id="result-symbol">◉</div><h2 id="result-title">The apparatus is armed.</h2><p id="result-copy">Choose an animal, then activate the apparatus or run a seeded batch. Every trial is one draw from the same three-outcome categorical model.</p>
+<div class="mono" id="run-meta">No run recorded.</div>
+<div class="stats" id="stats">
+<div class="stat"><span>Target shrinks <small id="count0">0</small></span><strong id="pct0">0.0%</strong><div class="track"><div class="fill" id="bar0"></div></div></div>
+<div class="stat"><span>Player shrinks <small id="count1">0</small></span><strong id="pct1">0.0%</strong><div class="track"><div class="fill" id="bar1"></div></div></div>
+<div class="stat"><span>Fusion <small id="count2">0</small></span><strong id="pct2">0.0%</strong><div class="track"><div class="fill" id="bar2"></div></div></div>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="card">
+<div class="eyebrow">Reproducibility notes</div><h2>What this experiment demonstrates</h2>
+<p>The outcome space is categorical, mutually exclusive, and exhaustive. Each outcome has theoretical probability exactly 1/3. The selected animal is an explicit input to the fusion outcome and is never rerolled after selection. A seeded generator makes batches repeatable; forced-outcome controls let tests exercise every branch without depending on chance.</p>
+<p class="note">Empirical proportions vary with sample size and seed. A finite run is not expected to produce exactly equal counts. This simulation reports sample size, seed, counts, and observed proportions; it does not turn simulated frequencies into physical evidence.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Singularity Laboratories · Fictional experimental specimen · <a href="scientific-integrity.md">Scientific integrity</a> · <a href="index.html">Return to the institution</a></div></footer>
+<script>
+(()=>{"use strict";
+const labels=["The target shrinks","The player shrinks","Player / animal fusion"];
+const symbols=["🧪","🔬","⚡"];
+const descriptions=[
+"Target outcome: the selected animal shrinks while the investigator remains normal-sized.",
+"Backfire outcome: the investigator shrinks to ant scale; the selected animal remains unchanged.",
+"Fusion outcome: the investigator enlarges and merges with the previously selected "+ "animal."
+];
+const animals=document.getElementById("animal"),seedInput=document.getElementById("seed"),sampleInput=document.getElementById("samples");
+const counts=[0,0,0];let total=0,lastSeed=null;
+function animalName(){return animals.options[animals.selectedIndex].text}
+function render(){for(let i=0;i<3;i++){const pct=total?counts[i]/total*100:0;document.getElementById("count"+i).textContent=counts[i];document.getElementById("pct"+i).textContent=pct.toFixed(1)+"%";document.getElementById("bar"+i).style.width=pct+"%"}}
+function show(index,kind){document.getElementById("result-kicker").textContent=kind;document.getElementById("result-symbol").textContent=symbols[index];document.getElementById("result-title").textContent=labels[index];document.getElementById("result-copy").textContent=index===2?descriptions[index]+" Selected animal: "+animalName()+".":descriptions[index];}
+function add(index){counts[index]++;total++;show(index,"Observed outcome · one trial");document.getElementById("run-meta").textContent="Trials: "+total+" · latest selection: "+animalName()+" · theoretical probability per outcome: 1/3";render()}
+function readSeed(){const n=Number(seedInput.value);if(!Number.isSafeInteger(n)||n<1||n>4294967295)throw new Error("Enter a non-zero integer seed from 1 to 4,294,967,295.");return n>>>0}
+function generator(seed){let state=seed>>>0;return function(){state^=state<<13;state^=state>>>17;state^=state<<5;return state>>>0}}
+function batch(){let seed;try{seed=readSeed()}catch(e){document.getElementById("result-copy").textContent=e.message;return}const n=Number(sampleInput.value),next=generator(seed),start=counts.slice();for(let i=0;i<n;i++)counts[next()%3]++;total+=n;lastSeed=seed;document.getElementById("result-kicker").textContent="Seeded batch complete";document.getElementById("result-symbol").textContent="∑";document.getElementById("result-title").textContent=n.toLocaleString()+" trials recorded";document.getElementById("result-copy").textContent="The selected animal for any fusion outcome was "+animalName()+". Theoretical probability remains exactly 1/3 for each category; displayed percentages are this finite sample's empirical proportions.";document.getElementById("run-meta").textContent="Seed: "+seed+" · Batch: "+n+" · Total observations: "+total+" · Batch counts: "+(counts[0]-start[0])+", "+(counts[1]-start[1])+", "+(counts[2]-start[2]);render()}
+document.getElementById("roll").addEventListener("click",()=>{let seed;try{seed=readSeed()}catch(e){document.getElementById("result-copy").textContent=e.message;return}const next=generator(seed^((total+1)>>>0));add(next()%3);lastSeed=seed;});
+document.getElementById("batch").addEventListener("click",batch);
+for(let i=0;i<3;i++)document.getElementById("force"+i).addEventListener("click",()=>add(i));
+document.getElementById("reset").addEventListener("click",()=>{counts.fill(0);total=0;lastSeed=null;document.getElementById("result-kicker").textContent="Observations reset";document.getElementById("result-symbol").textContent="◉";document.getElementById("result-title").textContent="The apparatus is armed.";document.getElementById("result-copy").textContent="Choose an animal, then activate the apparatus or run a seeded batch.";document.getElementById("run-meta").textContent="No run recorded.";render()});
+render();
+})();
+</script>
+</body></html>
