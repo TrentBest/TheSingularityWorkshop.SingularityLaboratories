@@ -21,6 +21,21 @@ public sealed class ShrinkRayExperimentTests
     }
 
     [Test]
+    public void Definition_UsesConceptDemonstrationAndDisclosesFictionalLimits()
+    {
+        var definition = ShrinkRayExperiment.CreateDefinition();
+
+        Assert.That(definition.Id, Is.EqualTo(ShrinkRayExperiment.ExperimentId));
+        Assert.That(definition.Version, Is.EqualTo(ShrinkRayExperiment.ExperimentVersion));
+        Assert.That(definition.ValidationLevel, Is.EqualTo(
+            TheSingularityWorkshop.SingularityLaboratories.Contracts.ScientificValidationLevel.ConceptDemonstration));
+        Assert.That(definition.Assumptions, Has.Count.GreaterThanOrEqualTo(3));
+        Assert.That(definition.Limitations, Has.Count.GreaterThanOrEqualTo(3));
+        Assert.That(definition.Limitations, Has.Some.Contains("fictional"));
+        Assert.That(definition.Limitations, Has.Some.Contains("not empirical"));
+    }
+
+    [Test]
     public void Model_DeclaresExactEqualRationalProbabilities()
     {
         Assert.That(ShrinkRayExperiment.TheoreticalProbabilityNumerator, Is.EqualTo(1));
