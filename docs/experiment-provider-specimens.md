@@ -4,6 +4,24 @@
 
 These specimens demonstrate one reusable rule: an experiment declares what it needs, while the trusted host separately reports what actually resolved, loaded, and executed for a particular run.
 
+## Specimen C — fictional shrink-ray incident
+
+**Kind:** deterministic categorical teaching experiment; not a physical or biological model.
+
+The Laboratories domain implementation is `src/SingularityLaboratories/Experiments/ShrinkRayExperiment.cs`. It models three mutually exclusive, exhaustive outcomes:
+
+| Outcome | Theoretical probability | Fictional consequence |
+|---|---:|---|
+| Target shrinks | 1/3 | The selected animal target shrinks; the investigator remains normal-sized. |
+| Player shrinks | 1/3 | The ray backfires and reduces the investigator to ant scale. |
+| Player/animal fusion | 1/3 | The investigator enlarges and fuses with the exact animal selected before activation. |
+
+The C# model exposes exact rational probability metadata, a deterministic seeded xorshift32 selection path, a forced-outcome seam for tests, and a batch report containing seed, sample size, category counts, empirical proportions, and absolute deviations. The generator's non-zero state cycle has length (2^{32}-1), divisible by three; mapping its states modulo three therefore assigns equal counts across a complete cycle. This is a property of the specified pseudorandom model, not evidence about any real apparatus.
+
+The selected animal is an explicit immutable input and is retained in each trial/batch report. Game-specific scale traversal, animal behavior, fusion visuals, and destruction mechanics belong to GameSystems; StoryBuilder owns the authored reveal and visitor continuity. The standalone `docs/shrink-ray.html` page is a browser teaching presentation and remains separate from the C# domain implementation.
+
+Verification: `tests/SingularityLaboratories.Tests/ShrinkRayExperimentTests.cs` covers all three forced categories, exact rational metadata, deterministic replay, seeded sample convergence, provenance, and invalid inputs. CI verification is pending until the implementation-head workflow completes.
+
 ## Specimen A — electrical-to-thermal coupling
 
 **Kind:** physical model coupling.
