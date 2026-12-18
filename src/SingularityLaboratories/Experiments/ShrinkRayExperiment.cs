@@ -132,10 +132,26 @@ public sealed record ShrinkRayAnimalSelection
 }
 
 /// <summary>One evaluated fictional incident outcome and its preselected animal input.</summary>
-public sealed record ShrinkRayTrial(
-    ShrinkRayOutcome Outcome,
-    string SelectedAnimalId,
-    string SelectedAnimalDisplayName);
+public sealed record ShrinkRayTrial
+{
+    public ShrinkRayTrial(
+        ShrinkRayOutcome outcome,
+        string selectedAnimalId,
+        string selectedAnimalDisplayName)
+    {
+        if (!Enum.IsDefined(outcome))
+            throw new ArgumentOutOfRangeException(nameof(outcome));
+        ArgumentException.ThrowIfNullOrWhiteSpace(selectedAnimalId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(selectedAnimalDisplayName);
+        Outcome = outcome;
+        SelectedAnimalId = selectedAnimalId.Trim();
+        SelectedAnimalDisplayName = selectedAnimalDisplayName.Trim();
+    }
+
+    public ShrinkRayOutcome Outcome { get; }
+    public string SelectedAnimalId { get; }
+    public string SelectedAnimalDisplayName { get; }
+}
 
 /// <summary>
 /// Immutable batch report. Counts and empirical proportions are observations from this
