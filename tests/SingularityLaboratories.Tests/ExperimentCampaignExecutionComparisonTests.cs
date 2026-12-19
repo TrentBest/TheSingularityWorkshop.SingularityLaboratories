@@ -97,7 +97,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
         var changed = CreateExecution(
             Guid.NewGuid(), 2, "{\"temperatureC\":42}",
-            configurationPayload: "{\"voltageV\":13}");
+            runConfigurationPayload: "{\"voltageV\":13}");
 
         Assert.Throws<ArgumentException>(() =>
             ExperimentCampaignExecutionComparison.Compare(baseline, changed));
@@ -123,7 +123,8 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         string configurationPayload = "{\"voltageV\":12}",
         ExperimentCampaignScenarioStatus boundaryStatus = ExperimentCampaignScenarioStatus.NotRun,
         string campaignObjective = "Compare declared thermal response.",
-        bool includeAdditionalScenario = false)
+        bool includeAdditionalScenario = false,
+        string? runConfigurationPayload = null)
     {
         const string campaignId = "thermal-study";
         const string experimentId = "electrical-thermal";
@@ -157,7 +158,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         var started = new DateTimeOffset(2026, 12, 18, 12, 0, second, TimeSpan.Zero);
         var run = new ExperimentRunRecord(
             Guid.NewGuid(), "thermal-lab", "1.0.0", experimentId, experimentVersion,
-            modelId, modelVersion, 1, "application/json", configuration.Payload,
+            modelId, modelVersion, 1, "application/json", runConfigurationPayload ?? configuration.Payload,
             ScientificValidationLevel.EducationalModel, started, started.AddSeconds(1),
             "application/json", result, ["Ideal fixed-voltage source."],
             ["Educational fixture; not a validated appliance prediction."]);
