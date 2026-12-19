@@ -4,7 +4,7 @@
 
 A campaign definition is immutable and version-bound. Re-running that same definition can produce additional executions whose scenario outcomes need to be compared without losing the lineage of either execution.
 
-The core contract is `ExperimentCampaignExecutionComparison.Compare(before, after)`. It accepts two complete `ExperimentCampaignExecutionRecord` values and requires matching laboratory identity/version, campaign identity/version, experiment identity/version, and model identity/version. Both execution records enforce complete scenario identity and order against the embedded campaign definition.
+The core contract is `ExperimentCampaignExecutionComparison.Compare(before, after)`. It accepts two complete `ExperimentCampaignExecutionRecord` values and requires matching laboratory identity/version, campaign identity/version, experiment identity/version, and model identity/version. It also verifies that the embedded immutable campaign definitions are identical: objective, ordered acceptance criteria, scenario count/order, names, kinds, rationales, and each versioned configuration schema/content type/payload. This prevents a reused campaign version from silently comparing different definitions. Each execution record independently enforces complete scenario identity and order against its own embedded definition.
 
 For each scenario, comparison reports changes in status, configuration, or successful result. Configuration comparison includes schema version, content type, and exact payload text. Result comparison includes content type and exact payload text; SHA-256 fingerprints identify successful result bytes. Run IDs and timestamps remain in the source records but are not treated as scientific differences.
 
