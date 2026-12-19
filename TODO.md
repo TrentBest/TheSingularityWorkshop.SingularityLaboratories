@@ -59,7 +59,7 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 - [x] Documentation validator for sourcebook structure, local links, HTML anchors, inline JavaScript syntax, first-person semantic input intent/source-loss markers, diagrams, SVG accessibility metadata, canonical work-queue sections, and README/docs-index work-queue links.
 - [x] GitHub Actions workflows for .NET validation, documentation validation, and Pages deployment source.
 - [x] Pages build pipeline assembles the complete `docs/` experience into `_site`, adds `.nojekyll`, includes the pinned StoryBuilder opening manifest/consumer map, and validates local navigation, anchors, SVG assets, scene revision, beat order, manifest SHA-256, and map coverage before artifact upload. The procedural opening preview and exact manifest/map passed assembly and validation in [Pages run #155](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49227719956). Artifact `github-pages` ID `16723454468`, SHA-256 `e8b75b4a53dad4c8fc7d348334a73308572d34672358ac66959d84bf62a24360`; CiAi publish was skipped. Pages run #157 passed and the latest Pages run [#158](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/49431595896) passed on the latest pre-integration documentation head. Artifact `github-pages` SHA-256 `8b343b7c8542b1e1e619011fcdbbdcd8cd2612fecf5075b4fdb972dbe69410b4`; this is a build artifact only. No live deployment is claimed.
-- [ ] First live Pages deployment — latest Pages run [#171](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50225267093) passed assembly, navigation/anchor/SVG validation, and artifact upload on `development`; artifact `github-pages` ID `17194393886`, SHA-256 `6439bd5cb81ec019a1d537593e14a7448ebb10f5c03a812154576e12b5a45e62`. Its CiAi publish job was explicitly skipped because `deploy=true` was not authorized. The latest Pages validation is [run #203](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50464366267) on documentation head `e5d2641061dcced56542a1a1b71797cb2be736bb`: complete experience assembly, local navigation/anchor/SVG validation, and artifact upload passed. Artifact `github-pages` ID `17300720205`, SHA-256 `6a670cee91649677a467dcae008a5b7b6a9e7c1b5b6feb8a7a5e419e7e1c5cc4`; the CiAi publish job was skipped. This remains a validated artifact, not a live deployment. Re-run with `deploy=true` only through the authorized CiAi workflow path and verify the deploy job before claiming a live site.
+- [x] First live Pages deployment — exact `development` head `a4753fc34c45d7ab3b6b5b29c492c61b31560102` passed Pages run [#208](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50548149678): assembly, navigation/anchor/SVG and inline-JavaScript validation, artifact upload, and pinned CiAi deployment all succeeded. GitHub Actions reported the environment URL `https://trentbest.github.io/TheSingularityWorkshop.SingularityLaboratories/`. The new measured wave-basin page is included. The deployment action reported success; independent browser-route fetch was unavailable in this environment, so human desktop/mobile acceptance remains outstanding.
 
 ## Active work — next in execution order
 
@@ -144,13 +144,15 @@ Visualize development head: `4169497bb5b925f9670276e89692ce7b2dd3c783`. Exact-he
 - [x] .NET tests and all adapter builds passed in run #503.
 - [x] Documentation/SURPS validation passed in run #108.
 - [x] Pages artifact assembly and validation passed in run #128.
-- [ ] Pages deployment verified after Pages is enabled and deployment is explicitly authorized.
+- [x] Automatic Pages deployment from validated `development` pushes is enabled through the pinned CiAi reusable workflow; exact-head deployment run #208 succeeded. Continue checking the published route after meaningful experience changes.
 - [x] Exactly two active branches remain: `development` and `master` (last checked 2026-12-12 UTC).
 - [x] No promotion to `master`, NuGet publication, or release action performed in this workstream.
 
 ## Maintenance rule
 
 When implementation changes, update this file, the relevant phase roadmap, and the feature's technical documentation in the same workstream. Record the evidence (test name, CI run, or host integration) that justifies each status change. If a task becomes blocked, state the external dependency instead of leaving an ambiguous unchecked box.
+
+- [ ] **Manifest-loaded five-host conformance.** Track [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14) and [docs/five-host-convergence.md](docs/five-host-convergence.md). Preserve canonical Experience artifact identity through MicroBundleRepository, FSM_COS composition, FSM_Execution, and host-specific capabilities across AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp. The current wave-basin Pages inspector is not yet a manifest-launched live host Experience.
 
 ## Cross-repository host integration
 
