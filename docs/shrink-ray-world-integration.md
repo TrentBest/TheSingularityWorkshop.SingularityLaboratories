@@ -28,7 +28,7 @@ The next consumer contract must preserve, at minimum:
 - source/model revision and evidence classification;
 - any authored Experience variant/phenotype reference, without making it part of the scientific probability model.
 
-A run must be replayable. A test override must force each branch without changing the declared probability distribution. The browser page is currently a teaching presentation; it must not become a second probability authority. The current C# model records selected-animal provenance, but the physical pickup/held-state and world-transition integration remain future work.
+A run must be replayable. A test override must force each branch without changing the declared probability distribution. The browser page is currently a teaching presentation; it must not become a second probability authority. The C# model now exposes an explicit `ShrinkRayActivationInput` carrying the immutable animal identity asserted to be held at activation. The resulting `ShrinkRayTrial.AnimalWasHeldAtActivation` distinguishes that path from the compatibility path that only supplies a preselected animal. This is an input/provenance contract only: Laboratories cannot verify that a gameplay host actually performed a physical pickup. The physical pickup interaction, trusted held-state capture, and world-transition integration remain future work.
 
 ## Ownership and cross-repository composition
 
