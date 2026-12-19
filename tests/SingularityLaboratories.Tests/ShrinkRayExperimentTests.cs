@@ -7,6 +7,7 @@ namespace TheSingularityWorkshop.SingularityLaboratories.Tests;
 public sealed class ShrinkRayExperimentTests
 {
     private static ShrinkRayAnimalSelection Animal() => new("red-panda-01", "Red panda");
+    private static ShrinkRayActivationInput Activation() => new(Animal());
 
     [TestCase(ShrinkRayOutcome.TargetShrinks)]
     [TestCase(ShrinkRayOutcome.PlayerShrinks)]
@@ -18,6 +19,32 @@ public sealed class ShrinkRayExperimentTests
         Assert.That(trial.Outcome, Is.EqualTo(outcome));
         Assert.That(trial.SelectedAnimalId, Is.EqualTo("red-panda-01"));
         Assert.That(trial.SelectedAnimalDisplayName, Is.EqualTo("Red panda"));
+        Assert.That(trial.AnimalWasHeldAtActivation, Is.False);
+    }
+
+    [TestCase(ShrinkRayOutcome.TargetShrinks)]
+    [TestCase(ShrinkRayOutcome.PlayerShrinks)]
+    [TestCase(ShrinkRayOutcome.PlayerAnimalFusion)]
+    public void HeldActivation_ExercisesEveryCategoryAndPreservesExactHeldIdentity(ShrinkRayOutcome outcome)
+    {
+        var activation = Activation();
+        var trial = ShrinkRayExperiment.EvaluateForcedOutcome(outcome, activation);
+
+        Assert.That(trial.Outcome, Is.EqualTo(outcome));
+        Assert.That(trial.SelectedAnimalId, Is.EqualTo(activation.HeldAnimal.Id));
+        Assert.That(trial.SelectedAnimalDisplayName, Is.EqualTo(activation.HeldAnimal.DisplayName));
+        Assert.That(trial.AnimalWasHeldAtActivation, Is.True);
+    }
+
+    [Test]
+    public void SeededHeldActivation_PreservesHeldIdentityAndActivationProvenance()
+    {
+        var trial = ShrinkRayExperiment.RunTrial(20261217, Activation());
+
+        Assert.That(trial.SelectedAnimalId, Is.EqualTo("red-panda-01"));
+        Assert.That(trial.SelectedAnimalDisplayName, Is.EqualTo("Red panda"));
+        Assert.That(trial.AnimalWasHeldAtActivation, Is.True);
+        Assert.That(Enum.IsDefined(trial.Outcome), Is.True);
     }
 
     [Test]
@@ -30,9 +57,10 @@ public sealed class ShrinkRayExperimentTests
         Assert.That(definition.ValidationLevel, Is.EqualTo(
             TheSingularityWorkshop.SingularityLaboratories.Contracts.ScientificValidationLevel.ConceptDemonstration));
         Assert.That(definition.Assumptions, Has.Count.GreaterThanOrEqualTo(3));
-        Assert.That(definition.Limitations, Has.Count.GreaterThanOrEqualTo(3));
+        Assert.That(definition.Limitations, Has.Count.GreaterThanOrEqualTo(4));
         Assert.That(definition.Limitations, Has.Some.Contains("fictional"));
         Assert.That(definition.Limitations, Has.Some.Contains("not empirical"));
+        Assert.That(definition.Limitations, Has.Some.Contains("physical pickup"));
     }
 
     [Test]
@@ -50,6 +78,7 @@ public sealed class ShrinkRayExperimentTests
 
         Assert.That(trial.SelectedAnimalId, Is.EqualTo("red-panda-01"));
         Assert.That(trial.SelectedAnimalDisplayName, Is.EqualTo("Red panda"));
+        Assert.That(trial.AnimalWasHeldAtActivation, Is.False);
         Assert.That(Enum.IsDefined(trial.Outcome), Is.True);
     }
 
@@ -98,5 +127,7 @@ public sealed class ShrinkRayExperimentTests
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
             ShrinkRayExperiment.EvaluateForcedOutcome((ShrinkRayOutcome)99, Animal()));
+        Assert.Throws<ArgumentOutOfRangeException>(() =>
+            ShrinkRayExperiment.EvaluateForcedOutcome((ShrinkRayOutcome)99, Activation()));
     }
 }
