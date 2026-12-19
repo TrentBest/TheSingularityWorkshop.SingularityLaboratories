@@ -79,13 +79,51 @@ public sealed class ExperimentCampaignExecutionComparisonTests
             ExperimentCampaignExecutionComparison.Compare(baseline, differentCampaign));
     }
 
+    [Test]
+    public void Compare_RejectsDifferentCampaignObjectiveUnderTheSameVersion()
+    {
+        var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
+        var changed = CreateExecution(
+            Guid.NewGuid(), 2, "{\"temperatureC\":42}",
+            campaignObjective: "A different objective under the same version.");
+
+        Assert.Throws<ArgumentException>(() =>
+            ExperimentCampaignExecutionComparison.Compare(baseline, changed));
+    }
+
+    [Test]
+    public void Compare_RejectsDifferentScenarioConfigurationUnderTheSameVersion()
+    {
+        var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
+        var changed = CreateExecution(
+            Guid.NewGuid(), 2, "{\"temperatureC\":42}",
+            configurationPayload: "{\"voltageV\":13}");
+
+        Assert.Throws<ArgumentException>(() =>
+            ExperimentCampaignExecutionComparison.Compare(baseline, changed));
+    }
+
+    [Test]
+    public void Compare_RejectsDifferentScenarioCountUnderTheSameVersion()
+    {
+        var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
+        var changed = CreateExecution(
+            Guid.NewGuid(), 2, "{\"temperatureC\":42}",
+            includeAdditionalScenario: true);
+
+        Assert.Throws<ArgumentException>(() =>
+            ExperimentCampaignExecutionComparison.Compare(baseline, changed));
+    }
+
     private static ExperimentCampaignExecutionRecord CreateExecution(
         Guid executionId,
         int second,
         string result,
         string campaignVersion = "1.0.0",
         string configurationPayload = "{\"voltageV\":12}",
-        ExperimentCampaignScenarioStatus boundaryStatus = ExperimentCampaignScenarioStatus.NotRun)
+        ExperimentCampaignScenarioStatus boundaryStatus = ExperimentCampaignScenarioStatus.NotRun,
+        string campaignObjective = "Compare declared thermal response.",
+        bool includeAdditionalScenario = false)
     {
         const string campaignId = "thermal-study";
         const string experimentId = "electrical-thermal";
@@ -95,7 +133,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         var configuration = new ExperimentConfiguration(
             experimentId, experimentVersion, 1, "application/json", configurationPayload);
         var campaign = new ExperimentCampaignDefinition(
-            campaignId, campaignVersion, "Compare declared thermal response.",
+            campaignId, campaignVersion, campaignObjective,
             experimentId, experimentVersion, modelId, modelVersion,
             ["Temperature remains within the declared envelope."],
             [
@@ -105,7 +143,16 @@ public sealed class ExperimentCampaignExecutionComparisonTests
                 new ExperimentCampaignScenario(
                     "boundary", "Boundary", ExperimentScenarioKind.Boundary,
                     "Boundary condition.", new ExperimentConfiguration(
-                        experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":15}"))
+                        experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":15}")),
+                .. (includeAdditionalScenario
+                    ? new[]
+                    {
+                        new ExperimentCampaignScenario(
+                            "stress", "Stress", ExperimentScenarioKind.Sensitivity,
+                            "Additional sensitivity condition.", new ExperimentConfiguration(
+                                experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":18}"))
+                    }
+                    : Array.Empty<ExperimentCampaignScenario>())
             ]);
         var started = new DateTimeOffset(2026, 12, 18, 12, 0, second, TimeSpan.Zero);
         var run = new ExperimentRunRecord(
@@ -125,7 +172,14 @@ public sealed class ExperimentCampaignExecutionComparisonTests
             [
                 new ExperimentCampaignScenarioResult(
                     "baseline", ExperimentCampaignScenarioStatus.Completed, run),
-                boundary
+                boundary,
+                .. (includeAdditionalScenario
+                    ? new[]
+                    {
+                        new ExperimentCampaignScenarioResult(
+                            "stress", ExperimentCampaignScenarioStatus.NotRun, null)
+                    }
+                    : Array.Empty<ExperimentCampaignScenarioResult>())
             ]);
     }
 }
