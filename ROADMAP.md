@@ -124,3 +124,22 @@ Each phase should produce a working capability and verifiable evidence. The plat
 ## First experiment selection
 
 Selected: `ElectricalThermalCouplingExperiment` from Physics `development`. It composes an ideal fixed-voltage resistive load with a lumped constant-specific-heat thermal body. The absorbed fraction is explicit input; the fixture is educational, not a validated appliance/material prediction. The adapter uses the existing source project in CI rather than assuming an unpublished NuGet package. The complete author → configure → validate → run → measure → analyze → reproduce lifecycle remains the acceptance target.
+
+
+## Phase 3 — Hidden laboratory incident and scale-changing worlds
+
+The Shrink-Ray Incident is an optional secret experience layered on top of the portable laboratory domain. The probability model is a Laboratories experiment; the game mechanics and authored experience remain separate consumers.
+
+- [x] Implement and verify the three mutually exclusive shrink-ray outcomes with exact theoretical probability 1/3 each, deterministic seeded replay, forced-outcome tests, and selected-animal provenance.
+- [x] Define the cross-repository integration and evidence contract in [shrink-ray-world-integration.md](docs/shrink-ray-world-integration.md).
+- [ ] Capture a physically held animal as immutable pre-activation incident input; preserve that exact identity through the selected outcome and run record.
+- [ ] Implement the target-shrinks outcome with the player at ordinary scale.
+- [ ] Implement insect/ant-scale laboratory traversal with stable player identity, collision, landmarks, and return route.
+- [ ] Implement player/animal fusion with species-specific authored hybrid profiles and a city-scale rampage world.
+- [ ] Implement GameSystems surface transitions for building faces, corners, ground, bridges, and plane selection with stable avatar anchoring.
+- [ ] Add Experience-owned destructible city set pieces and bounded destruction state.
+- [ ] Obtain the canonical StoryBuilder hidden-incident scene export and integrate it without changing the pinned institutional opening.
+- [ ] Demonstrate diegetic GUI surfaces for specimen identity, experiment controls, and incident evidence, with accessible alternatives.
+- [ ] Complete Renderer → Visualize → host portrayal with preserved semantic identity and source provenance; distinguish software-Vulkan evidence from physical-GPU and host presentation.
+
+**Exit gate:** the visitor can discover the optional apparatus, pick up an animal, activate the reproducible three-outcome experiment, explore either the normal-scale target result, an ant-scale laboratory, or an animal-specific city rampage, and inspect the incident's authoritative provenance. Every gameplay and presentation claim is backed by the owning repository's implementation and tests.
