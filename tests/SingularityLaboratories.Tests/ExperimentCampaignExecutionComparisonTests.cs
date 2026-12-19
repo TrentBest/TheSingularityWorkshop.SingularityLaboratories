@@ -65,9 +65,15 @@ public sealed class ExperimentCampaignExecutionComparisonTests
             campaignId, campaignVersion, "Compare declared thermal response.",
             experimentId, experimentVersion, modelId, modelVersion,
             ["Temperature remains within the declared envelope."],
-            [new ExperimentCampaignScenario(
-                "baseline", "Baseline", ExperimentScenarioKind.Baseline,
-                "Reference condition.", configuration)]);
+            [
+                new ExperimentCampaignScenario(
+                    "baseline", "Baseline", ExperimentScenarioKind.Baseline,
+                    "Reference condition.", configuration),
+                new ExperimentCampaignScenario(
+                    "boundary", "Boundary", ExperimentScenarioKind.Boundary,
+                    "Boundary condition.", new ExperimentConfiguration(
+                        experimentId, experimentVersion, 1, "application/json", "{\\"voltageV\\":15}"))
+            ]);
         var started = new DateTimeOffset(2026, 12, 18, 12, 0, second, TimeSpan.Zero);
         var run = new ExperimentRunRecord(
             Guid.NewGuid(), "thermal-lab", "1.0.0", experimentId, experimentVersion,
@@ -78,8 +84,12 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         return new ExperimentCampaignExecutionRecord(
             executionId, campaignId, campaignVersion, campaign,
             "thermal-lab", "1.0.0", experimentId, experimentVersion, modelId, modelVersion,
-            started, started.AddSeconds(2), ExperimentCampaignExecutionStatus.Completed,
-            [new ExperimentCampaignScenarioResult(
-                "baseline", ExperimentCampaignScenarioStatus.Completed, run)]);
+            started, started.AddSeconds(2), ExperimentCampaignExecutionStatus.PartiallyCompleted,
+            [
+                new ExperimentCampaignScenarioResult(
+                    "baseline", ExperimentCampaignScenarioStatus.Completed, run),
+                new ExperimentCampaignScenarioResult(
+                    "boundary", ExperimentCampaignScenarioStatus.NotRun, null)
+            ]);
     }
 }
