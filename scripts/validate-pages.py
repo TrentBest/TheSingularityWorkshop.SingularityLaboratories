@@ -90,7 +90,7 @@ else:
             documents[path.resolve()] = parser
             if path.name == "first-person.html":
                 page_text = path.read_text(encoding="utf-8")
-                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "does not dispatch a C# experiment", "storybuilder-manifest-sha256", "storyBeatId:"):
+                for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "does not dispatch a C# experiment", "storybuilder-manifest-sha256", "storyBeatId:", "workshop.navigation.move", "workshop.navigation.look", "workshop.navigation.inspect", "fsm-userio.first-person-navigation.v1", "source.released", "visibilitychange", "first-person-userio-integration.md"):
                     if required not in page_text:
                         fail(f"first-person experience is missing required interaction/evidence marker: {required}")
             if path.name == "opening.html":
