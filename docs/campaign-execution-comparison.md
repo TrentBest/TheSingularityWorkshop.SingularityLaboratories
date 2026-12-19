@@ -1,29 +1,28 @@
-# Campaign execution comparison
+# Campaign execution comparison and evidence packages
 
-## Purpose
+## Comparing executions
 
 A campaign definition is immutable and version-bound. Re-running that same definition can produce a second execution whose scenario outcomes need to be compared without losing the lineage of either execution.
 
-The core contract is `ExperimentCampaignExecutionComparison.Compare(before, after)`. It accepts two complete `ExperimentCampaignExecutionRecord` values and requires matching laboratory identity/version, campaign identity/version, experiment identity/version, and model identity/version. Both execution records already enforce complete scenario identity and order against the embedded campaign definition.
+The core contract is `ExperimentCampaignExecutionComparison.Compare(before, after)`. It accepts two complete `ExperimentCampaignExecutionRecord` values and requires matching laboratory identity/version, campaign identity/version, experiment identity/version, and model identity/version. Both execution records enforce complete scenario identity and order against the embedded campaign definition.
 
-## What the comparison reports
+For each scenario, comparison reports changes in status, configuration, or successful result. Configuration comparison includes schema version, content type, and exact payload text. Result comparison includes content type and exact payload text; SHA-256 fingerprints identify successful result bytes. Run IDs and timestamps remain in the source records but are not treated as scientific differences.
 
-For each scenario, the comparison reports a difference when its status changes, its configuration changes, or its successful result changes. Configuration comparison includes schema version, content type, and exact payload text. Result comparison includes content type and exact payload text; SHA-256 fingerprints are emitted for successful results so downstream evidence tooling can identify the compared bytes without copying the full result into the comparison.
+The result payload is opaque. A changed payload is changed evidence; this contract does not infer numeric meaning, uncertainty, statistical significance, causal effect, or scientific equivalence. Those interpretations require model-specific schemas and analysis methods.
 
-Run IDs and timestamps remain in the original execution records but are deliberately not treated as scientific differences. Re-running an unchanged deterministic scenario therefore does not become a difference merely because it has a new run ID or wall-clock time.
+## Portable campaign execution evidence
 
-## Scientific boundary
+`ExperimentCampaignExecutionPackageSerializer` exports one complete `ExperimentCampaignExecutionRecord` as a portable, versioned JSON package. The payload preserves the exact campaign definition, ordered scenario outcomes, successful run records, configurations, result payloads, failure details, execution identity, and UTC timestamps.
 
-The result payload is opaque to this contract. A changed JSON string is reported as changed evidence; the contract does not infer numeric meaning, uncertainty, statistical significance, causal effect, or scientific equivalence. Those interpretations require model-specific schemas and analysis methods owned by the relevant scientific discipline.
+The outer package contains:
+- A format version (currently version 1).
+- The complete serialized execution envelope, Base64-encoded.
+- A SHA-256 digest over the exact payload bytes.
 
-A missing run is not silently treated as an empty result: scenario status changes remain visible, and the original execution records retain failure, cancellation, and not-run details.
+Import verifies the package JSON, supported format version, Base64 encoding, digest length and value using a fixed-time comparison, and then reconstructs the execution envelope through its domain constructor. This ensures the embedded campaign identities, scenario completeness/order, run lineage, timestamps, and aggregate outcome invariants are checked before the record is returned.
 
-## Evidence-package work still planned
-
-A portable evidence package is a separate capability. It should include a versioned manifest, the exact campaign definition, both execution envelopes, referenced result payloads, and integrity hashes for every included file. Import must validate identities, hashes, schema versions, and completeness before exposing the package.
-
-The current comparison contract is not a package serializer, signature system, trusted timestamp, protected audit log, or tamper-proof archive. Those guarantees must not be implied until separately implemented and verified.
+The digest detects payload changes relative to the package's recorded digest. It is **not** a digital signature, publisher identity proof, trusted timestamp, protected audit log, tamper-proof archive, or scientific-validity certificate. A party able to replace both payload and digest can create a different internally consistent package. The format currently packages one complete execution envelope rather than a multi-file archive or a comparison of two executions.
 
 ## Verification
 
-Focused tests cover equivalence across distinct execution/run identities and timestamps, changed opaque result detection with SHA-256 fingerprints, and rejection of a different campaign version. The exact-head [.NET workflow run #710](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50447870332) passed **198 tests, 0 failed, 0 skipped**, including the campaign-comparison tests and the persistence, FSM_Execution, Physics, and MicroBundle adapter builds.
+The campaign comparison and package serializers have focused NUnit coverage for repeated-run equivalence, changed configuration/result/status detection, identity/version mismatch, complete execution round-trip, deterministic export, tampered payload rejection, unsupported format versions, and malformed package JSON. Exact-head CI verification is pending for the initial package implementation.
