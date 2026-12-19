@@ -38,10 +38,11 @@ A run must be replayable. A test override must force each branch without changin
 | Hidden entrance, suspense, animal enclosures, pickup beat, reveal, return path, authored scene/beat identity | StoryBuilder | Canonical authored-scene workflow; no competing local story schema |
 | Reusable scale modes, surface identity/adjacency, corner/bridge/plane transitions, stable avatar anchor, deterministic traversal tests | GameSystems | Generic mechanics; no Laboratories dependency or story-specific animal lore |
 | Animal phenotype, avatar/animal fusion presentation, ant-scale and rampage world rules, destructible city set pieces | Owning Experience/gameplay composition | Consumes the stable incident outcome and held-animal identity; owns game-specific consequences |
-| Physical models and generated source records for environmental phenomena | Physics | Supplies models/records where actually applicable; does not own the fictional ray or fantasy transformation |
+| Physical models, collision/query observations, and generated source records | Physics | May supply supported collision/query primitives (see [Physics #73](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/73)) and source-backed phenomena; does not own the fictional ray or fantasy transformation. Its current static-AABB visitor chain is not a complete character controller. |
 | Observer-relative representation selection and platform-neutral frame semantics | Renderer | Receives explicit scene projection and observer context; does not own game state or depend on Visualize |
 | Resource mapping, scene/frame portrayal, workload execution and pixel/readback evidence | Visualize | Uses existing public adapter/resource contracts; no parallel renderer |
-| In-world consoles, specimen/enclosure labels, evidence displays, status panels and diegetic interaction surfaces | GUI | GUI is manifested in the world (screens, terminals, instruments, handheld devices), not just as a flat overlay |
+| Stable city, district, parcel, street, building, entrance, and spatial-anchor identities | Singularity City | Owns persistent city geography and place identity; the rampage experience references City-owned places rather than inventing a competing city catalog |
+| In-world consoles, specimen/enclosure labels, evidence displays, status panels and diegetic interaction surfaces | GUI | Consume the [world-space workstation showcase](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/110). GUI remains semantic and interactive on world surfaces; a screenshot on a mesh is not sufficient. |
 | Visitor identity, camera/input/viewport lifecycle, trust, authority, world streaming and host services | Trusted host / host application | Browser teaching adapters are not trusted runtime authority |
 
 The first-person laboratory should demonstrate GUI-in-world as a first-class capability: visitors approach a wall-mounted console, inspect the specimen record on a physical-looking display, pick up and carry an animal, use the ray controls, and read the incident evidence on a separate terminal. The same semantic information should remain accessible through keyboard, touch, captions/transcript, and a conventional accessible fallback.
@@ -106,7 +107,10 @@ The first-person laboratory should demonstrate GUI-in-world as a first-class cap
 - [StoryBuilder #44 — hidden lab catastrophe](https://github.com/TrentBest/StoryBuilder/issues/44)
 - [GameSystems #3 — scale catastrophe and isometric traversal](https://github.com/TrentBest/TheSingularityWorkshop.GameSystems/issues/3)
 - [FSM_UserIO #15 — first-person semantic input consumer](https://github.com/TrentBest/FSM_UserIO/issues/15)
+- [Singularity City #6 — stable place and experience-entry contracts](https://github.com/TrentBest/TheSingularityWorkshop.SingularityCity/issues/6)
+- [Physics #73 — character/world collision and query boundary](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/73)
 - [Physics — Worlds in Motion source-record destination](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/site/worlds-in-motion.html)
 - [Renderer](https://github.com/TrentBest/TheSingularityWorkshop.Renderer)
 - [Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize)
-- [GUI](https://github.com/TrentBest/TheSingularityWorkshop.GUI)
+- [GUI #110 — interactive world-space workstation](https://github.com/TrentBest/TheSingularityWorkshop.GUI/issues/110)
+- [GUI repository](https://github.com/TrentBest/TheSingularityWorkshop.GUI)
