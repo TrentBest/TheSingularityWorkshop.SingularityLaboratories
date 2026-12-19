@@ -43,7 +43,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
     {
         var before = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
         var after = CreateExecution(
-            Guid.NewGuid(), 2, "{\"temperatureC\":42}", configurationPayload: "{\"voltageV\":13}");
+            Guid.NewGuid(), 2, "{\"temperatureC\":42}", runConfigurationPayload: "{\"voltageV\":13}");
 
         var comparison = ExperimentCampaignExecutionComparison.Compare(before, after);
 
@@ -97,7 +97,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
         var changed = CreateExecution(
             Guid.NewGuid(), 2, "{\"temperatureC\":42}",
-            runConfigurationPayload: "{\"voltageV\":13}");
+            configurationPayload: "{\"voltageV\":13}");
 
         Assert.Throws<ArgumentException>(() =>
             ExperimentCampaignExecutionComparison.Compare(baseline, changed));
