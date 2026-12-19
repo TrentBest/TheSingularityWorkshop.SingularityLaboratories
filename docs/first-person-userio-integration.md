@@ -12,7 +12,7 @@ This is a browser-local teaching adapter. It does **not** load the FSM_UserIO .N
 |---|---|---|
 | Keyboard WASD down/up | `workshop.navigation.move` | Host updates held movement state |
 | Touch movement down/release | `workshop.navigation.move` | Same host movement state as keyboard |
-| Pointer relative motion / arrow look / touch look | `workshop.navigation.look` | Host updates yaw independently |
+| Pointer relative motion / arrow look / touch look | `workshop.navigation.look` | Host validates finite degree deltas, then converts to the raycaster's radian yaw independently |
 | Keyboard Enter/E or touch interact | `workshop.navigation.inspect` | Host checks proximity before opening a station |
 
 Each browser-local envelope carries a descriptive source observation, expression, correlation ID, participant label, and a versioned consumer payload (`fsm-userio.first-person-navigation.v1`). These values are not authenticated identity. The payload schema belongs to this Laboratories consumer; it is not a new FSM_UserIO core type.
