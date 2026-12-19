@@ -1,0 +1,114 @@
+# Manifest-loaded five-host convergence
+
+**Status:** architecture and ownership contract. This document describes the intended shared runtime boundary and the current evidence checkpoint; it does not claim that all five hosts already load and execute every Experience.
+
+## The common pipeline
+
+```text
+Canonical Experience manifest
+          |
+          v
+Experiences identity + version
+          |
+          v
+MicroBundleRepository
+  immutable artifact bytes
+  BundleId + Version + ContentHash
+          |
+          v
+FSM_COS
+  resolve / validate / compose
+          |
+          v
+RuntimeAssembly
+          |
+          v
+FSM_Execution
+  shared lifecycle / outcomes
+          |
+          +-------------------------------+
+          |               |               |
+          v               v               v
+       AnyApp           WebApp           MyVR
+          |               |               |
+          +---------------+---------------+
+                          |
+             ServerApp / ConsoleApp
+               when appropriate
+```
+
+The hosts are manifestations of one composed Experience, not five copies of the Experience and not five competing composition engines. FSM_COS assembles. FSM_Execution owns the shared execution lifecycle where integrated. Each host supplies the capabilities that only its environment can provide.
+
+## Ownership boundaries
+
+| Concern | Owner |
+|---|---|
+| Canonical Experience identity, authored manifest, version | Experiences |
+| Immutable MicroBundle bytes, retrieval, content hash | MicroBundleRepository |
+| Capability resolution and composition | FSM_COS |
+| Shared workflow execution lifecycle and outcomes | FSM_Execution |
+| Laboratory/facility/instrument/experiment/campaign semantics | Singularity Laboratories |
+| Equations, numerical state, physical units, model validation | Physics |
+| Semantic interaction intent and host input adaptation | FSM_UserIO and host adapters |
+| User interface semantics and accessibility | GUI |
+| Observer-relative scene selection and spatial projection | Renderer / Visualize |
+| Canonical place, scene, beat, pacing, and narrative continuity | StoryBuilder |
+| Native desktop lifecycle and desktop capabilities | AnyApp |
+| Browser/server lifecycle and browser capabilities | WebApp |
+| Device/session, OpenXR, tracking, stereo presentation | MyVR |
+| Governed remote role lifecycle, persistence, and operational policy | ServerApp |
+| Terminal session and registered operator executors | ConsoleApp |
+
+Laboratories domain assemblies must remain free of direct dependencies on AnyApp, WebApp, MyVR, ServerApp, ConsoleApp, GUI, Renderer, Visualize, and StoryBuilder. They expose scientific capability through domain contracts and existing MicroBundle/composition boundaries.
+
+## Five manifestations, different capability envelopes
+
+### AnyApp — native desktop
+
+AnyApp selects an Experience manifest, resolves MicroBundles, delegates composition to FSM_COS, and provides native Windows presentation and local capabilities. The local development Moniker manifest path exists. The ordinary package-launch/transport path and RuntimeAssembly → FSM_Execution handoff remain incomplete; see [AnyApp #27](https://github.com/TrentBest/AnyApp/issues/27), [#46](https://github.com/TrentBest/AnyApp/issues/46), and [#57](https://github.com/TrentBest/AnyApp/issues/57).
+
+### WebApp — browser/server
+
+WebApp is the browser-facing host, not a proxy to the desktop executable and not a second composition engine. Its documentation describes the canonical Experience manifest and MicroBundleRepository path. Package-consumer availability, trusted-publisher admission for in-process materialization, and canonical execution-owner integration remain open. Its Pages portal is static evidence, not the live ASP.NET host.
+
+### MyVR — spatial device
+
+MyVR consumes Experience manifest plus configuration, while owning VR session identity, device lifecycle, OpenXR/Vulkan interaction, tracking, and stereo presentation. The current native work is a swapchain foundation: no canonical Experience resolver, Vulkan draw, or submitted projection layer is claimed. Frame-critical tracking and presentation remain local to the headset; remote compute is optional.
+
+### ServerApp — governed remote compute
+
+ServerApp provisions bounded server roles from manifests and composes registered role adapters through FSM_COS and FSM_Execution. Current evidence is an in-process host and workflow boundary, not a public fleet service. Independent provider/artifact trust, durable evidence acceptance, governed human approval, and replay-safe evidence-to-Execution transitions remain incomplete.
+
+### ConsoleApp — operator/headless
+
+ConsoleApp owns terminal streams, session lifetime, and a catalog of registered executors. The current catalog is an in-process extension seam, not a general external manifest/plugin platform, workflow scheduler, or background-service supervisor. General workflow lifecycle remains FSM_Execution's responsibility.
+
+## Identity must survive every host
+
+Keep these identity domains distinct:
+
+- **Experience artifact:** `BundleId + Version + ContentHash`.
+- **Laboratory domain:** `LaboratoryId`, facility/instrument/apparatus/channel identities.
+- **Scientific definition:** `ExperimentId + ExperimentVersion`, `ModelId + ModelVersion`, scenario/configuration identity.
+- **Research execution:** `CampaignId + CampaignVersion`, `RunId`, source revision, units, assumptions, observations, result and evidence digests.
+- **Host session:** a host-owned session/instance identity; it must not replace any canonical identity above.
+
+A host may add a representation, observer, session, or input context. It must not silently rewrite the experiment, model, scenario, or run. A browser page showing a static run projection is not proof of a live host execution.
+
+## The current Laboratories evidence slice
+
+The [wave-basin exhibit](wave-basin.html) is a first concrete consumer of the cross-repository model boundary. It displays a projection extracted from Physics CI's generated rainfall run record and retains the original record SHA-256, exact Physics source revision, source workflow run, units, five time/volume checkpoints, final cell-depth field, and model limitations. The browser is a read-only evidence inspector; it does not launch a .NET experiment, compose a RuntimeAssembly, or present a Renderer scene.
+
+The [five-host conformance work item](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14) coordinates the next integration steps. Existing issue work remains authoritative for the detailed slices: [Laboratories #1](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/1), [#5](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/5), [#7](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/7), [#9](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/9), [#12](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/12), and [#13](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/13). The current Visualize consumer handoff is [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56); canonical visitor continuity remains with [StoryBuilder #26](https://github.com/TrentBest/StoryBuilder/issues/26).
+
+## Incremental acceptance path
+
+1. Select a versioned Laboratories capability through a canonical Experience manifest.
+2. Resolve immutable MicroBundle bytes and verify BundleId, version, and content hash.
+3. Compose the exact artifact through FSM_COS into a RuntimeAssembly.
+4. Execute through the supported canonical execution owner; persist a traceable run.
+5. Adapt only host capabilities and presentation. Do not copy the solver or campaign runner into a host.
+6. Run the same Experience in at least two distinct host manifestations and compare canonical scientific identities and provenance.
+7. Keep unsupported capabilities unavailable and fail closed rather than filling gaps with illustrative behavior.
+
+No NuGet publication, release, master promotion, or branch deletion is part of this architecture note.
