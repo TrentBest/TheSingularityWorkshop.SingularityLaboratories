@@ -72,7 +72,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
                 new ExperimentCampaignScenario(
                     "boundary", "Boundary", ExperimentScenarioKind.Boundary,
                     "Boundary condition.", new ExperimentConfiguration(
-                        experimentId, experimentVersion, 1, "application/json", "{\\"voltageV\\":15}"))
+                        experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":15}"))
             ]);
         var started = new DateTimeOffset(2026, 12, 18, 12, 0, second, TimeSpan.Zero);
         var run = new ExperimentRunRecord(
