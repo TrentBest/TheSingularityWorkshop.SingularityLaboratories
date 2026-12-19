@@ -87,7 +87,7 @@ function applyHostInteraction(interaction){
   const p=interaction.payload?.data;
   if(interaction.payload?.mediaType!=="application/json"||interaction.payload?.schema!==NAV_SCHEMA||!p||typeof p!=="object")return false;
   if(interaction.intent.name==="workshop.navigation.move"){
-    if(!["KeyW","KeyS","KeyA","KeyD"].includes(p.key)||typeof p.pressed!=="boolean")return false;
+    if(!["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown"].includes(p.key)||typeof p.pressed!=="boolean")return false;
     keys[p.key]=p.pressed;return true;
   }
   if(interaction.intent.name==="workshop.navigation.look"){
@@ -102,7 +102,7 @@ function applyHostInteraction(interaction){
   return false;
 }
 function releaseHeldInputs(source="browser-focus-loss"){
-  for(const key of ["KeyW","KeyS","KeyA","KeyD"])if(keys[key])emitInteraction(source,"source.released","move.axis","workshop.navigation.move",{key,pressed:false});
+  for(const key of ["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown"])if(keys[key])emitInteraction(source,"source.released","move.axis","workshop.navigation.move",{key,pressed:false});
 }
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener("resize",resize);resize();
@@ -146,12 +146,12 @@ function loop(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000);las
 $("enter").onclick=start;$("helpButton").onclick=()=>help.style.display="grid";$("closeHelp").onclick=()=>help.style.display="none";$("closeTerminal").onclick=closeStation;$("replay").onclick=()=>{stations.forEach(s=>s.done=false);player={x:2.5,y:2.5,a:.12};complete.style.display="none";$("objectiveText").textContent="Activate the three research stations.";start()};
 addEventListener("keydown",e=>{
   if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
-  if(["KeyW","KeyS","KeyA","KeyD"].includes(e.code)&&!e.repeat)emitInteraction("keyboard","keyboard.key-down","move.axis","workshop.navigation.move",{key:e.code,pressed:true});
+  if(["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown"].includes(e.code)&&!e.repeat)emitInteraction("keyboard","keyboard.key-down","move.axis","workshop.navigation.move",{key:e.code,pressed:true});
   if(e.code==="ArrowLeft"||e.code==="ArrowRight")emitInteraction("keyboard","keyboard.look","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.code==="ArrowLeft"?-2.5:2.5});
   if((e.code==="KeyE"||e.code==="Enter")&&!paused)emitInteraction("keyboard","keyboard.activate","station.inspect","workshop.navigation.inspect",{target:"nearest"});
   if(e.code==="Escape"&&terminal.style.display==="grid")closeStation()
 });
-addEventListener("keyup",e=>{if(["KeyW","KeyS","KeyA","KeyD"].includes(e.code))emitInteraction("keyboard","keyboard.key-up","move.axis","workshop.navigation.move",{key:e.code,pressed:false})});
+addEventListener("keyup",e=>{if(["KeyW","KeyS","KeyA","KeyD","ArrowUp","ArrowDown"].includes(e.code))emitInteraction("keyboard","keyboard.key-up","move.axis","workshop.navigation.move",{key:e.code,pressed:false})});
 canvas.addEventListener("click",()=>{if(running&&!paused)canvas.requestPointerLock?.()});
 document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced&&e.movementX)emitInteraction("pointer","pointer.relative-motion","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.movementX*.0022*180/Math.PI})});
 addEventListener("blur",()=>releaseHeldInputs("window.blur"));
