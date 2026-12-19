@@ -92,7 +92,7 @@ function applyHostInteraction(interaction){
   }
   if(interaction.intent.name==="workshop.navigation.look"){
     if(!Number.isFinite(p.yawDeltaDegrees)||Math.abs(p.yawDeltaDegrees)>45)return false;
-    if(!reduced&&!paused)player.a+=p.yawDeltaDegrees;return true;
+    if(!reduced&&!paused)player.a+=p.yawDeltaDegrees*Math.PI/180;return true;
   }
   if(interaction.intent.name==="workshop.navigation.inspect"){
     const nearby=nearestStation();
@@ -153,7 +153,7 @@ addEventListener("keydown",e=>{
 });
 addEventListener("keyup",e=>{if(["KeyW","KeyS","KeyA","KeyD"].includes(e.code))emitInteraction("keyboard","keyboard.key-up","move.axis","workshop.navigation.move",{key:e.code,pressed:false})});
 canvas.addEventListener("click",()=>{if(running&&!paused)canvas.requestPointerLock?.()});
-document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced&&e.movementX)emitInteraction("pointer","pointer.relative-motion","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.movementX*.0022})});
+document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced&&e.movementX)emitInteraction("pointer","pointer.relative-motion","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.movementX*.0022*180/Math.PI})});
 addEventListener("blur",()=>releaseHeldInputs("window.blur"));
 document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseHeldInputs("document.hidden")});
 document.querySelector("[data-interact]")?.addEventListener("click",()=>{if(!paused)emitInteraction("touch","touch.control-activate","station.inspect","workshop.navigation.inspect",{target:"nearest"})});
