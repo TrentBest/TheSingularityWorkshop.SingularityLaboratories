@@ -2,7 +2,7 @@
 
 ## Comparing executions
 
-A campaign definition is immutable and version-bound. Re-running that same definition can produce a second execution whose scenario outcomes need to be compared without losing the lineage of either execution.
+A campaign definition is immutable and version-bound. Re-running that same definition can produce additional executions whose scenario outcomes need to be compared without losing the lineage of either execution.
 
 The core contract is `ExperimentCampaignExecutionComparison.Compare(before, after)`. It accepts two complete `ExperimentCampaignExecutionRecord` values and requires matching laboratory identity/version, campaign identity/version, experiment identity/version, and model identity/version. Both execution records enforce complete scenario identity and order against the embedded campaign definition.
 
@@ -14,15 +14,18 @@ The result payload is opaque. A changed payload is changed evidence; this contra
 
 `ExperimentCampaignExecutionPackageSerializer` exports one complete `ExperimentCampaignExecutionRecord` as a portable, versioned JSON package. The payload preserves the exact campaign definition, ordered scenario outcomes, successful run records, configurations, result payloads, failure details, execution identity, and UTC timestamps.
 
-The outer package contains:
-- A format version (currently version 1).
-- The complete serialized execution envelope, Base64-encoded.
-- A SHA-256 digest over the exact payload bytes.
+The version-1 single-execution envelope contains the complete serialized execution record as Base64 plus a SHA-256 digest over the exact payload bytes. Import verifies JSON, format version, encoding, digest length/value using a fixed-time comparison, and reconstructs through the domain constructor.
 
-Import verifies the package JSON, supported format version, Base64 encoding, digest length and value using a fixed-time comparison, and then reconstructs the execution envelope through its domain constructor. This ensures the embedded campaign identities, scenario completeness/order, run lineage, timestamps, and aggregate outcome invariants are checked before the record is returned.
+## Multi-execution evidence bundles
 
-The digest detects payload changes relative to the package's recorded digest. It is **not** a digital signature, publisher identity proof, trusted timestamp, protected audit log, tamper-proof archive, or scientific-validity certificate. A party able to replace both payload and digest can create a different internally consistent package. The format currently packages one complete execution envelope rather than a multi-file archive or a comparison of two executions.
+`ExperimentCampaignEvidenceBundle` groups at least two distinct executions of the same campaign, laboratory, experiment, and model versions. It retains execution order and derives every pairwise `ExperimentCampaignExecutionComparison` from the included records; comparisons are reproducible outputs, not separately trusted claims.
+
+`ExperimentCampaignEvidenceBundleSerializer` exports a version-1 manifest containing the bundle identity, UTC creation time, campaign identity/version, execution count, and one entry per execution. Each entry contains the execution identity, Base64-encoded complete execution record, and its own SHA-256 digest. The manifest itself is Base64-encoded in the outer package and protected by a separate SHA-256 digest. Import verifies the manifest and every execution payload before reconstructing the executions and validating cross-execution identity/order constraints.
+
+The bundle is a portable, integrity-checked collection, not a digital signature, publisher identity proof, trusted timestamp, protected audit log, tamper-proof archive, or scientific-validity certificate. A party able to replace payloads and their corresponding hashes can create a different internally consistent package. Hashes provide byte-integrity checks, not authenticity or non-repudiation.
 
 ## Verification
 
-The campaign comparison and package serializers have focused NUnit coverage for repeated-run equivalence, changed configuration/result/status detection, identity/version mismatch, complete execution round-trip, deterministic export, tampered payload rejection, unsupported format versions, and malformed package JSON. Exact-head CI verification is pending for the initial package implementation.
+The comparison contract is covered for equivalent repeated runs, changed configuration/result/status, and identity/version mismatch. The single-execution package is covered for full round-trip, deterministic export, tampering, malformed JSON, and unsupported versions; exact-head [.NET workflow #720](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50463060895) passed **205 tests, 0 failed, 0 skipped**.
+
+The multi-execution bundle adds focused coverage for multi-record round-trip and pairwise comparison reconstruction, deterministic export, manifest tampering, unsupported format versions, duplicate execution identities, and campaign-version mismatch. Its exact-head CI verification is pending.
