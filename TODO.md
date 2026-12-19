@@ -25,6 +25,8 @@ Keep these states separate. A feature may be implemented but unverified. Never c
 - [x] Laboratory catalog MicroBundle and FSM_COS composition integration.
 - [x] Experiment execution records, atomic filesystem run persistence, result catalog, and version-locked replay.
 - [x] Scientific experiment campaigns: immutable version-bound definitions, baseline/scenario execution, failure/cancellation/not-run outcomes, workflow handler, and atomic campaign-envelope persistence.
+- [x] Deterministic comparison of two executions of the same immutable campaign version: preserves scenario order/status, detects configuration/result changes, and exposes SHA-256 result-payload fingerprints without interpreting opaque model output. This is byte/evidence comparison, not statistical analysis or scientific equivalence. Added in `ExperimentCampaignExecutionComparison`; focused tests are in `ExperimentCampaignExecutionComparisonTests`. Exact-head .NET run #701 is pending.
+- [ ] Exportable campaign evidence packages with a versioned manifest, exact campaign definition and execution envelopes, integrity hashes for every included payload, and import-time verification. Do not imply signatures, trusted timestamps, or tamper-proof audit until those services exist.
 - [x] Model resource profiles and pre-run budget admission. Estimates are advisory; this is not runtime metering or process isolation.
 - [x] Safety metadata, version-bound validation assessments, execution admission policy, and structured denial reasons.
 - [x] Authoring templates, schema validation, comparison, compatibility assessment, and integrity-checked export/import.
