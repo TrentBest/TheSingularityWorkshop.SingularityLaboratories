@@ -10,7 +10,7 @@ This is a browser-local teaching adapter. It does **not** load the FSM_UserIO .N
 
 | Source event | Semantic intent | Application effect |
 |---|---|---|
-| Keyboard WASD down/up | `workshop.navigation.move` | Host updates held movement state |
+| Keyboard WASD and Up/Down arrow down/up | `workshop.navigation.move` | Host updates held movement state |
 | Touch movement down/release | `workshop.navigation.move` | Same host movement state as keyboard |
 | Pointer relative motion / arrow look / touch look | `workshop.navigation.look` | Host validates finite degree deltas, then converts to the raycaster's radian yaw independently |
 | Keyboard Enter/E or touch interact | `workshop.navigation.inspect` | Host checks proximity before opening a station |
