@@ -72,6 +72,38 @@ const stations=[
 ];
 let player={x:2.5,y:2.5,a:0.12},keys={},running=false,paused=true,last=0,depth=[],currentStation=null,toastUntil=0;
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Browser source adapter + local teaching host, following FSM_UserIO's first-person
+// consumer mapping. This is not a loaded .NET runtime or a trusted remote host.
+let interactionSequence=0;
+const NAV_SCHEMA="fsm-userio.first-person-navigation.v1";
+function emitInteraction(source,observation,expression,intent,data){
+  const interaction={intent:{name:intent},context:{correlationId:"laboratories-browser-"+(++interactionSequence),participantId:"browser-visitor"},
+    observation:{name:observation,occurredAt:new Date().toISOString(),source,confidence:1},
+    expression:{name:expression,occurredAt:new Date().toISOString(),source},
+    payload:{mediaType:"application/json",schema:NAV_SCHEMA,data}};
+  return applyHostInteraction(interaction);
+}
+function applyHostInteraction(interaction){
+  const p=interaction.payload?.data;
+  if(interaction.payload?.mediaType!=="application/json"||interaction.payload?.schema!==NAV_SCHEMA||!p||typeof p!=="object")return false;
+  if(interaction.intent.name==="workshop.navigation.move"){
+    if(!["KeyW","KeyS","KeyA","KeyD"].includes(p.key)||typeof p.pressed!=="boolean")return false;
+    keys[p.key]=p.pressed;return true;
+  }
+  if(interaction.intent.name==="workshop.navigation.look"){
+    if(!Number.isFinite(p.yawDeltaDegrees)||Math.abs(p.yawDeltaDegrees)>45)return false;
+    if(!reduced&&!paused)player.a+=p.yawDeltaDegrees;return true;
+  }
+  if(interaction.intent.name==="workshop.navigation.inspect"){
+    const nearby=nearestStation();
+    if(!nearby||nearby.distance>1.65)return false;
+    openStation(nearby.station);return true;
+  }
+  return false;
+}
+function releaseHeldInputs(source="browser-focus-loss"){
+  for(const key of ["KeyW","KeyS","KeyA","KeyD"])if(keys[key])emitInteraction(source,"source.released","move.axis","workshop.navigation.move",{key,pressed:false});
+}
 function resize(){const dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
 addEventListener("resize",resize);resize();
 function wallAt(x,y){const ix=Math.floor(x),iy=Math.floor(y);return ix<0||iy<0||ix>=W||iy>=H||grid[iy][ix]===1}
@@ -112,11 +144,25 @@ function closeStation(){terminal.style.display="none";paused=false;if(currentSta
 function start(){intro.style.display="none";help.style.display="none";running=true;paused=false;last=performance.now();canvas.requestPointerLock?.();$("statusText").textContent="FACILITY NETWORK · ORIENTATION SIMULATION";requestAnimationFrame(loop)}
 function loop(now){if(!running)return;const dt=Math.min(.04,(now-last)/1000);last=now;move(dt);draw();requestAnimationFrame(loop)}
 $("enter").onclick=start;$("helpButton").onclick=()=>help.style.display="grid";$("closeHelp").onclick=()=>help.style.display="none";$("closeTerminal").onclick=closeStation;$("replay").onclick=()=>{stations.forEach(s=>s.done=false);player={x:2.5,y:2.5,a:.12};complete.style.display="none";$("objectiveText").textContent="Activate the three research stations.";start()};
-addEventListener("keydown",e=>{if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();keys[e.code]=true;if((e.code==="KeyE"||e.code==="Enter")&&!paused&&currentStation)openStation(currentStation);if(e.code==="Escape"&&terminal.style.display==="grid")closeStation()});
-addEventListener("keyup",e=>keys[e.code]=false);canvas.addEventListener("click",()=>{if(running&&!paused)canvas.requestPointerLock?.()});
-document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced)player.a+=e.movementX*.0022});
-document.querySelector("[data-interact]")?.addEventListener("click",()=>{if(currentStation)openStation(currentStation)});
-document.querySelectorAll("[data-move]").forEach(b=>{const key={forward:"KeyW",back:"KeyS",left:"ArrowLeft",right:"ArrowRight"}[b.dataset.move];b.addEventListener("pointerdown",e=>{e.preventDefault();keys[key]=true});["pointerup","pointercancel","pointerleave"].forEach(ev=>b.addEventListener(ev,()=>keys[key]=false));b.addEventListener("click",()=>{if(currentStation)openStation(currentStation)})});
+addEventListener("keydown",e=>{
+  if(["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Space"].includes(e.code))e.preventDefault();
+  if(["KeyW","KeyS","KeyA","KeyD"].includes(e.code)&&!e.repeat)emitInteraction("keyboard","keyboard.key-down","move.axis","workshop.navigation.move",{key:e.code,pressed:true});
+  if(e.code==="ArrowLeft"||e.code==="ArrowRight")emitInteraction("keyboard","keyboard.look","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.code==="ArrowLeft"?-2.5:2.5});
+  if((e.code==="KeyE"||e.code==="Enter")&&!paused)emitInteraction("keyboard","keyboard.activate","station.inspect","workshop.navigation.inspect",{target:"nearest"});
+  if(e.code==="Escape"&&terminal.style.display==="grid")closeStation()
+});
+addEventListener("keyup",e=>{if(["KeyW","KeyS","KeyA","KeyD"].includes(e.code))emitInteraction("keyboard","keyboard.key-up","move.axis","workshop.navigation.move",{key:e.code,pressed:false})});
+canvas.addEventListener("click",()=>{if(running&&!paused)canvas.requestPointerLock?.()});
+document.addEventListener("mousemove",e=>{if(document.pointerLockElement===canvas&&!paused&&!reduced&&e.movementX)emitInteraction("pointer","pointer.relative-motion","look.delta","workshop.navigation.look",{yawDeltaDegrees:e.movementX*.0022})});
+addEventListener("blur",()=>releaseHeldInputs("window.blur"));
+document.addEventListener("visibilitychange",()=>{if(document.hidden)releaseHeldInputs("document.hidden")});
+document.querySelector("[data-interact]")?.addEventListener("click",()=>{if(!paused)emitInteraction("touch","touch.control-activate","station.inspect","workshop.navigation.inspect",{target:"nearest"})});
+document.querySelectorAll("[data-move]").forEach(b=>{
+  const key={forward:"KeyW",back:"KeyS",left:"ArrowLeft",right:"ArrowRight"}[b.dataset.move];
+  const start=e=>{e.preventDefault();if(key==="ArrowLeft"||key==="ArrowRight")emitInteraction("touch","touch.look-control","look.delta","workshop.navigation.look",{yawDeltaDegrees:key==="ArrowLeft"?-5:5});else emitInteraction("touch","touch.control-down","move.axis","workshop.navigation.move",{key,pressed:true})};
+  const stop=()=>{if(key==="KeyW"||key==="KeyS"||key==="KeyA"||key==="KeyD")emitInteraction("touch","touch.control-release","move.axis","workshop.navigation.move",{key,pressed:false})};
+  b.addEventListener("pointerdown",start);["pointerup","pointercancel","pointerleave","lostpointercapture"].forEach(ev=>b.addEventListener(ev,stop));
+});
 document.addEventListener("pointerlockchange",()=>{if(document.pointerLockElement!==canvas&&running&&!paused)$("lookhint").textContent="CLICK SCENE FOR MOUSE LOOK · ESC TO RELEASE"});
 draw();
 })();
