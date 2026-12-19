@@ -28,12 +28,13 @@ public static class ShrinkRayExperiment
             [
                 "The outcome space contains exactly three mutually exclusive and exhaustive categories.",
                 "Each category has the same designed theoretical probability: one third.",
-                "The selected animal is fixed before activation and is not rerolled for the fusion outcome."
+                "The animal identity supplied at activation is fixed before outcome selection and is not rerolled for the fusion outcome."
             ],
             [
                 "The shrink ray, scale changes, and player/animal fusion are fictional.",
                 "The categorical probabilities describe this designed scenario, not physical or biological likelihood.",
-                "Seeded sample frequencies are computational observations, not empirical scientific evidence."
+                "Seeded sample frequencies are computational observations, not empirical scientific evidence.",
+                "The Laboratories activation input records a held-animal assertion; it does not implement or verify a physical pickup interaction."
             ]);
 
     /// <summary>Draws one outcome from the equal-probability categorical model.</summary>
@@ -44,7 +45,17 @@ public static class ShrinkRayExperiment
         return (ShrinkRayOutcome)(state % 3u);
     }
 
-    /// <summary>Runs one seeded trial while preserving the animal selected before activation.</summary>
+    /// <summary>Runs one seeded trial from an explicit activation input with a held animal.</summary>
+    public static ShrinkRayTrial RunTrial(uint seed, ShrinkRayActivationInput activation)
+    {
+        ArgumentNullException.ThrowIfNull(activation);
+        return EvaluateForcedOutcome(SelectOutcome(seed), activation);
+    }
+
+    /// <summary>
+    /// Compatibility path for callers that only have a preselected animal.
+    /// This does not assert that the animal was physically held at activation.
+    /// </summary>
     public static ShrinkRayTrial RunTrial(uint seed, ShrinkRayAnimalSelection selectedAnimal)
     {
         ArgumentNullException.ThrowIfNull(selectedAnimal);
@@ -52,18 +63,28 @@ public static class ShrinkRayExperiment
     }
 
     /// <summary>
-    /// Deterministic seam for tests and authored demonstrations. It bypasses sampling and
-    /// evaluates the explicitly supplied category without changing the probability model.
+    /// Deterministic seam for tests and authored demonstrations using an explicit held animal.
+    /// It bypasses sampling without changing the probability model.
+    /// </summary>
+    public static ShrinkRayTrial EvaluateForcedOutcome(
+        ShrinkRayOutcome outcome,
+        ShrinkRayActivationInput activation)
+    {
+        ArgumentNullException.ThrowIfNull(activation);
+        ValidateOutcome(outcome);
+        return new ShrinkRayTrial(outcome, activation.HeldAnimal.Id, activation.HeldAnimal.DisplayName, true);
+    }
+
+    /// <summary>
+    /// Compatibility seam for callers that have a selection but cannot assert held state.
     /// </summary>
     public static ShrinkRayTrial EvaluateForcedOutcome(
         ShrinkRayOutcome outcome,
         ShrinkRayAnimalSelection selectedAnimal)
     {
         ArgumentNullException.ThrowIfNull(selectedAnimal);
-        if (!Enum.IsDefined(outcome))
-            throw new ArgumentOutOfRangeException(nameof(outcome));
-
-        return new ShrinkRayTrial(outcome, selectedAnimal.Id, selectedAnimal.DisplayName);
+        ValidateOutcome(outcome);
+        return new ShrinkRayTrial(outcome, selectedAnimal.Id, selectedAnimal.DisplayName, false);
     }
 
     /// <summary>Runs a reproducible batch and reports observed results separately from theory.</summary>
@@ -87,6 +108,12 @@ public static class ShrinkRayExperiment
         return new ShrinkRayBatchResult(seed, sampleSize, selectedAnimal, counts);
     }
 
+    private static void ValidateOutcome(ShrinkRayOutcome outcome)
+    {
+        if (!Enum.IsDefined(outcome))
+            throw new ArgumentOutOfRangeException(nameof(outcome));
+    }
+
     private static void ValidateSeed(uint seed)
     {
         if (seed == 0)
@@ -105,6 +132,18 @@ public static class ShrinkRayExperiment
     }
 }
 
+/// <summary>The immutable animal identity asserted to be in the player's hands at activation.</summary>
+public sealed record ShrinkRayActivationInput
+{
+    public ShrinkRayActivationInput(ShrinkRayAnimalSelection heldAnimal)
+    {
+        ArgumentNullException.ThrowIfNull(heldAnimal);
+        HeldAnimal = heldAnimal;
+    }
+
+    public ShrinkRayAnimalSelection HeldAnimal { get; }
+}
+
 /// <summary>The mutually exclusive and exhaustive outcomes of the fictional incident.</summary>
 public enum ShrinkRayOutcome : byte
 {
@@ -112,7 +151,7 @@ public enum ShrinkRayOutcome : byte
     TargetShrinks = 0,
     /// <summary>The ray backfires and reduces the investigator to ant scale.</summary>
     PlayerShrinks = 1,
-    /// <summary>The investigator enlarges and fuses with the animal selected before activation.</summary>
+    /// <summary>The investigator enlarges and fuses with the animal held at activation.</summary>
     PlayerAnimalFusion = 2
 }
 
@@ -131,13 +170,14 @@ public sealed record ShrinkRayAnimalSelection
     public string DisplayName { get; }
 }
 
-/// <summary>One evaluated fictional incident outcome and its preselected animal input.</summary>
+/// <summary>One evaluated fictional incident outcome and its pre-activation animal input.</summary>
 public sealed record ShrinkRayTrial
 {
     public ShrinkRayTrial(
         ShrinkRayOutcome outcome,
         string selectedAnimalId,
-        string selectedAnimalDisplayName)
+        string selectedAnimalDisplayName,
+        bool animalWasHeldAtActivation = false)
     {
         if (!Enum.IsDefined(outcome))
             throw new ArgumentOutOfRangeException(nameof(outcome));
@@ -146,11 +186,18 @@ public sealed record ShrinkRayTrial
         Outcome = outcome;
         SelectedAnimalId = selectedAnimalId.Trim();
         SelectedAnimalDisplayName = selectedAnimalDisplayName.Trim();
+        AnimalWasHeldAtActivation = animalWasHeldAtActivation;
     }
 
     public ShrinkRayOutcome Outcome { get; }
     public string SelectedAnimalId { get; }
     public string SelectedAnimalDisplayName { get; }
+
+    /// <summary>
+    /// True only when the caller used the explicit activation-input contract.
+    /// This is caller-supplied provenance, not physical pickup verification.
+    /// </summary>
+    public bool AnimalWasHeldAtActivation { get; }
 }
 
 /// <summary>
