@@ -42,9 +42,9 @@ public sealed class ExperimentCampaignEvidenceBundleSerializerTests
 
         Assert.That(bundle.Comparisons, Has.Count.EqualTo(3));
         Assert.That(bundle.Comparisons.Select(item => item.BeforeExecutionId),
-            Is.EqualTo([first.ExecutionId, first.ExecutionId, second.ExecutionId]));
+            Is.EqualTo(new[] { first.ExecutionId, first.ExecutionId, second.ExecutionId }));
         Assert.That(bundle.Comparisons.Select(item => item.AfterExecutionId),
-            Is.EqualTo([second.ExecutionId, third.ExecutionId, third.ExecutionId]));
+            Is.EqualTo(new[] { second.ExecutionId, third.ExecutionId, third.ExecutionId }));
     }
 
     [Test]
