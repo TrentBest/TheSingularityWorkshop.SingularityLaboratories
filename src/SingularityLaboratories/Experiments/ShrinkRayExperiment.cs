@@ -91,11 +91,30 @@ public static class ShrinkRayExperiment
     public static ShrinkRayBatchResult RunBatch(
         uint seed,
         int sampleSize,
+        ShrinkRayActivationInput activation)
+    {
+        ArgumentNullException.ThrowIfNull(activation);
+        return RunBatchCore(seed, sampleSize, activation.HeldAnimal, animalWasHeldAtActivation: true);
+    }
+
+    /// <summary>Compatibility path for a preselected animal without held-state assertion.</summary>
+    public static ShrinkRayBatchResult RunBatch(
+        uint seed,
+        int sampleSize,
         ShrinkRayAnimalSelection selectedAnimal)
+    {
+        ArgumentNullException.ThrowIfNull(selectedAnimal);
+        return RunBatchCore(seed, sampleSize, selectedAnimal, animalWasHeldAtActivation: false);
+    }
+
+    private static ShrinkRayBatchResult RunBatchCore(
+        uint seed,
+        int sampleSize,
+        ShrinkRayAnimalSelection selectedAnimal,
+        bool animalWasHeldAtActivation)
     {
         ValidateSeed(seed);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(sampleSize);
-        ArgumentNullException.ThrowIfNull(selectedAnimal);
 
         var counts = new int[3];
         var state = seed;
@@ -105,7 +124,7 @@ public static class ShrinkRayExperiment
             counts[(int)(state % 3u)]++;
         }
 
-        return new ShrinkRayBatchResult(seed, sampleSize, selectedAnimal, counts);
+        return new ShrinkRayBatchResult(seed, sampleSize, selectedAnimal, counts, animalWasHeldAtActivation);
     }
 
     private static void ValidateOutcome(ShrinkRayOutcome outcome)
@@ -210,12 +229,14 @@ public sealed class ShrinkRayBatchResult
         uint seed,
         int sampleSize,
         ShrinkRayAnimalSelection selectedAnimal,
-        IReadOnlyList<int> counts)
+        IReadOnlyList<int> counts,
+        bool animalWasHeldAtActivation = false)
     {
         Seed = seed;
         SampleSize = sampleSize;
         SelectedAnimalId = selectedAnimal.Id;
         SelectedAnimalDisplayName = selectedAnimal.DisplayName;
+        AnimalWasHeldAtActivation = animalWasHeldAtActivation;
         OutcomeCounts = Array.AsReadOnly(counts.ToArray());
         EmpiricalProportions = Array.AsReadOnly(counts.Select(x => (double)x / sampleSize).ToArray());
         AbsoluteDeviations = Array.AsReadOnly(
@@ -226,6 +247,10 @@ public sealed class ShrinkRayBatchResult
     public int SampleSize { get; }
     public string SelectedAnimalId { get; }
     public string SelectedAnimalDisplayName { get; }
+
+    /// <summary>Caller-supplied held-at-activation provenance; not physical pickup verification.</summary>
+    public bool AnimalWasHeldAtActivation { get; }
+
     public IReadOnlyList<int> OutcomeCounts { get; }
     public IReadOnlyList<double> EmpiricalProportions { get; }
     public IReadOnlyList<double> AbsoluteDeviations { get; }
