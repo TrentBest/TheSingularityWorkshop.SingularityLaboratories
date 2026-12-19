@@ -31,6 +31,23 @@ public sealed class ExperimentCampaignEvidenceBundleSerializerTests
     }
 
     [Test]
+    public void Constructor_DerivesEveryPairwiseComparisonForThreeExecutions()
+    {
+        var first = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
+        var second = CreateExecution(Guid.NewGuid(), 2, "{\"temperatureC\":43}");
+        var third = CreateExecution(Guid.NewGuid(), 3, "{\"temperatureC\":44}");
+        var bundle = new ExperimentCampaignEvidenceBundle(
+            Guid.NewGuid(), DateTimeOffset.Parse("2026-12-19T12:00:00+00:00"),
+            [first, second, third]);
+
+        Assert.That(bundle.Comparisons, Has.Count.EqualTo(3));
+        Assert.That(bundle.Comparisons.Select(item => item.BeforeExecutionId),
+            Is.EqualTo([first.ExecutionId, first.ExecutionId, second.ExecutionId]));
+        Assert.That(bundle.Comparisons.Select(item => item.AfterExecutionId),
+            Is.EqualTo([second.ExecutionId, third.ExecutionId, third.ExecutionId]));
+    }
+
+    [Test]
     public void ExportToJson_IsDeterministicForTheSameBundle()
     {
         var bundle = CreateBundle();
