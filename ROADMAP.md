@@ -130,9 +130,10 @@ Selected: `ElectricalThermalCouplingExperiment` from Physics `development`. It c
 
 The Shrink-Ray Incident is an optional secret experience layered on top of the portable laboratory domain. The probability model is a Laboratories experiment; the game mechanics and authored experience remain separate consumers.
 
-- [x] Implement and verify the three mutually exclusive shrink-ray outcomes with exact theoretical probability 1/3 each, deterministic seeded replay, forced-outcome tests, and selected-animal provenance.
+- [x] Implement and verify the three mutually exclusive shrink-ray outcomes with exact theoretical probability 1/3 each, deterministic seeded replay, and forced-outcome tests.
+- [x] Add an explicit Laboratories activation-input contract carrying the immutable held-animal identity and a trial flag distinguishing held-at-activation input from legacy selection-only input. This records caller-supplied provenance; it does not verify a physical pickup.
 - [x] Define the cross-repository integration and evidence contract in [shrink-ray-world-integration.md](docs/shrink-ray-world-integration.md).
-- [ ] Capture a physically held animal as immutable pre-activation incident input; preserve that exact identity through the selected outcome and run record.
+- [ ] Implement the gameplay-owned enclosure pickup/hold interaction and trusted held-state capture; pass the exact stable identity through the Laboratories activation-input contract into the incident/run record.
 - [ ] Implement the target-shrinks outcome with the player at ordinary scale.
 - [ ] Implement insect/ant-scale laboratory traversal with stable player identity, collision, landmarks, and return route.
 - [ ] Implement player/animal fusion with species-specific authored hybrid profiles and a city-scale rampage world.
