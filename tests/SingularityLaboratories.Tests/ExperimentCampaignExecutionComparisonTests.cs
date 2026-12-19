@@ -9,8 +9,8 @@ public sealed class ExperimentCampaignExecutionComparisonTests
     [Test]
     public void Compare_IgnoresRunIdentityAndTimestampsWhenEvidenceIsEquivalent()
     {
-        var before = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
-        var after = CreateExecution(Guid.NewGuid(), 2, "{\"temperatureC\":42}");
+        var before = CreateExecution(Guid.NewGuid(), 1, "{\\"temperatureC\\":42}");
+        var after = CreateExecution(Guid.NewGuid(), 2, "{\\"temperatureC\\":42}");
 
         var comparison = ExperimentCampaignExecutionComparison.Compare(before, after);
 
@@ -23,8 +23,8 @@ public sealed class ExperimentCampaignExecutionComparisonTests
     [Test]
     public void Compare_ReportsChangedOpaqueResultByStableHashWithoutInterpretingIt()
     {
-        var before = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
-        var after = CreateExecution(Guid.NewGuid(), 2, "{\"temperatureC\":43}");
+        var before = CreateExecution(Guid.NewGuid(), 1, "{\\"temperatureC\\":42}");
+        var after = CreateExecution(Guid.NewGuid(), 2, "{\\"temperatureC\\":43}");
 
         var comparison = ExperimentCampaignExecutionComparison.Compare(before, after);
 
@@ -39,10 +39,41 @@ public sealed class ExperimentCampaignExecutionComparisonTests
     }
 
     [Test]
+    public void Compare_ReportsConfigurationPayloadChanges()
+    {
+        var before = CreateExecution(Guid.NewGuid(), 1, "{\\"temperatureC\\":42}");
+        var after = CreateExecution(
+            Guid.NewGuid(), 2, "{\\"temperatureC\\":42}", configurationPayload: "{\\"voltageV\\":13}");
+
+        var comparison = ExperimentCampaignExecutionComparison.Compare(before, after);
+
+        Assert.That(comparison.IsEquivalent, Is.False);
+        Assert.That(comparison.Differences, Has.Count.EqualTo(1));
+        Assert.That(comparison.Differences[0].ConfigurationChanged, Is.True);
+        Assert.That(comparison.Differences[0].ResultChanged, Is.False);
+    }
+
+    [Test]
+    public void Compare_ReportsScenarioStatusChanges()
+    {
+        var before = CreateExecution(Guid.NewGuid(), 1, "{\\"temperatureC\\":42}");
+        var after = CreateExecution(
+            Guid.NewGuid(), 2, "{\\"temperatureC\\":42}", boundaryStatus: ExperimentCampaignScenarioStatus.Failed);
+
+        var comparison = ExperimentCampaignExecutionComparison.Compare(before, after);
+
+        Assert.That(comparison.IsEquivalent, Is.False);
+        Assert.That(comparison.Differences, Has.Count.EqualTo(1));
+        Assert.That(comparison.Differences[0].ScenarioId, Is.EqualTo("boundary"));
+        Assert.That(comparison.Differences[0].BeforeStatus, Is.EqualTo(ExperimentCampaignScenarioStatus.NotRun));
+        Assert.That(comparison.Differences[0].AfterStatus, Is.EqualTo(ExperimentCampaignScenarioStatus.Failed));
+    }
+
+    [Test]
     public void Compare_RejectsDifferentCampaignOrModelVersions()
     {
-        var baseline = CreateExecution(Guid.NewGuid(), 1, "{\"temperatureC\":42}");
-        var differentCampaign = CreateExecution(Guid.NewGuid(), 2, "{\"temperatureC\":42}", campaignVersion: "2.0.0");
+        var baseline = CreateExecution(Guid.NewGuid(), 1, "{\\"temperatureC\\":42}");
+        var differentCampaign = CreateExecution(Guid.NewGuid(), 2, "{\\"temperatureC\\":42}", campaignVersion: "2.0.0");
 
         Assert.Throws<ArgumentException>(() =>
             ExperimentCampaignExecutionComparison.Compare(baseline, differentCampaign));
@@ -52,7 +83,9 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         Guid executionId,
         int second,
         string result,
-        string campaignVersion = "1.0.0")
+        string campaignVersion = "1.0.0",
+        string configurationPayload = "{\\"voltageV\\":12}",
+        ExperimentCampaignScenarioStatus boundaryStatus = ExperimentCampaignScenarioStatus.NotRun)
     {
         const string campaignId = "thermal-study";
         const string experimentId = "electrical-thermal";
@@ -60,7 +93,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
         const string modelId = "electrical-thermal-coupling";
         const string modelVersion = "2.1.0";
         var configuration = new ExperimentConfiguration(
-            experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":12}");
+            experimentId, experimentVersion, 1, "application/json", configurationPayload);
         var campaign = new ExperimentCampaignDefinition(
             campaignId, campaignVersion, "Compare declared thermal response.",
             experimentId, experimentVersion, modelId, modelVersion,
@@ -72,7 +105,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
                 new ExperimentCampaignScenario(
                     "boundary", "Boundary", ExperimentScenarioKind.Boundary,
                     "Boundary condition.", new ExperimentConfiguration(
-                        experimentId, experimentVersion, 1, "application/json", "{\"voltageV\":15}"))
+                        experimentId, experimentVersion, 1, "application/json", "{\\"voltageV\\":15}"))
             ]);
         var started = new DateTimeOffset(2026, 12, 18, 12, 0, second, TimeSpan.Zero);
         var run = new ExperimentRunRecord(
@@ -81,6 +114,10 @@ public sealed class ExperimentCampaignExecutionComparisonTests
             ScientificValidationLevel.EducationalModel, started, started.AddSeconds(1),
             "application/json", result, ["Ideal fixed-voltage source."],
             ["Educational fixture; not a validated appliance prediction."]);
+        var boundary = boundaryStatus == ExperimentCampaignScenarioStatus.Failed
+            ? new ExperimentCampaignScenarioResult(
+                "boundary", boundaryStatus, null, "FixtureFailure", "Declared boundary fixture failure.")
+            : new ExperimentCampaignScenarioResult("boundary", boundaryStatus, null);
         return new ExperimentCampaignExecutionRecord(
             executionId, campaignId, campaignVersion, campaign,
             "thermal-lab", "1.0.0", experimentId, experimentVersion, modelId, modelVersion,
@@ -88,8 +125,7 @@ public sealed class ExperimentCampaignExecutionComparisonTests
             [
                 new ExperimentCampaignScenarioResult(
                     "baseline", ExperimentCampaignScenarioStatus.Completed, run),
-                new ExperimentCampaignScenarioResult(
-                    "boundary", ExperimentCampaignScenarioStatus.NotRun, null)
+                boundary
             ]);
     }
 }
