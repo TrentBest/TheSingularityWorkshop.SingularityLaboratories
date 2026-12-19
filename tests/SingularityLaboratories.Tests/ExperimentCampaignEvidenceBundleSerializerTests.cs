@@ -1,3 +1,6 @@
+using System.Security.Cryptography;
+using System.Text.Json;
+using System.Text.Json.Nodes;
 using NUnit.Framework;
 using TheSingularityWorkshop.SingularityLaboratories.Contracts;
 using TheSingularityWorkshop.SingularityLaboratories.Persistence;
@@ -49,6 +52,24 @@ public sealed class ExperimentCampaignEvidenceBundleSerializerTests
 
         Assert.Throws<InvalidDataException>(() =>
             ExperimentCampaignEvidenceBundleSerializer.ImportFromJson(tampered));
+    }
+
+    [Test]
+    public void ImportFromJson_RejectsTamperedExecutionPayloadEvenWhenManifestIsRehashed()
+    {
+        var package = JsonNode.Parse(ExperimentCampaignEvidenceBundleSerializer.ExportToJson(CreateBundle()))!.AsObject();
+        var manifestBytes = Convert.FromBase64String(package["manifest"]!.GetValue<string>());
+        var manifest = JsonNode.Parse(manifestBytes)!.AsObject();
+        var entry = manifest["executions"]!.AsArray()[0]!.AsObject();
+        var payload = entry["payload"]!.GetValue<string>();
+        entry["payload"] = (payload[0] == 'A' ? "B" : "A") + payload[1..];
+
+        var updatedManifest = JsonSerializer.SerializeToUtf8Bytes(manifest);
+        package["manifest"] = Convert.ToBase64String(updatedManifest);
+        package["manifestSha256"] = Convert.ToHexString(SHA256.HashData(updatedManifest));
+
+        Assert.Throws<InvalidDataException>(() =>
+            ExperimentCampaignEvidenceBundleSerializer.ImportFromJson(package.ToJsonString()));
     }
 
     [Test]
