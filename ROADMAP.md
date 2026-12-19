@@ -31,8 +31,8 @@ Each phase should produce a working capability and verifiable evidence. The plat
 - [ ] Add runtime resource metering/enforcement and improve pre-run estimates with model-specific evidence.
 - [x] Define a host-neutral result projection over the authoritative run record; it exposes scientific identity and result content without UI/world dependencies or payload duplication.
 - [x] Add a persisted result catalog that exposes the same run record through host-neutral result projections, with deterministic ordering for host browsers.
-- [ ] Prove that the same laboratory can be surfaced by more than one host without changing its scientific identity.
-- [ ] Define a minimal game-host adapter for facilities, apparatus interactions, experiment events, and discoverable research records.
+- [ ] **Cross-host identity proof:** prove that the same canonical Experience and laboratory/experiment/model/run identities survive at least two host manifestations without scientific drift. Coordinate through [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14) and [the five-host convergence note](docs/five-host-convergence.md).
+- [ ] Define minimal host adapters for facilities, apparatus interactions, experiment events, and discoverable research records. Host-specific input/presentation belongs to the host; scientific semantics remain in Laboratories/Physics.
 - [x] Demonstrate deterministic model behavior and documented limitations through the Physics fixture tests and adapter tests.
 
 **Exit gate:** an author can configure a laboratory and experiment; a learner or researcher can run it, inspect results, and reproduce the run from its recorded configuration; a host can present it without owning its domain state.
@@ -41,8 +41,8 @@ Each phase should produce a working capability and verifiable evidence. The plat
 
 - [x] Create the first static laboratory landing experience and GitHub Actions Pages deployment workflow on `development`.
 - [x] Assemble the complete `docs/` experience into a clean Pages artifact and validate local files, fragment navigation, and SVG well-formedness before upload. The build/validation job passed in Pages workflow run [#116](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/45333577162); the separate deploy job failed and requires Pages configuration/host-side diagnosis.
-- [ ] Enable GitHub Pages for this repository with **GitHub Actions** as the build/deployment source and verify the first live deployment.
-- [ ] Expand the landing page into a live laboratory catalog, authoring, and experiment surface as host adapters become available.
+- [x] Enable GitHub Pages with **GitHub Actions** and verify a live deployment from `development`. Exact deployment run [#208](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50548149678) succeeded through the pinned CiAi reusable workflow; environment URL: https://trentbest.github.io/TheSingularityWorkshop.SingularityLaboratories/.
+- [ ] Expand the landing page into a manifest-launched laboratory experience as host adapters become available. The measured wave-basin page is a source-backed static evidence inspector, not yet a live .NET/Renderer/host execution.
 - [x] Expand the fictional campus into a navigable facility-interior directory with categorized spaces, instrument concepts, research programs, and staff responsibilities. The browser records remain illustrative until backed by trusted host data.
 - [x] Add a browser-side campaign-draft preflight checklist for basic completeness and consistency before JSON export; keep authoritative schema validation and execution admission host-owned.
 - [x] Establish the reader-facing Core Manual and technical companion, with SURPS-aligned reading paths across the three declared domain sourcebooks.
@@ -88,6 +88,8 @@ Each phase should produce a working capability and verifiable evidence. The plat
 - [ ] Establish expert review and publication workflows for high-consequence models.
 
 ## Phase 5 — Host integrations, games, and laboratory complexes
+
+- [ ] Conform the Laboratories MicroBundle to the canonical Experiences → MicroBundleRepository → FSM_COS → FSM_Execution pipeline across AnyApp, WebApp, MyVR, ServerApp, and ConsoleApp, preserving host capability differences and scientific provenance. Track [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14).
 
 - [ ] Expose laboratories directly in The Singularity Workshop.
 - [ ] Define stable host contracts for external experiences.
