@@ -115,6 +115,29 @@ public sealed class ShrinkRayExperimentTests
     }
 
     [Test]
+    public void HeldActivationBatch_PreservesHeldIdentityAndActivationProvenance()
+    {
+        var activation = Activation();
+        var first = ShrinkRayExperiment.RunBatch(20261217, 10_000, activation);
+        var replay = ShrinkRayExperiment.RunBatch(20261217, 10_000, activation);
+
+        Assert.That(first.Seed, Is.EqualTo(20261217));
+        Assert.That(first.SampleSize, Is.EqualTo(10_000));
+        Assert.That(first.OutcomeCounts, Is.EqualTo(replay.OutcomeCounts));
+        Assert.That(first.SelectedAnimalId, Is.EqualTo(activation.HeldAnimal.Id));
+        Assert.That(first.SelectedAnimalDisplayName, Is.EqualTo(activation.HeldAnimal.DisplayName));
+        Assert.That(first.AnimalWasHeldAtActivation, Is.True);
+        Assert.That(replay.AnimalWasHeldAtActivation, Is.True);
+    }
+
+    [Test]
+    public void SelectionOnlyBatch_DoesNotClaimHeldActivation()
+    {
+        var result = ShrinkRayExperiment.RunBatch(20261217, 100, Animal());
+        Assert.That(result.AnimalWasHeldAtActivation, Is.False);
+    }
+
+    [Test]
     public void InvalidSeedAndSampleSizeAreRejected()
     {
         Assert.Throws<ArgumentOutOfRangeException>(() => ShrinkRayExperiment.SelectOutcome(0));
