@@ -26,4 +26,4 @@ The current comparison contract is not a package serializer, signature system, t
 
 ## Verification
 
-Focused tests cover equivalence across distinct execution/run identities and timestamps, changed opaque result detection with SHA-256 fingerprints, and rejection of a different campaign version. The exact-head .NET workflow for this implementation is tracked in [run #701](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50447718323); update this page and the repository work queue with its final result after completion.
+Focused tests cover equivalence across distinct execution/run identities and timestamps, changed opaque result detection with SHA-256 fingerprints, and rejection of a different campaign version. The exact-head [.NET workflow run #710](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/actions/runs/50447870332) passed **198 tests, 0 failed, 0 skipped**, including the campaign-comparison tests and the persistence, FSM_Execution, Physics, and MicroBundle adapter builds.
