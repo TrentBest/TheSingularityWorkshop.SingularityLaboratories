@@ -93,6 +93,11 @@ else:
                 for required in ("data-interact", "KeyW", "pointerLockElement", "evidence", "does not dispatch a C# experiment", "storybuilder-manifest-sha256", "storyBeatId:", "workshop.navigation.move", "workshop.navigation.look", "workshop.navigation.inspect", "ArrowUp", "ArrowDown", "keyboard.key-up", "fsm-userio.first-person-navigation.v1", "source.released", "visibilitychange", "first-person-userio-integration.md"):
                     if required not in page_text:
                         fail(f"first-person experience is missing required interaction/evidence marker: {required}")
+            if path.name == "shrink-ray.html":
+                page_text = path.read_text(encoding="utf-8")
+                for required in ("three mutually exclusive outcomes", "not a physical pickup interaction", "physically holding an animal", "shrink-ray-world-integration.md"):
+                    if required not in page_text:
+                        fail(f"shrink-ray specimen is missing experience/evidence boundary marker: {required}")
             if path.name == "opening.html":
                 page_text = path.read_text(encoding="utf-8")
                 for required in ("MANIFEST_URL", "crypto.subtle.digest", "prefers-reduced-motion", "aria-live", "begin", "skip", "replay", "first-person.html"):
