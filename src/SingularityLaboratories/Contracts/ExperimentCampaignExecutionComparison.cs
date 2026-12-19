@@ -45,6 +45,8 @@ public sealed record ExperimentCampaignExecutionComparison
         RequireSame(before.CampaignVersion, after.CampaignVersion, "campaign version");
         RequireSame(before.ExperimentId, after.ExperimentId, "experiment identity");
         RequireSame(before.ExperimentVersion, after.ExperimentVersion, "experiment version");
+        RequireSame(before.LaboratoryId, after.LaboratoryId, "laboratory identity");
+        RequireSame(before.LaboratoryVersion, after.LaboratoryVersion, "laboratory version");
         RequireSame(before.ModelId, after.ModelId, "model identity");
         RequireSame(before.ModelVersion, after.ModelVersion, "model version");
 
