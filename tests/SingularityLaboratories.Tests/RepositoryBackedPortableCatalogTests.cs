@@ -111,12 +111,12 @@ public sealed class RepositoryBackedPortableCatalogTests
                 });
             }
 
-            if (request.Method == "GET" && segments.Length == 4 && segments[0] == "api" && segments[1] == "microbundles")
+            if (request.Method == "GET" && segments.Length == 5 && segments[0] == "api" && segments[1] == "microbundles")
             {
                 var address = new MicroBundleArtifactAddress(
                     ulong.Parse(segments[2], System.Globalization.CultureInfo.InvariantCulture),
                     Uri.UnescapeDataString(segments[3]),
-                    request.Uri.AbsolutePath.Split('/')[4]);
+                    segments[4]);
                 var artifact = await storage.GetAsync(address, cancellationToken);
                 return artifact is null ? Empty(404, "Not Found") : Json(200, new
                 {
