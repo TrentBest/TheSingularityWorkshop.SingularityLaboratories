@@ -30,13 +30,16 @@ public interface ILaboratoryCatalogProvider
 }
 
 /// <summary>A host-neutral, immutable catalog of portable laboratory, facility, and campus definitions.</summary>
-public sealed class LaboratoryCatalogMicroBundle : IMicroBundle, ILaboratoryCatalogProvider
+public sealed class LaboratoryCatalogMicroBundle : IPortableMicroBundle, ILaboratoryCatalogProvider
 {
     /// <summary>Stable identity for the first laboratory catalog capability.</summary>
     public const ulong BundleId = 6101;
 
     /// <summary>Stable typed provider declaration.</summary>
     public const string ProviderId = "laboratories.catalog.v1";
+
+    /// <summary>Canonical portable ontology identity used by Experiences manifests.</summary>
+    public const string PortableOntology = "workshop/laboratories/catalog";
 
     private readonly IReadOnlyDictionary<string, LaboratoryDefinition> _laboratoriesById;
     private readonly IReadOnlyDictionary<string, LaboratoryFacility> _facilitiesById;
@@ -66,6 +69,13 @@ public sealed class LaboratoryCatalogMicroBundle : IMicroBundle, ILaboratoryCata
     /// <inheritdoc />
     public IReadOnlyList<MicroBundleDependencyRequest> Dependencies { get; } =
         Array.Empty<MicroBundleDependencyRequest>();
+
+    /// <inheritdoc />
+    public PortableMicroBundleReference PortableIdentity => new(PortableOntology, Descriptor.Version);
+
+    /// <inheritdoc />
+    public IReadOnlyList<PortableMicroBundleDependency> PortableDependencies { get; } =
+        Array.Empty<PortableMicroBundleDependency>();
 
     /// <inheritdoc />
     public IReadOnlyList<LaboratoryDefinition> Laboratories { get; }
