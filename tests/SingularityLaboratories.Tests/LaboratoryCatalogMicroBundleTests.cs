@@ -91,6 +91,67 @@ public sealed class LaboratoryCatalogMicroBundleTests
     }
 
     [Test]
+    public void FsmCos_ComposesCatalogFromContentPinnedPortableManifestAndVerifiedBinding()
+    {
+        const string verifiedSha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        var bundle = new LaboratoryCatalogMicroBundle(
+            [new LaboratoryDefinition("wave-basin", "1.0.0", "Wave basin", "Measured shallow-water evidence.")],
+            []);
+        var catalog = new TestBundleCatalog(bundle);
+        var binding = new PlatformMicroBundleDomainBinding(
+            LaboratoryCatalogMicroBundle.PortableOntology,
+            new PlatformMicroBundleSlot(17),
+            LaboratoryCatalogMicroBundle.BundleId,
+            bundle,
+            bundle.Descriptor.Version,
+            verifiedSha256);
+        var bindings = new PlatformMicroBundleDomainBindingSet([binding]);
+        var manifest = new PortableRuntimeManifest(
+            1002,
+            [new PortableMicroBundleReference(
+                LaboratoryCatalogMicroBundle.PortableOntology,
+                bundle.Descriptor.Version,
+                verifiedSha256)]);
+
+        var assembly = new FsmCos(catalog).ExecutePortable(manifest, bindings);
+
+        Assert.That(assembly.TryGetBundle<LaboratoryCatalogMicroBundle>(
+            LaboratoryCatalogMicroBundle.BundleId, out var loaded), Is.True);
+        Assert.That(loaded, Is.SameAs(bundle));
+        Assert.That(loaded!.PortableIdentity.Ontology, Is.EqualTo(LaboratoryCatalogMicroBundle.PortableOntology));
+        Assert.That(loaded.PortableIdentity.Version, Is.EqualTo(bundle.Descriptor.Version));
+        Assert.That(loaded.PortableDependencies, Is.Empty);
+        Assert.That(((ILaboratoryCatalogProvider)loaded).TryGetLaboratory("wave-basin", out var resolved), Is.True);
+        Assert.That(resolved!.Id, Is.EqualTo("wave-basin"));
+    }
+
+    [Test]
+    public void FsmCos_RejectsPortableCatalogWhenMaterializerDigestDoesNotMatchManifest()
+    {
+        const string manifestSha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+        const string materializedSha256 = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+        var bundle = new LaboratoryCatalogMicroBundle([], []);
+        var catalog = new TestBundleCatalog(bundle);
+        var binding = new PlatformMicroBundleDomainBinding(
+            LaboratoryCatalogMicroBundle.PortableOntology,
+            new PlatformMicroBundleSlot(18),
+            LaboratoryCatalogMicroBundle.BundleId,
+            bundle,
+            bundle.Descriptor.Version,
+            materializedSha256);
+        var bindings = new PlatformMicroBundleDomainBindingSet([binding]);
+        var manifest = new PortableRuntimeManifest(
+            1003,
+            [new PortableMicroBundleReference(
+                LaboratoryCatalogMicroBundle.PortableOntology,
+                bundle.Descriptor.Version,
+                manifestSha256)]);
+
+        Assert.Throws<InvalidOperationException>(() =>
+            new FsmCos(catalog).ExecutePortable(manifest, bindings));
+    }
+
+    [Test]
     public void LoadAndArbitration_RespectNeutralMicroBundleLifecycle()
     {
         var bundle = new LaboratoryCatalogMicroBundle([], []);
