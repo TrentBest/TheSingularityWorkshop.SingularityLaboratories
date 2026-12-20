@@ -97,7 +97,7 @@ A host may add a representation, observer, session, or input context. It must no
 
 ## The current Laboratories evidence slice
 
-The [wave-basin exhibit](wave-basin.html) is a first concrete consumer of the cross-repository model boundary. It displays a projection extracted from Physics CI's generated rainfall run record and retains the original record SHA-256, exact Physics source revision, source workflow run, units, five time/volume checkpoints, final cell-depth field, and model limitations. The browser is a read-only evidence inspector; it does not launch a .NET experiment, compose a RuntimeAssembly, or present a Renderer scene.
+The laboratory catalog MicroBundle now implements the shared `IPortableMicroBundle` contract with the stable ontology `workshop/laboratories/catalog`, exact artifact version, and an explicit empty portable dependency set. Its FSM_COS adapter tests exercise a content-pinned `PortableRuntimeManifest` through an explicit platform-slot/Domain binding whose SHA-256 is supplied by the trusted materializer; a digest mismatch is rejected before composition. This proves portable composition of the catalog object, not repository retrieval, deserialization of arbitrary artifact bytes, or FSM_Execution handoff. The [wave-basin exhibit](wave-basin.html) is a first concrete consumer of the cross-repository model boundary. It displays a projection extracted from Physics CI's generated rainfall run record and retains the original record SHA-256, exact Physics source revision, source workflow run, units, five time/volume checkpoints, final cell-depth field, and model limitations. The browser is a read-only evidence inspector; it does not launch a .NET experiment, compose a RuntimeAssembly, or present a Renderer scene.
 
 The [five-host conformance work item](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14) coordinates the next integration steps. Existing issue work remains authoritative for the detailed slices: [Laboratories #1](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/1), [#5](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/5), [#7](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/7), [#9](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/9), [#12](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/12), and [#13](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/13). The current Visualize consumer handoff is [Visualize #56](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/56); canonical visitor continuity remains with [StoryBuilder #26](https://github.com/TrentBest/StoryBuilder/issues/26).
 
@@ -105,10 +105,11 @@ The [five-host conformance work item](https://github.com/TrentBest/TheSingularit
 
 1. Select a versioned Laboratories capability through a canonical Experience manifest.
 2. Resolve immutable MicroBundle bytes and verify BundleId, version, and content hash.
-3. Compose the exact artifact through FSM_COS into a RuntimeAssembly.
-4. Execute through the supported canonical execution owner; persist a traceable run.
-5. Adapt only host capabilities and presentation. Do not copy the solver or campaign runner into a host.
-6. Run the same Experience in at least two distinct host manifestations and compare canonical scientific identities and provenance.
-7. Keep unsupported capabilities unavailable and fail closed rather than filling gaps with illustrative behavior.
+3. Materialize the catalog MicroBundle and bind its portable ontology/version to a host-local slot and Domain ID, carrying the materializer-verified digest.
+4. Compose the exact artifact through FSM_COS into a RuntimeAssembly.
+5. Execute through the supported canonical execution owner; persist a traceable run.
+6. Adapt only host capabilities and presentation. Do not copy the solver or campaign runner into a host.
+7. Run the same Experience in at least two distinct host manifestations and compare canonical scientific identities and provenance.
+8. Keep unsupported capabilities unavailable and fail closed rather than filling gaps with illustrative behavior.
 
 No NuGet publication, release, master promotion, or branch deletion is part of this architecture note.
