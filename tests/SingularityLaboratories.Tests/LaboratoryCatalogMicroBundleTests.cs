@@ -73,12 +73,24 @@ public sealed class LaboratoryCatalogMicroBundleTests
             [new LaboratoryRoom("bench", "Bench", "Controlled experiments.")],
             [], [], []);
         var bundle = new LaboratoryCatalogMicroBundle([laboratory], [facility]);
+        const string verifiedSha256 = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc";
         var catalog = new TestBundleCatalog(bundle);
-        var manifest = new RuntimeManifest(
-            RuntimeId: 1001,
-            Bundles: [new MicroBundleManifestEntry(bundle.Id, bundle.Descriptor.Version)]);
+        var binding = new PlatformMicroBundleDomainBinding(
+            LaboratoryCatalogMicroBundle.PortableOntology,
+            new PlatformMicroBundleSlot(16),
+            LaboratoryCatalogMicroBundle.BundleId,
+            bundle,
+            bundle.Descriptor.Version,
+            verifiedSha256);
+        var bindings = new PlatformMicroBundleDomainBindingSet([binding]);
+        var manifest = new PortableRuntimeManifest(
+            1001,
+            [new PortableMicroBundleReference(
+                LaboratoryCatalogMicroBundle.PortableOntology,
+                bundle.Descriptor.Version,
+                verifiedSha256)]);
 
-        var assembly = new FsmCos(catalog).Execute(manifest);
+        var assembly = new FsmCos(catalog).ExecutePortable(manifest, bindings);
 
         Assert.That(assembly.TryGetBundle<LaboratoryCatalogMicroBundle>(
             LaboratoryCatalogMicroBundle.BundleId, out var loaded), Is.True);
