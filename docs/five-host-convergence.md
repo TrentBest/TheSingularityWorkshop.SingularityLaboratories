@@ -113,3 +113,17 @@ The [five-host conformance work item](https://github.com/TrentBest/TheSingularit
 8. Keep unsupported capabilities unavailable and fail closed rather than filling gaps with illustrative behavior.
 
 No NuGet publication, release, master promotion, or branch deletion is part of this architecture note.
+
+
+## Repository-backed portable materialization — sibling implementation inspected
+
+The Repository side of the artifact path is not merely a future design. The current `development` branch of [MicroBundleRepository](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/tree/development/src/FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS) already contains:
+
+- `IMicroBundleRepository` for exact immutable artifact retrieval;
+- `MicroBundleArtifact`, which verifies SHA-256 when constructed;
+- `IPortableMicroBundleArtifactMaterializer` and `AssemblyMicroBundleArtifactMaterializer` for exact portable ontology/version materialization;
+- `RestPortableMicroBundleCatalog.PreloadClosureAsync`, which resolves a digest-pinned transitive closure, verifies repository bindings and artifact identity, materializes bundles, validates dependency projection, allocates platform slots, and publishes the resulting binding set only after the closure is staged successfully.
+
+This is the preferred integration seam. Laboratories must consume it rather than creating a second artifact loader or adding repository responsibilities to the laboratory domain. The current Labs test proves portable catalog composition from an explicitly supplied verified binding; it does **not** yet prove a repository-backed retrieval/materialization round trip. That cross-repository consumer test remains open under [issue #14](https://github.com/TrentBest/TheSingularityWorkshop.SingularityLaboratories/issues/14), coordinated with [MicroBundleRepository #43](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleRepository/issues/43).
+
+**Trust boundary:** the assembly materializer loads managed code in-process. A matching SHA-256 proves byte integrity, not publisher authorization, code safety, or sandboxing. Hosts must admit only explicitly trusted publishers before invoking this materializer. Digestless resolution remains fail-closed; no latest-version or inventory-order selection is permitted.
