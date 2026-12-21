@@ -1,5 +1,7 @@
 using System.Reflection;
-using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Configuration;
 using NUnit.Framework;
 using TheSingularityWorkshop.FSM_COS;
 using TheSingularityWorkshop.FSM_REST;
@@ -20,10 +22,11 @@ public sealed class RepositoryBackedPortableCatalogTests
         var root = Path.Combine(Path.GetTempPath(), "labs-repository-roundtrip", Guid.NewGuid().ToString("N"));
         try
         {
-            var storage = new FileSystemMicroBundleRepository(root);
-            var transport = new FileSystemRepositoryRestTransport(storage);
+            using var factory = new LocalModeRestHostFactory(root);
+            using var httpClient = factory.CreateClient();
+            using var transport = new HttpClientRestTransport(httpClient);
             var repository = new RestMicroBundleRepository(
-                new Uri("https://repository.test/"), transport, "test-publisher");
+                new Uri("http://localhost/"), transport, "local-test-key");
             var bytes = await File.ReadAllBytesAsync(Assembly.GetExecutingAssembly().Location);
             var expectedHash = Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(bytes)).ToLowerInvariant();
 
@@ -73,76 +76,18 @@ public sealed class RepositoryBackedPortableCatalogTests
         }
     }
 
-    private sealed class FileSystemRepositoryRestTransport(FileSystemMicroBundleRepository storage) : IRestTransport
+    private sealed class LocalModeRestHostFactory(string root) : WebApplicationFactory<global::Program>
     {
-        public async Task<RestResponse> SendAsync(RestRequest request, CancellationToken cancellationToken = default)
+        protected override void ConfigureWebHost(IWebHostBuilder builder)
         {
-            cancellationToken.ThrowIfCancellationRequested();
-            var segments = request.Uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
-
-            if (request.Method == "PUT" && request.Uri.AbsolutePath == "/api/microbundles/identity")
-            {
-                using var document = JsonDocument.Parse(request.Body!);
-                var body = document.RootElement;
-                var ontology = body.GetProperty("ontology").GetString()!;
-                var version = body.GetProperty("version").GetString()!;
-                var bytes = Convert.FromBase64String(body.GetProperty("contentBase64").GetString()!);
-                var binding = await storage.PutAsync(ontology, version, bytes, cancellationToken);
-                return Json(200, new
+            builder.ConfigureAppConfiguration((_, configuration) =>
+                configuration.AddInMemoryCollection(new Dictionary<string, string?>
                 {
-                    ontology = binding.Identity.Ontology,
-                    version = binding.Identity.Version,
-                    contentHash = binding.Identity.ContentHash,
-                    bundleId = binding.Address.BundleId
-                });
-            }
-
-            if (request.Method == "GET" && request.Uri.AbsolutePath == "/api/microbundles/identity")
-            {
-                var query = ParseQuery(request.Uri.Query);
-                var identity = new MicroBundleArtifactIdentity(query["ontology"], query["version"], query["contentHash"]);
-                var binding = await storage.ResolveAsync(identity, cancellationToken);
-                return binding is null ? Empty(404, "Not Found") : Json(200, new
-                {
-                    ontology = binding.Identity.Ontology,
-                    version = binding.Identity.Version,
-                    contentHash = binding.Identity.ContentHash,
-                    bundleId = binding.Address.BundleId
-                });
-            }
-
-            if (request.Method == "GET" && segments.Length == 5 && segments[0] == "api" && segments[1] == "microbundles")
-            {
-                var address = new MicroBundleArtifactAddress(
-                    ulong.Parse(segments[2], System.Globalization.CultureInfo.InvariantCulture),
-                    Uri.UnescapeDataString(segments[3]),
-                    segments[4]);
-                var artifact = await storage.GetAsync(address, cancellationToken);
-                return artifact is null ? Empty(404, "Not Found") : Json(200, new
-                {
-                    bundleId = artifact.Address.BundleId,
-                    version = artifact.Address.Version,
-                    contentHash = artifact.Address.ContentHash,
-                    contentBase64 = Convert.ToBase64String(artifact.Content.ToArray())
-                });
-            }
-
-            return Empty(404, "Not Found");
+                    ["Repository:Mode"] = "Local",
+                    ["Repository:LocalRoot"] = root,
+                    ["Repository:WorkshopPublisherKey"] = "local-test-key"
+                }));
         }
-
-        private static Dictionary<string, string> ParseQuery(string query) =>
-            query.TrimStart('?').Split('&', StringSplitOptions.RemoveEmptyEntries)
-                .Select(part => part.Split('=', 2))
-                .ToDictionary(
-                    part => Uri.UnescapeDataString(part[0]),
-                    part => Uri.UnescapeDataString(part.Length == 2 ? part[1] : string.Empty),
-                    StringComparer.Ordinal);
-
-        private static RestResponse Json(int status, object value) =>
-            new(status, "OK", new Dictionary<string, string>(), JsonSerializer.Serialize(value));
-
-        private static RestResponse Empty(int status, string reason) =>
-            new(status, reason, new Dictionary<string, string>(), string.Empty);
     }
 }
 
