@@ -68,6 +68,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.FSM_REST
           ref: development
           path: dependencies/TheSingularityWorkshop.FSM_REST
+      - name: Check out canonical Experiences contracts
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.Experiences
+          ref: development
+          path: dependencies/TheSingularityWorkshop.Experiences
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
