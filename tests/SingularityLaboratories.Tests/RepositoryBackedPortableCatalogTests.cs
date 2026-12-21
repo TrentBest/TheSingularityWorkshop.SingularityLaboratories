@@ -1,8 +1,10 @@
 using System.Reflection;
+using System.Text;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Configuration;
 using NUnit.Framework;
+using TheSingularityWorkshop.Experiences.Contracts;
 using TheSingularityWorkshop.FSM_COS;
 using TheSingularityWorkshop.FSM_REST;
 using TheSingularityWorkshop.MicroBundleDomain;
@@ -38,19 +40,59 @@ public sealed class RepositoryBackedPortableCatalogTests
             Assert.That(stored.Identity.ContentHash, Is.EqualTo(expectedHash));
             Assert.That(stored.Address.BundleId, Is.Not.Zero);
 
+            // The canonical Experience manifest is a separate immutable artifact with its own
+            // identity/hash. Its MicroBundle roots remain portable ontology/version/digest tuples.
+            var authoredManifest = new ExperienceManifest
+            {
+                ExperienceId = 9001, // Test fixture identity only; not a reserved production Experience ID.
+                ExperienceKey = "workshop.laboratories.repository-roundtrip.test",
+                Version = "1.0.0",
+                Title = "Laboratories Repository Round Trip Test",
+                Artifacts =
+                [
+                    new ArtifactIdentity(
+                        RepositoryRoundTripPortableBundle.Ontology,
+                        RepositoryRoundTripPortableBundle.Version,
+                        expectedHash)
+                ],
+                Requirements = []
+            };
+            var experienceBytes = Encoding.UTF8.GetBytes(authoredManifest.ToCanonicalJson());
+            var experienceHash = Convert.ToHexString(
+                System.Security.Cryptography.SHA256.HashData(experienceBytes)).ToLowerInvariant();
+            var experienceAddress = new ExperienceArtifactAddress(
+                authoredManifest.ExperienceId, authoredManifest.Version, experienceHash);
+            var experienceArtifact = new ExperienceArtifact(experienceAddress, experienceBytes);
+            var publisher = new RestExperiencePublisher(
+                new Uri("http://localhost/"), transport, "local-test-key");
+            await publisher.PutAsync(experienceArtifact);
+            await publisher.PublishAsync(new ExperiencePublication(experienceAddress));
+
+            var experienceReader = new RestExperienceClient(new Uri("http://localhost/"), transport);
+            var publishedAddress = await experienceReader.GetPublishedAddressAsync(authoredManifest.ExperienceId);
+            Assert.That(publishedAddress, Is.EqualTo(experienceAddress));
+            var retrievedExperience = await experienceReader.GetArtifactAsync(publishedAddress!);
+            Assert.That(retrievedExperience, Is.Not.Null);
+            Assert.That(retrievedExperience!.Content.ToArray(), Is.EqualTo(experienceBytes));
+            var parsedManifest = ExperienceManifest.Parse(
+                Encoding.UTF8.GetString(retrievedExperience.Content.Span));
+            Assert.That(parsedManifest.ExperienceId, Is.EqualTo(authoredManifest.ExperienceId));
+            Assert.That(parsedManifest.ExperienceKey, Is.EqualTo(authoredManifest.ExperienceKey));
+            Assert.That(parsedManifest.Artifacts, Has.Count.EqualTo(1));
+
+            var portableRoot = parsedManifest.Artifacts.Single();
+            var reference = new PortableMicroBundleReference(
+                portableRoot.BundleId, portableRoot.Version, portableRoot.Sha256);
             var slotStore = new FileSystemPlatformMicroBundleSlotStore(Path.Combine(root, "platform-slots"));
             var catalog = new RestPortableMicroBundleCatalog(
                 repository,
                 new AssemblyMicroBundleArtifactMaterializer(),
                 new PlatformMicroBundleSlotIndex(slotStore));
-            var reference = new PortableMicroBundleReference(
-                RepositoryRoundTripPortableBundle.Ontology,
-                RepositoryRoundTripPortableBundle.Version,
-                expectedHash);
 
             var bindings = await catalog.PreloadClosureAsync([reference]);
-            var manifest = new PortableRuntimeManifest(9001, [reference]);
-            var composition = new FsmCos(catalog).ExecutePortable(manifest, bindings);
+            // Runtime/session ID is host-local and intentionally distinct from ExperienceId.
+            var runtimeManifest = new PortableRuntimeManifest(91001, [reference]);
+            var composition = new FsmCos(catalog).ExecutePortable(runtimeManifest, bindings);
 
             Assert.That(composition.TryGetBundle(RepositoryRoundTripPortableBundle.DomainId, out var loaded), Is.True);
             Assert.That(loaded, Is.InstanceOf<IPortableMicroBundle>());
