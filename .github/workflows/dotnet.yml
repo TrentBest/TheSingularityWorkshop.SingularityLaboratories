@@ -26,6 +26,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.FSM_COS
           ref: development
           path: dependencies/FSM_COS
+      - name: Check out FSM_COS source at repository-reference path
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_COS
+          ref: development
+          path: dependencies/TheSingularityWorkshop.FSM_COS
       - name: Check out FSM_API source
         uses: actions/checkout@v4
         with:
