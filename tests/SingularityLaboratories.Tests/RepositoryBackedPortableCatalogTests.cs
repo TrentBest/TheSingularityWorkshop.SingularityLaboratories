@@ -55,7 +55,16 @@ public sealed class RepositoryBackedPortableCatalogTests
                         RepositoryRoundTripPortableBundle.Version,
                         expectedHash)
                 ],
-                Requirements = []
+                Requirements =
+                [
+                    new SemanticInteractionRequirement(
+                        "workshop.laboratories.repository-roundtrip",
+                        new ContractVersionRange(
+                            new ContractVersion(1, 0, 0),
+                            new ContractVersion(2, 0, 0)),
+                        Required: true,
+                        Rationale: "The integration fixture requires its portable repository-roundtrip capability.")
+                ]
             };
             var experienceBytes = Encoding.UTF8.GetBytes(authoredManifest.ToCanonicalJson());
             var experienceHash = Convert.ToHexString(
@@ -79,19 +88,53 @@ public sealed class RepositoryBackedPortableCatalogTests
             Assert.That(parsedManifest.ExperienceId, Is.EqualTo(authoredManifest.ExperienceId));
             Assert.That(parsedManifest.ExperienceKey, Is.EqualTo(authoredManifest.ExperienceKey));
             Assert.That(parsedManifest.Artifacts, Has.Count.EqualTo(1));
+            Assert.That(parsedManifest.Requirements, Has.Count.EqualTo(1));
 
-            var portableRoot = parsedManifest.Artifacts.Single();
-            var reference = new PortableMicroBundleReference(
-                portableRoot.BundleId, portableRoot.Version, portableRoot.Sha256);
+            // Provider matching is a separate, pure Experiences contract step. This fixture
+            // deliberately uses the same immutable artifact as authored root and provider:
+            // it proves selection/closure plumbing, not independent provider implementation.
+            var providerArtifact = parsedManifest.Artifacts.Single();
+            var provider = new SemanticCapabilityProvider(
+                "labs.repository-roundtrip.provider",
+                providerArtifact,
+                [
+                    new ProvidedSemanticCapability(
+                        "workshop.laboratories.repository-roundtrip",
+                        new ContractVersion(1, 0, 0))
+                ]);
+            var descriptor = new ArtifactDescriptor(providerArtifact, []);
+            var experienceResolution = ExperienceManifestResolver.Resolve(
+                parsedManifest,
+                [provider],
+                [descriptor]);
+
+            Assert.That(experienceResolution.Success, Is.True,
+                string.Join("; ", experienceResolution.Issues.Select(issue => issue.Message)));
+            Assert.That(experienceResolution.CapabilitySelections, Has.Count.EqualTo(1));
+            Assert.That(
+                experienceResolution.CapabilitySelections.Single().Provider.ProviderId,
+                Is.EqualTo("labs.repository-roundtrip.provider"));
+            Assert.That(experienceResolution.OrderedArtifacts, Has.Count.EqualTo(1));
+            Assert.That(
+                experienceResolution.OrderedArtifacts.Single().Identity.StableKey,
+                Is.EqualTo(providerArtifact.StableKey));
+
+            var references = experienceResolution.OrderedArtifacts
+                .Select(artifact => new PortableMicroBundleReference(
+                    artifact.Identity.BundleId,
+                    artifact.Identity.Version,
+                    artifact.Identity.Sha256))
+                .ToArray();
+            var reference = references.Single();
             var slotStore = new FileSystemPlatformMicroBundleSlotStore(Path.Combine(root, "platform-slots"));
             var catalog = new RestPortableMicroBundleCatalog(
                 repository,
                 new AssemblyMicroBundleArtifactMaterializer(),
                 new PlatformMicroBundleSlotIndex(slotStore));
 
-            var bindings = await catalog.PreloadClosureAsync([reference]);
+            var bindings = await catalog.PreloadClosureAsync(references);
             // Runtime/session ID is host-local and intentionally distinct from ExperienceId.
-            var runtimeManifest = new PortableRuntimeManifest(91001, [reference]);
+            var runtimeManifest = new PortableRuntimeManifest(91001, references);
             var composition = new FsmCos(catalog).ExecutePortable(runtimeManifest, bindings);
 
             Assert.That(composition.TryGetBundle(RepositoryRoundTripPortableBundle.DomainId, out var loaded), Is.True);
