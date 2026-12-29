@@ -162,10 +162,10 @@ public sealed class RepositoryBackedPortableCatalogTests
             Assert.That(providerBundle, Is.InstanceOf<IPortableMicroBundle>());
             Assert.That(bindings.Bindings, Has.Count.EqualTo(2));
             Assert.That(
-                bindings.Bindings.Single(binding => binding.Ontology == authoredReference.Ontology).VerifiedSha256,
+                bindings.Bindings.Single(binding => binding.CanonicalOntology == authoredReference.Ontology).VerifiedSha256,
                 Is.EqualTo(authoredHash));
             Assert.That(
-                bindings.Bindings.Single(binding => binding.Ontology == providerReference.Ontology).VerifiedSha256,
+                bindings.Bindings.Single(binding => binding.CanonicalOntology == providerReference.Ontology).VerifiedSha256,
                 Is.EqualTo(providerHash));
             Assert.That(catalog.TryResolveDomainId(authoredReference.Ontology, out var authoredDomainId), Is.True);
             Assert.That(authoredDomainId, Is.EqualTo(RepositoryRoundTripPortableBundle.DomainId));
