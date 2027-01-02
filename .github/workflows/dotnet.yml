@@ -20,6 +20,12 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.FSM_Execution
           ref: development
           path: dependencies/FSM_Execution
+      - name: Check out CiAi contracts required by FSM_Execution
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.CiAi
+          ref: development
+          path: dependencies/FSM_Execution/ci-ai
       - name: Check out FSM_COS composition source
         uses: actions/checkout@v4
         with:
