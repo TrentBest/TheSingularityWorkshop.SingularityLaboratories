@@ -26,6 +26,24 @@ jobs:
           repository: TrentBest/TheSingularityWorkshop.CiAi
           ref: development
           path: dependencies/FSM_Execution/ci-ai
+      - name: Check out CommandAi source required by CiAi
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.CommandAi
+          ref: development
+          path: dependencies/FSM_Execution/ci-ai/external/CommandAi
+      - name: Check out GrammarAi source required by CiAi
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.GrammarAi
+          ref: development
+          path: dependencies/FSM_Execution/ci-ai/external/GrammarAi
+      - name: Check out ProtocolAi source required by CiAi
+        uses: actions/checkout@v4
+        with:
+          repository: TrentBest/TheSingularityWorkshop.ProtocolAi
+          ref: development
+          path: dependencies/FSM_Execution/ci-ai/external/ProtocolAi
       - name: Check out FSM_COS composition source
         uses: actions/checkout@v4
         with:
